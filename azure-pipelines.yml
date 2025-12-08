@@ -1,0 +1,69 @@
+trigger:
+  branches:
+    include:
+      - aztecman-bet-panel
+      - galaxy-grab-bet-panel
+      - thor-bet-panel
+      - original-game-implementation
+
+stages:
+- stage: BuildAndDeploy
+  jobs:
+  - job: Build
+    pool:
+      name: Default
+  
+    steps:
+    - task: NodeTool@0
+      inputs:
+        versionSpec: '18.x'
+      displayName: 'Install Node.js'
+
+    - powershell: |
+        npm install
+        npm run build
+      displayName: 'Build Game'
+
+    - powershell: |
+        Write-Host "##[group]Detect Game ID and Branch"
+        $branchName = "$(Build.SourceBranchName)"
+        Write-Host "Branch detected: $branchName"
+
+        switch ($branchName) {
+            "aztecman-bet-panel" { $gameId = 1 }
+            "galaxy-grab-bet-panel" { $gameId = 3 }
+            "thor-bet-panel" { $gameId = 4 }
+            "new-crash-bet-panel" { $gameId = 2}
+            default {
+                Write-Error "Unsupported branch for deployment: $branchName"
+                exit 1
+            }
+        }
+
+        Write-Host "Setting pipeline variables..."
+        Write-Host "##vso[task.setvariable variable=gameId]$gameId"
+        Write-Host "##vso[task.setvariable variable=branchName]$branchName"
+        Write-Host "Game ID: $gameId"
+        Write-Host "##[endgroup]"
+      displayName: 'Set Game ID and Branch Name'
+
+    - task: AzureCLI@2
+      inputs:
+        azureSubscription: 'azure-devops-deploy'
+        scriptType: 'ps'
+        scriptLocation: 'inlineScript'
+        inlineScript: |
+          Write-Host "Deploying game build to Azure Blob..."
+          Write-Host "Uploading to: slot/stage/$env:gameId"
+          az storage blob upload-batch `
+            --account-name $env:storageAccount `
+            --account-key $env:storageKey `
+            -d slot `
+            -s "$(System.DefaultWorkingDirectory)/build" `
+            --destination-path "stage/$env:gameId" `
+            --overwrite
+      env:
+        storageAccount: 'exagaming'
+        storageKey: $(AZURE_STORAGE_KEY)
+        gameId: $(gameId)
+        branchName: $(branchName)

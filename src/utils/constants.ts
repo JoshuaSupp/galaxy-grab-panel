@@ -1,0 +1,1 @@
+export const CRASH_GAME_IDS = ["1", "2", "3", "4", "54", "70"];

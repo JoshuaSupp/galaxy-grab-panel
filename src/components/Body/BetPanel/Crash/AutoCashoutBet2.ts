@@ -1,0 +1,207 @@
+import { storeClass } from "../../../../classes/GamePlay";
+
+export class AutoCashoutBet2 {
+  isEnabled: boolean = false; 
+  cashoutValue: number = 1.01;
+  onCashoutChange?: (cashoutValue: number | null) => void;
+  private lastSentCashoutValue: number | null = null;
+
+  constructor(initialEnabled?: boolean, initialValue?: number) {
+    this.loadConfigFromStore(); 
+    this.isEnabled = initialEnabled !== undefined ? initialEnabled : false;
+    this.cashoutValue = initialValue !== undefined ? initialValue : 1.01;
+  }
+
+  private loadConfigFromStore() {
+    const config = storeClass.getConfig();
+    const gameSpecificConfig = config?.gameSpecificConfig || {};
+  }
+
+  setOnCashoutChange(callback: (cashoutValue: number | null) => void) {
+    this.onCashoutChange = callback;
+  }
+
+  setEnabled(enabled: boolean) {
+    if (this.isEnabled !== enabled) {
+      this.isEnabled = enabled;
+      this.updateUI();
+      const cashoutValue = this.isEnabled ? this.cashoutValue : null;
+      this.onCashoutChange?.(cashoutValue);
+    }
+  }
+
+  setCashoutValue(cashoutValue: number | null) {
+    if (cashoutValue === null) {
+      this.setEnabled(false);
+    } else {
+      this.cashoutValue = Math.round(cashoutValue * 100) / 100; 
+      this.setEnabled(true);
+    }
+  }
+
+  private handleInputChange(input: HTMLInputElement): void {
+    const value = input.value;
+    if (value === '') {
+      return;
+    }
+    const allZerosPattern = /^0+$/; 
+    const zeroWithDecimalPattern = /^0+\.0*$/; 
+    if (allZerosPattern.test(value) || zeroWithDecimalPattern.test(value)) {
+      const minCashoutStr = (1.01).toFixed(2);
+      input.value = minCashoutStr;
+      this.cashoutValue = 1.01;
+      if (this.isEnabled && this.onCashoutChange) {
+        this.onCashoutChange(this.cashoutValue);
+      }
+      return;
+    }
+    
+    const cleanValue = value.replace(/[^0-9.]/g, '');
+    const parts = cleanValue.split('.');
+    
+    let processedValue = cleanValue;
+    if (parts.length > 2) {
+      processedValue = parts[0] + '.' + parts.slice(1).join('');
+    }
+    if (parts.length === 2 && parts[1].length > 2) {
+      processedValue = parts[0] + '.' + parts[1].substring(0, 2);
+    }
+    
+    const numericValue = parseFloat(processedValue);
+    if (!isNaN(numericValue)) {
+      if (numericValue > 999.99) {
+        processedValue = '999.99';
+        this.cashoutValue = 999.99;
+        if (this.isEnabled && this.onCashoutChange) {
+          this.onCashoutChange(this.cashoutValue);
+        }
+      } else if (numericValue === 999.99 && processedValue.length > 6) {
+        processedValue = '999.99';
+      }
+    }
+    if (processedValue.startsWith('999.99') && processedValue.length > 6) {
+      processedValue = '999.99';
+    }
+    input.value = processedValue;
+  }
+
+  private validateAndSetCashout(input: HTMLInputElement): void {
+    const value = parseFloat(input.value);
+    if (isNaN(value) || value < 1.01 || value > 999.99) {
+      input.value = this.cashoutValue.toFixed(2);
+      return;
+    }
+    const roundedValue = Math.round(value * 100) / 100;
+    const clampedValue = Math.max(1.01, Math.min(999.99, roundedValue));
+    this.cashoutValue = clampedValue;
+    input.value = this.cashoutValue.toFixed(2);
+    if (this.isEnabled && this.onCashoutChange) {
+      this.onCashoutChange(this.cashoutValue);
+    }
+  }
+
+  validateCashoutInput() {
+    const input = document.getElementById('autoCashoutBet2Input') as HTMLInputElement;
+    if (!input) return;
+    this.handleInputChange(input);
+  }
+
+  setCashoutValueFromInput(inputValue: string) {
+    this.validateCashoutInput();
+  }
+
+  resetLastSentValue(): void {
+    this.lastSentCashoutValue = null;
+  }
+  
+  resetToOff() {
+    this.loadConfigFromStore();
+    this.setEnabled(false);
+  }
+
+  public getCashoutValue(): number | null {
+    return this.isEnabled ? this.cashoutValue : null;
+  }
+
+  public getAutoCashoutData(): { isAutoCashout: boolean; autoRate: number } {
+    return {
+      isAutoCashout: this.isEnabled,
+      autoRate: this.isEnabled ? this.cashoutValue : 1.01
+    };
+  }
+
+  updateUI() {
+    const radioButton = document.getElementById('autoCashoutBet2Radio') as HTMLInputElement;
+    const textInput = document.getElementById('autoCashoutBet2Input') as HTMLInputElement;
+    const wrapper = document.getElementById('cashoutInputBet2Wrapper') as HTMLDivElement;
+    if (radioButton) {
+      radioButton.checked = this.isEnabled;
+    }
+    if (textInput) {
+      textInput.value = this.cashoutValue.toFixed(2);
+      textInput.disabled = !this.isEnabled;
+    }
+    if (wrapper) {
+      wrapper.style.pointerEvents = this.isEnabled ? 'auto' : 'none';
+      wrapper.style.opacity = this.isEnabled ? '1' : '0.5';
+      wrapper.setAttribute('aria-disabled', (!this.isEnabled).toString());
+    }
+  }
+
+  addEventListeners() {
+    const radioButton = document.getElementById('autoCashoutBet2Radio') as HTMLInputElement;
+    const textInput = document.getElementById('autoCashoutBet2Input') as HTMLInputElement;
+    radioButton?.addEventListener('click', () => {
+      this.setEnabled(!this.isEnabled);
+    });
+    if (textInput) {
+      textInput.addEventListener('input', (e) => {
+        this.handleInputChange(e.target as HTMLInputElement);
+      });
+      textInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+          this.validateAndSetCashout(textInput);
+          textInput.blur(); 
+        }
+      });
+      textInput.addEventListener('blur', () => {
+        this.validateAndSetCashout(textInput);
+      });
+      textInput.addEventListener('keydown', (e) => {
+        const allowedKeys = ['Backspace', 'Delete', 'Tab', 'Escape', 'Enter', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'];
+        const isNumber = /[0-9]/.test(e.key);
+        const isDecimal = e.key === '.' && !textInput.value.includes('.');        
+        if (!allowedKeys.includes(e.key) && !isNumber && !isDecimal) {
+          e.preventDefault();
+        }
+      });
+    }
+  }
+
+  render() {
+    return `
+      </style>
+      <div class="auto-cashout-bet2">
+        <span class="auto-cashout-bet2-label">Auto Cash Out</span>
+        <div class="auto-cashout-bet1-radio-wrapper">
+          <input type="radio" id="autoCashoutBet2Radio" class="auto-cashout-bet1-radio" ${this.isEnabled ? 'checked' : ''}>
+        </div> 
+        <div id="cashoutInputBet2Wrapper" class="cashout-input-bet1-wrapper" aria-disabled="${(!this.isEnabled).toString()}" style="${this.isEnabled ? '' : 'pointer-events: none; opacity: 0.9;'}">
+          <input 
+            type="tel" 
+            id="autoCashoutBet2Input" 
+            class="cashout-input-bet1" 
+            value="${this.cashoutValue.toFixed(2)}" 
+            ${!this.isEnabled ? 'disabled' : ''}
+            placeholder="1.01"
+            maxlength="6"
+            inputmode="decimal"
+            pattern="[0-9]*"
+            autocomplete="off"
+          >
+          <span class="cashout-suffix-bet2">x</span>
+        </div>
+      </div>
+    `;
+  }
+}
