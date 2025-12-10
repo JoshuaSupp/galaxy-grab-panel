@@ -2791,7 +2791,7 @@ export class BetButtons {
         buttonTextClass = "cancel-bet-text";
         // buttonAmountClass = "cancel-amount";
         if ((this.roundCountDown <= 1500 )&& this.currentRoundState == 1) {
-          console.log("HIT1111", this.roundCountDown, this.currentRoundState, this.crashbetplacedData)
+          //console.log("HIT1111", this.roundCountDown, this.currentRoundState, this.crashbetplacedData)
           isDisabled = true;
           if (this.crashbetplacedData === null || this.crashbetplacedData == undefined){
           //console.log("HIT1112", this.roundCountDown, this.currentRoundState, this.crashbetplacedData)
