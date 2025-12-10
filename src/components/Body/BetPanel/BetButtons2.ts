@@ -2617,7 +2617,7 @@ export class BetButtons2 {
       case "stop_auto_bet":
         lastChildClass2 = "stop-auto-bet-last-child";
         this.previousLastChildClass = lastChildClass2;
-        if (this.stopAutoBetFlag2 == true) {
+        if ((this.currentRoundState == 2 || this.currentRoundState == 0) && this.stopAutoBetFlag2 == true) {
           buttonText2 = `<div style="display: flex; flex-direction: column; align-items: center; line-height: 1.1;">
               <span style="font-size: 0.9em;">STOP AUTOPLAY</span>
               <span style="font-size: 0.8em;">(∞)</span>
@@ -2627,13 +2627,20 @@ export class BetButtons2 {
           buttonAmountClass2 = "";
           this.buttonState2 = "stop_auto_bet";
           // buttonClass += " stop-mode";
-        }
-        if (
-          this.currentRoundState == 2 &&
-          this.isAutoBettingActive2 &&
-          this.hasAutoRate &&
-          this.currentAutoRate > 0
-        ) {
+          break;
+        } else if ((this.currentRoundState == 1) && this.crashbetplacedData2 === null) {
+          buttonText2 = "Bet";
+          lastChildClass2 = "place-bet-last-child";
+          this.previousLastChildClass = lastChildClass2;
+          buttonAmount2 = "";
+          buttonAmountClass2 = "bet-amount";
+          this.buttonState2 = "place_bet";
+          isDisabled = true;
+          if (this.autoPlayButton2 && this.stopAutoBetFlag2 == false) {
+            this.autoPlayButton2.setEnabled(false);
+          }
+          break;
+        } if ( this.currentRoundState == 2 && this.isAutoBettingActive2 && this.hasAutoRate && this.currentAutoRate > 0) {
           if (this.currentMultiplier >= this.currentAutoRate) {
             if (this.totalNumberOfBets == 0) {
               buttonText2 = `<div style="display: flex; flex-direction: column; align-items: center; line-height: 1.1;">
@@ -2687,7 +2694,7 @@ export class BetButtons2 {
                       }</span>
                     </div>
                   </div>`;
-            } else if (this.isAutoBetting2) {
+            } else if (this.stopAutoBetFlag2) {
               if (this.totalNumberOfBets == 0) {
                 buttonText2 = `<div style="display: flex; flex-direction: column; align-items: center; line-height: 1.1;">
                   <span style="font-size: 0.9em;">STOP AUTOPLAY</span>
@@ -2705,12 +2712,12 @@ export class BetButtons2 {
             }
           }
         } else {
-          if (this.totalNumberOfBets == 0 && this.isAutoBettingActive2) {
+          if (this.totalNumberOfBets == 0 && this.stopAutoBetFlag2) {
             buttonText2 = `<div style="display: flex; flex-direction: column; align-items: center; line-height: 1.1;">
               <span style="font-size: 0.9em;">STOP AUTOPLAY</span>
               <span style="font-size: 0.8em;">(∞)</span>
             </div>`;
-          } else if (this.isAutoBetting2 && this.crashbetplacedData2) {
+          } else if (this.stopAutoBetFlag2 && this.crashbetplacedData2) {
             const remainingBets =
               this.totalNumberOfBets - this.currentAutoBetRound;
             if (remainingBets > 0) {
@@ -2752,6 +2759,15 @@ export class BetButtons2 {
         if ((this.roundCountDown <= 1500 )&& this.currentRoundState == 1) {
           //console.log("HIT1111")
           isDisabled = true;
+          if (this.crashbetplacedData2 === null || this.crashbetplacedData2 == undefined){
+          //console.log("HIT1112", this.roundCountDown, this.currentRoundState, this.crashbetplacedData)
+          buttonText2 = "Bet";
+          lastChildClass2 = "place-bet-last-child";
+          this.previousLastChildClass = lastChildClass2;
+          buttonAmount2 = "";
+          buttonAmountClass2 = "bet-amount";
+          this.buttonState2 = "place_bet";
+          }
         }
         break;
 

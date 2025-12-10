@@ -3,7 +3,9 @@ export class AutoPlayButton2 {
   private buttonElement: HTMLButtonElement | null = null;
   private betIndex: number;
   private containerElement: HTMLElement | null = null;
-  private onStateChangeCallbackTwo: ((isEnabled: boolean, betIndex: number) => void) | null = null;
+  private onStateChangeCallbackTwo:
+    | ((isEnabled: boolean, betIndex: number) => void)
+    | null = null;
 
   constructor(betIndex: number = 2) {
     this.isEnabled = false;
@@ -33,7 +35,9 @@ export class AutoPlayButton2 {
     }
   }
 
-  setOnStateChangeTwo(callback: (isEnabled: boolean, betIndex: number) => void): void {
+  setOnStateChangeTwo(
+    callback: (isEnabled: boolean, betIndex: number) => void
+  ): void {
     this.onStateChangeCallbackTwo = callback;
   }
 
@@ -42,14 +46,18 @@ export class AutoPlayButton2 {
       if (this.isEnabled) {
         this.buttonElement.classList.add("active");
         this.buttonElement.setAttribute("data-enabled", "true");
-        const textElement = this.buttonElement.querySelector('.auto-play-button-text') as HTMLElement;
+        const textElement = this.buttonElement.querySelector(
+          ".auto-play-button-text"
+        ) as HTMLElement;
         if (textElement) {
           textElement.textContent = "Stop";
         }
       } else {
         this.buttonElement.classList.remove("active");
         this.buttonElement.setAttribute("data-enabled", "false");
-        const textElement = this.buttonElement.querySelector('.auto-play-button-text') as HTMLElement;
+        const textElement = this.buttonElement.querySelector(
+          ".auto-play-button-text"
+        ) as HTMLElement;
         if (textElement) {
           textElement.textContent = "Auto Play";
         }
@@ -58,33 +66,47 @@ export class AutoPlayButton2 {
   }
 
   private handleButtonClick = (): void => {
-    // Only allow click if button is not disabled
     if (this.buttonElement && !this.buttonElement.disabled) {
       this.isEnabled = !this.isEnabled;
-      this.updateButtonState();  
-      
       if (this.onStateChangeCallbackTwo) {
         this.onStateChangeCallbackTwo(this.isEnabled, this.betIndex);
       }
+      this.buttonElement.disabled = true;
+      this.disableButton();
+      setTimeout(() => {
+        this.updateButtonState();
+        this.buttonElement!.disabled = false;
+        this.enableButton();
+      }, 500);
     }
   };
 
   render(): string {
     return `
-      <div class="auto-play-button-container auto-play-button-container-${this.betIndex}">
-        <button class="auto-play-button auto-play-button-${this.betIndex} ${this.isEnabled ? "active" : ""}" 
+      <div class="auto-play-button-container auto-play-button-container-${
+        this.betIndex
+      }">
+        <button class="auto-play-button auto-play-button-${this.betIndex} ${
+      this.isEnabled ? "active" : ""
+    }" 
                 data-enabled="${this.isEnabled}"
                 data-bet-index="${this.betIndex}"
                 type="button">
-          <span class="auto-play-button-text">${this.isEnabled ? "Stop" : "Auto Play"}</span>
+          <span class="auto-play-button-text">${
+            this.isEnabled ? "Stop" : "Auto Play"
+          }</span>
         </button>
       </div>
     `;
   }
 
   addEventListeners(): void {
-    this.containerElement = document.querySelector(`.auto-play-button-container-${this.betIndex}`) as HTMLElement;
-    this.buttonElement = document.querySelector(`.auto-play-button-${this.betIndex}`) as HTMLButtonElement;
+    this.containerElement = document.querySelector(
+      `.auto-play-button-container-${this.betIndex}`
+    ) as HTMLElement;
+    this.buttonElement = document.querySelector(
+      `.auto-play-button-${this.betIndex}`
+    ) as HTMLButtonElement;
     if (this.buttonElement) {
       this.buttonElement.removeEventListener("click", this.handleButtonClick);
       this.buttonElement.addEventListener("click", this.handleButtonClick);

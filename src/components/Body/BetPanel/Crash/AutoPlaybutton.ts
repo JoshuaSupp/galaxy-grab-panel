@@ -60,16 +60,20 @@ export class AutoPlayButton {
   }
 
   private handleButtonClick = (): void => {
-    // Only allow click if button is not disabled
-    if (this.buttonElement && !this.buttonElement.disabled) {
-      this.isEnabled = !this.isEnabled;
-      this.updateButtonState();  
-      
-      if (this.onStateChangeCallback) {
-        this.onStateChangeCallback(this.isEnabled, this.betIndex);
-      }
+  if (this.buttonElement && !this.buttonElement.disabled) {
+    this.isEnabled = !this.isEnabled;
+    if (this.onStateChangeCallback) {
+      this.onStateChangeCallback(this.isEnabled, this.betIndex);
     }
-  };
+    this.buttonElement.disabled = true;
+    this.disableButton();
+    setTimeout(() => {
+      this.updateButtonState();
+      this.buttonElement!.disabled = false;
+      this.enableButton();
+    }, 500);
+  }
+};
 
   render(): string {
     return `
