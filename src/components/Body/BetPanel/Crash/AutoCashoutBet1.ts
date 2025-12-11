@@ -203,7 +203,7 @@ export class AutoCashoutBet1 {
           style="${this.isEnabled ? '' : 'pointer-events:none; opacity:0.9;'}"
         >
           <input 
-            type="tel" 
+            type="text" 
             id="autoCashoutBet1Input" 
             class="cashout-input-bet1" 
             value="${this.cashoutValue.toFixed(2)}" 

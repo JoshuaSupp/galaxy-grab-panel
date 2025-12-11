@@ -35,7 +35,7 @@
     "crypto-js": "^4.2.0",
     "cryptocurrency-icons": "^0.18.1",
     "currency-codes": "^2.2.0",
-    "exagaming-integration-sdk": "^1.0.3",
+    "exagaming-integration-sdk": "^1.0.5",
     "gsap": "^3.12.5",
     "newrelic": "^11.13.0",
     "numeral": "^2.0.6",

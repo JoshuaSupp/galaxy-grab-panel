@@ -650,7 +650,7 @@ export class BetButtons2 {
                   this.isAutoBettingActive2 = false;
                   this.stopAutoBetFlag2 = false;
                   window.dispatchEvent(
-                    new CustomEvent("enableOtherButtons", {
+                    new CustomEvent("enableOtherButtonsSecond", {
                       detail: { betIndex: this.betIndex },
                     })
                   );
@@ -2166,11 +2166,11 @@ export class BetButtons2 {
   }
 
   cashout() {
-    window.dispatchEvent(
-      new CustomEvent("enableOtherButtonsSecond", {
-        detail: { betIndex: this.betIndex },
-      })
-    );
+    // window.dispatchEvent(
+    //   new CustomEvent("enableOtherButtonsSecond", {
+    //     detail: { betIndex: this.betIndex },
+    //   })
+    // );
     const gameTypeManager = gamePlayComponent?.getGameTypeManager();
     if (gameTypeManager && !gameTypeManager.validateBetAction("cash_out")) {
       console.error(

@@ -1915,12 +1915,12 @@ export class BetButtons {
   }
 
   executeAction(action: string | null) {
-    // if (!action) {
-    //   console.warn("[BetButtons] No action provided to executeAction");
-    //   return;
-    // }
+    if (!action) {
+      console.warn("[BetButtons] No action provided to executeAction");
+      return;
+    }
     //console.log("stop_auto_bet2", this.currentRoundId, this.autoBetRoundId, this.currentRoundState, this.isAutoBettingActive, this.hasAutoRate, this.currentAutoRate)
-    //console.log("exaction",action)
+    console.log("exaction",action)
     switch (action) { 
       case "place_bet":
         if (gameIdG === "30") {
@@ -2193,11 +2193,11 @@ export class BetButtons {
   }
 
   cashout() {
-    window.dispatchEvent(
-      new CustomEvent("enableOtherButtons", {
-        detail: { betIndex: this.betIndex },
-      })
-    );
+    // window.dispatchEvent(
+    //   new CustomEvent("enableOtherButtons", {
+    //     detail: { betIndex: this.betIndex },
+    //   })
+    // );
     const gameTypeManager = gamePlayComponent?.getGameTypeManager();
     if (gameTypeManager && !gameTypeManager.validateBetAction("cash_out")) {
       console.error(
@@ -2836,7 +2836,7 @@ export class BetButtons {
         if (
           this.currentRoundState == 2 &&
           this.getBetResult(1)?.betIndex == 1 &&
-          this.isAutoBettingActive
+          this.stopAutoBetFlag
         ) {
           buttonText = `<div style="display: flex; flex-direction: column; align-items: center; line-height: 1.1;">
               <span style="font-size: 0.9em;">Cash Out</span>
@@ -2857,7 +2857,7 @@ export class BetButtons {
         ) {
           if (this.currentMultiplier >= this.currentAutoRate) {
             if (
-              this.isAutoBettingActive &&
+              this.stopAutoBetFlag &&
               this.getBetResult(1)?.betIndex == 1
             ) {
               if (this.totalNumberOfBets == 0) {

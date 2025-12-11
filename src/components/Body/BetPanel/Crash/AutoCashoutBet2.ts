@@ -188,7 +188,7 @@ export class AutoCashoutBet2 {
         </div> 
         <div id="cashoutInputBet2Wrapper" class="cashout-input-bet1-wrapper" aria-disabled="${(!this.isEnabled).toString()}" style="${this.isEnabled ? '' : 'pointer-events: none; opacity: 0.9;'}">
           <input 
-            type="tel" 
+            type="text" 
             id="autoCashoutBet2Input" 
             class="cashout-input-bet1" 
             value="${this.cashoutValue.toFixed(2)}" 
