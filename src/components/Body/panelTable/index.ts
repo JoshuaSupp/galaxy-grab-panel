@@ -40,33 +40,33 @@ export class PanelTable {
 
     constructor() {
         this.betData = [];
-        /*
-        this.betData = [
-            {
-                player: "Player1",
-                betAmount: 10.00,
-                multiplier: 2.5,
-                winAmount: 25.00,
-                status: 'win'
-            },
-            {
-                player: "Player2", 
-                betAmount: 5.00,
-                multiplier: 1.8,
-                winAmount: 9.00,
-                status: 'win'
-            },
-            {
-                player: "Player3",
-                betAmount: 15.00,
-                multiplier: 1.01,
-                winAmount: 0,
-                status: 'loss'
-            }
-        ];
-        */
+        
+        // this.betData = [
+        //     {
+        //         player: "Player1",
+        //         betAmount: 10.00,
+        //         multiplier: 2.5,
+        //         winAmount: 25.00,
+        //         status: 'win'
+        //     },
+        //     {
+        //         player: "Player2", 
+        //         betAmount: 5.00,
+        //         multiplier: 1.8,
+        //         winAmount: 9.00,
+        //         status: 'win'
+        //     },
+        //     {
+        //         player: "Player3",
+        //         betAmount: 15.00,
+        //         multiplier: 1.01,
+        //         winAmount: 0,
+        //         status: 'loss'
+        //     }
+        // ];
         this.setupCrashServiceIntegration();
         this.currencyCode;
+        setTimeout(() => this.updateContainerBackground(), 100);
     }
 
     private get currencyCode(): string {
@@ -144,24 +144,26 @@ export class PanelTable {
             const avatarBorderStyle = isCurrentUser && isTopTab ? 'border: 2px solid #ff8c00;' : '';
             
             return `
-            <div class="table-row-new ${bet.status} ${isMyBetsTab ? 'my-bets-row' : ''}" style="${(this.currentTab === 'all' || this.currentTab === 'previous') ? (bet.status === 'win' ? 'background-color: rgba(36, 206, 100, 0.12); border-radius: 24px;' : 'background-color: #000000; border-radius: 24px;') : ''}">
-                <div class="row-item player-cell" style=" display: flex; align-items: center; gap: 1px;">
-                    <img
-                      class="player-avatar"
-                      src="${this.getAvatarSrc(bet.avatar)}"
-                      alt="player-avatar"
-                      style="width: 25px; height: 25px; border-radius: 50%; padding: 1px; ${avatarBorderStyle}"
-                    />
-                    <span class="player-name">${this.formatUsername(bet.player)}</span>
-                </div>
-                <div class="row-item bet-amount-table" style="width: 25%;">
-                    ${bet.betAmount.toFixed(2)}
-                </div>
-                <div class="row-item multiplier" style="width: 20%;">
-                    ${bet.status === 'active' ? '' : bet.multiplier > 0 ? bet.multiplier.toFixed(2) + 'x' : ''}
-                </div>
-                <div class="row-item win-amount ${bet.status}" style="width: 25%;">
-                    ${bet.status === 'win' ? bet.winAmount.toFixed(2) : bet.status === 'loss' ? '0.00' : ''}
+            <div class="table-row-container">
+                <div class="table-row-new ${bet.status} ${isMyBetsTab ? 'my-bets-row' : ''}" style="${(this.currentTab === 'all' || this.currentTab === 'previous') && bet.status === 'win' ? 'background-color: rgba(36, 206, 100, 0.30); border-radius: 24px;margin-bottom: 2px;' : ''}">
+                    <div class="row-item player-cell" style=" display: flex; align-items: center; gap: 1px;">
+                        <img
+                        class="player-avatar"
+                        src="${this.getAvatarSrc(bet.avatar)}"
+                        alt="player-avatar"
+                        style="width: 25px; height: 25px; border-radius: 50%; padding: 1px; ${avatarBorderStyle}"
+                        />
+                        <span class="player-name">${this.formatUsername(bet.player)}</span>
+                    </div>
+                    <div class="row-item bet-amount-table" style="width: 25%;">
+                        ${bet.betAmount.toFixed(2)}
+                    </div>
+                    <div class="row-item multiplier" style="width: 20%;">
+                        ${bet.status === 'active' ? '' : bet.multiplier > 0 ? bet.multiplier.toFixed(2) + 'x' : ''}
+                    </div>
+                    <div class="row-item win-amount ${bet.status}" style="width: 25%;">
+                        ${bet.status === 'win' ? bet.winAmount.toFixed(2) : bet.status === 'loss' ? '0.00' : ''}
+                    </div>
                 </div>
             </div>
         `;
@@ -199,10 +201,18 @@ export class PanelTable {
         this.refreshTable();
     }
 
+    private updateContainerBackground(): void {
+        const container = document.querySelector('.panel-table-container');
+        if (container) {
+            container.classList.remove('panel-table-container-all', 'panel-table-container-previous', 'panel-table-container-top');
+            container.classList.add(`panel-table-container-${this.currentTab}`);
+        }
+    }
+
     private refreshTable(): void {
         const container = document.querySelector('.panel-table-container');
         if (container) {
-            container.innerHTML = this.render();
+            (container as HTMLElement).outerHTML = this.render();
             this.attachEventListeners();
         }
     }
@@ -443,7 +453,7 @@ export class PanelTable {
             <div class="round-result-card"
                  style="
                     padding: 5px 5px;
-                    background: #050505ff;
+                    background: #150056;
                     border-radius: 12px;
                     color: #c9c9c9;
                     display: flex;
@@ -451,7 +461,7 @@ export class PanelTable {
                     align-items: center;
                  ">
                 <div style="font-size: 12px; opacity: 0.8;">Round Result</div>
-                <div style="font-size: 24px; font-weight: 600; color: #3bb3ff;">${displayRate}x</div>
+                <div style="font-size: 24px; font-weight: 600; color: #17E6D2;">${displayRate}x</div>
             </div>
         `;
     }
@@ -463,7 +473,7 @@ export class PanelTable {
         const showHeaderAndProgress = this.currentTab === 'all'; 
 
         return `
-            <div class="panel-table-container">
+            <div class="panel-table-container panel-table-container-${this.currentTab}">
                 <div class="panel-tabs">
                     <button class="panel-tab ${this.currentTab === 'all' ? 'active' : ''}" data-tab="all">
                         All Bets

@@ -75,8 +75,7 @@ export class AvatarPopup {
       <div class="avatar-popup-backdrop hide">
         <div class="avatar-popup-modal" role="dialog" aria-modal="true">
           <div class="avatar-popup-header">
-            <span class="avatar-title">Change Avatart</span>
-            <button class="avatar-close-btn" aria-label="Close">✕</button>
+            <span class="avatar-title">Change Avatar</span>
           </div>
           <div class="avatar-popup-body">
             <div class="avatar-grid">${grid}</div>

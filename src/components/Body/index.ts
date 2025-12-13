@@ -103,7 +103,7 @@ export class Body {
                     </svg>
              </div>
             <div class="top-container">
-              <img src="./assets/icons/aviator-turbo-title.svg" alt="aviator-turbo-title" class="title-at" />
+              <img src="./assets/icons/galaxy-grab-title.svg" alt="galaxy-grab-title" class="title-at" />
               <div class="balance-container">
                 <span class="balance-amount">${this.playerBalance.toLocaleString('en-US', {
                   minimumFractionDigits: 2,

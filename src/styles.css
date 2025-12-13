@@ -66,8 +66,8 @@ body {
 }
 
 .top-container {
-  background-color: #1b1c1e;
-  height: 36px;
+  background-color: #1A1A1C;
+  height: 41px;
   display: flex;
   justify-content: space-between;
   align-items: center; 
@@ -660,8 +660,9 @@ body {
   height: 95dvh; 
   /* max-width: 390px; */
   z-index: 100;
-  border: 2px solid #1b1c1e;
-  background: #1b1c1e;
+  /* border: 1px solid #17FBF9; */
+  border: 2px solid #000;
+  background: #1A1A1C;
 }
 
 /* Tablet responsive adjustments */
@@ -731,7 +732,7 @@ body {
   gap: 2.886px;
   max-width: 100%;
   border-radius: 8.657px;
-  background: #000;
+  background: #0E0433;
   box-sizing: border-box;
 }
 
@@ -772,7 +773,7 @@ body {
   align-self: stretch;
   flex: 1;
   border-radius: 5.771px;
-  background: #2c2d31;
+  background: #9A4BEE;
   box-shadow: 0 -2px 0 0 rgba(0, 0, 0, 0.25) inset;
 }
 
@@ -807,7 +808,7 @@ body {
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: var(--Orange-ORANGE06, #fd5802);
+  background: var(--Orange-ORANGE06, #DBDBDB);
 }
 
 .mode-dot-panel2.active{
@@ -815,7 +816,7 @@ body {
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: var(--Orange-ORANGE06, #fd5802);
+  background: var(--Orange-ORANGE06, #DBDBDB);
 }
 
 .mode-dot.billactive {
@@ -871,7 +872,7 @@ body {
 
 @media (max-width: 1401px) {
   .bet-selected-container{
-    margin-bottom: 69px;
+    margin-bottom: 58px;
   }
 
   .bet-module-aviator .bet-selector-wrapper{
@@ -1003,18 +1004,18 @@ body {
 
 .bet-selected-details {
   display: flex;
-  height: 35px;
+  height: 50.329px;
   padding: 0 4px;
   align-items: center;
-  gap: 7px;
+  gap: 0px;
   align-self: stretch;
   border-radius: 8px;
-  border: 1px solid #5b5a60;
-  background: #252429;
+  border: 1px solid #000;
+  background: #640088;
   box-sizing: border-box;
   overflow: hidden;
   border-radius: 12px;
-  width: 163px; 
+  width: 212px; 
 }
 
 
@@ -1026,7 +1027,7 @@ body {
   /* flex: 1 0 0; */
   align-self: stretch;
   border-radius: 8px;
-  background: #000;
+  background: #0E0433;
   /* min-height: 50px; */
   overflow: hidden;
   box-sizing: border-box;
@@ -1161,7 +1162,7 @@ body {
 }
 
 .bet-amount-display {
-  font-size: 16px;
+  font-size: 23.043px;
   font-weight: bold;
   color: white;
   background: transparent;
@@ -1186,7 +1187,7 @@ body {
   }
 
   .bet-amount-display {
-    font-size: 16px;
+    /* font-size: 16px; */
     line-height: 24px;
   }
 }
@@ -1665,7 +1666,7 @@ input:-moz-autofill-preview {
 
 /* Horizontal Preset Amounts Section */
 .preset-amounts-horizontal {
-  display: grid;
+  display: flex;
   grid-template-columns: 1fr 1fr;
   gap: 2px;
   /* width: 100%; */
@@ -1678,23 +1679,25 @@ input:-moz-autofill-preview {
   padding: 8px 15px; */
   align-items: center;
   border-radius: 8px;
-  background: #000000;
+  background: #9A4BEE;
   color: #fff;
   font-family: Alexandria;
-  font-size: 13px;
+  font-size: 19.64px;
   line-height: 1.2;
   cursor: pointer;
   transition: all 0.2s ease;
-  margin-left: 5px;
-  width: 68px;
-  height: 24px;
+  /* margin-left: 5px; */
+  width: 50.082px;
+  height: 28.045px;
   box-sizing: border-box;
+  font-weight: 1 !important;
 }
 
 .preset-amount-btn:hover {
-  background: #3a3b3f;
-  border-color: #6b6a70;
+  background: #640088;
+  border-color: #640088;
 }
+
 .preset-amount-btn.disabled {
   background: #1a1b1f;
   border-color: #3a3b3f;
@@ -1792,9 +1795,9 @@ input:-moz-autofill-preview {
 
 /* Styles for PrefixedButtons2.ts - duplicated from original classes */
 .preset-amounts-horizontal-2 {
-  display: grid;
+  display: flex;
   grid-template-columns: 1fr 1fr;
-  gap: 2px;
+  /* gap: 2px; */
   /* width: 100%; */
   padding: 0;
   margin: 0;
@@ -1803,22 +1806,23 @@ input:-moz-autofill-preview {
 .preset-amount-btn-2 {
   align-items: center;
   border-radius: 8px;
-  background: #000000;
+  background: #9A4BEE;
   color: #fff;
   font-family: Alexandria;
-  font-size: 13px;
+  font-size: 19.64px;
+  font-weight: 1 !important;
   line-height: 1.2;
   cursor: pointer;
   transition: all 0.2s ease;
-  margin-left: 5px;
-  width: 68px;
-  height: 24px;
+  margin-left: 2px;
+  width: 50.082px;
+  height: 28.045px;
   box-sizing: border-box;
 }
 
 .preset-amount-btn-2:hover {
-  background: #3a3b3f;
-  border-color: #6b6a70;
+  background: #640088;
+  border-color: #640088;
 }
 
 .preset-amount-btn-2.disabled {
@@ -2062,6 +2066,8 @@ input:-moz-autofill-preview {
 
 #btnTextex{
   font-size: 22px;
+  color: #FFF;
+  font-weight: 900;
 }
 
 .place-next-round-text{
@@ -2070,10 +2076,23 @@ input:-moz-autofill-preview {
 
 #btnTextexTwo{
   font-size: 22px;
+  color: #FFF;
+  font-weight: 900;
 }
 
 .bet-amount{
   font-size: 22px;
+}
+
+.bet-amountTwo{
+  color: #FFF;
+  text-align: center;
+  font-family: Poppins;
+  font-size: 16.395px;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 20px;
+  margin-top: 3px;
 }
 
 /* @media (min-width: 1024px) and (max-width: 1450px) {
@@ -2090,7 +2109,7 @@ input:-moz-autofill-preview {
 } */
 
 .crashed-bet-last-child {
-  background: #fd5802;
+  background: #B40224;
   font-size: 18px;
   font-family: Poppins;
   opacity: 0.5;
@@ -2099,13 +2118,15 @@ input:-moz-autofill-preview {
   align-items: center;
   justify-content: center;
   flex-direction: column;
-  min-height: 86px;
+  min-height: 83px;
   font-size: 22px;
   border-radius: 16px;
+  border: 1px solid #FFF;
 }
 
 .stop-auto-bet-last-child {
   background: #fd5802;
+  border: 1px solid #FFF;
   font-size: 18px;
   font-family: Poppins;
   color: #fafafa;
@@ -2130,6 +2151,7 @@ input:-moz-autofill-preview {
   min-width: 200px; */
   border-radius: 10px;
   background: #fd5802;
+  border: 1px solid #FFF;
   font-size: 18px;
   font-family: Poppins;
   opacity: 0.5;
@@ -2138,7 +2160,7 @@ input:-moz-autofill-preview {
   align-items: center;
   justify-content: center;
   flex-direction: column;
-  min-height: 86px;
+  min-height: 83px;
   font-size: 22px;
   border-radius: 16px;
 }
@@ -2156,11 +2178,12 @@ input:-moz-autofill-preview {
 }
 
 .bet-amount {
-  color: var(--Neutral-9, #ffffff);
+  color: #FFF;
   text-align: center;
   /* Poppin/regular/caption */
   font-family: Poppins;
-  font-size: 22px;
+  font-size: 16.395px;;
+  font-weight: 400;
   font-style: normal;
   line-height: 20px;
   margin-top: 3px;
@@ -2259,10 +2282,10 @@ input:-moz-autofill-preview {
     flex-direction: column;
     width: 100%;
     height: 100%;
-    min-height: 86px;
+    min-height: 83px;
     font-size: 22px;
-    border: solid 1px #ff7171;
-    background-color: #cb011a;
+    border: 1px solid #FFF;
+    background-color: #C30023;
     border-radius: 16px;
 }
 
@@ -2276,7 +2299,7 @@ input:-moz-autofill-preview {
 .you-won-last-child {
   display: flex;
   padding: 0px 10px;
-  height: 86px;
+  height: 83px;
   flex-direction: column;
   justify-content: center;
   align-items: center;
@@ -2294,6 +2317,7 @@ input:-moz-autofill-preview {
   color: white;
   line-height: 30px;
   pointer-events: auto !important;
+  border: 1px solid #FFF;
 }
 
 .cashout-amount,
@@ -2319,7 +2343,7 @@ input:-moz-autofill-preview {
   flex-direction: column;
   width: 100%;
   height: 100%;
-  min-height: 86px;
+  min-height: 83px;
   font-size: 22px;
   background: #28a909;
   border: solid 1px #b2f2a3;
@@ -2328,8 +2352,6 @@ input:-moz-autofill-preview {
   justify-content: center;
 }
 
-
-
 .place-bet-next-round-last-child {
   color: #fafafa;
   display: flex;
@@ -2337,7 +2359,7 @@ input:-moz-autofill-preview {
   flex-direction: column;
   width: 100%;
   height: 100%;
-  min-height: 86px;
+  min-height: 83px;
   font-size: 22px;
   background: #28a909;
   border: solid 1px #b2f2a3;
@@ -3645,7 +3667,7 @@ input[type="number"]::-webkit-outer-spin-button {
   display: flex;
   flex-direction: column;
   width: 500px;
-  max-width: 370px;
+  max-width: 429px;
   margin: auto;
   justify-content: center;
   margin-top: 5px !important;
@@ -3708,7 +3730,7 @@ input[type="number"]::-webkit-outer-spin-button {
   /* grid-column: 1; */
   grid-row: 3;
   display: flex;
-  margin-top: 51px;
+  margin-top: 65px;
   flex-wrap: wrap;
   /* margin-top: -16px; */
   margin-bottom: 3px;
@@ -3719,7 +3741,7 @@ input[type="number"]::-webkit-outer-spin-button {
   /* grid-column: 1; */
   grid-row: 3;
   display: flex;
-  margin-top: 51px;
+  margin-top: 65px;
   flex-wrap: wrap;
   /* margin-top: -16px; */
   margin-bottom: 3px;
@@ -3728,10 +3750,10 @@ input[type="number"]::-webkit-outer-spin-button {
 
 @media (max-width: 768px) {
   .bet-module-aviator .prefixed-buttons-wrapper{
-    margin-top: 44px;
+    margin-top: 57px;
   }
   .bet-module-aviator .prefixed-buttons-wrapper2 {
-    margin-top: 44px;
+    margin-top: 57px;
   }
 }
 
@@ -4237,7 +4259,7 @@ input[type="number"]::-webkit-outer-spin-button {
   width: 310px;
   height: 100dvh;
   max-width: 85vw;
-  background: #28292c;
+  background: #0E0433;
   border-left: 1px solid #2a2b2f;
   box-shadow: -8px 0 24px rgba(0, 0, 0, 0.35);
   animation: slideInRight 180ms ease-out;
@@ -4249,7 +4271,7 @@ input[type="number"]::-webkit-outer-spin-button {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: #393b43;
+  background: #150056;
   border-radius: 12px;
   padding: 7px 5px;
   margin-bottom: 8px;
@@ -4276,6 +4298,7 @@ input[type="number"]::-webkit-outer-spin-button {
 .hamburger-user-name {
   font-size: 14px;
   font-weight: 700;
+  color: #17FBF9;
 }
 
 .hamburger-change-avatar {
@@ -4285,19 +4308,19 @@ input[type="number"]::-webkit-outer-spin-button {
   padding: 11px 6px;
   border-radius: 16px;
   border: 1px solid #3a3b40;
-  background: #1f2023;
-  color: #cfcfd4;
+  background: #40328D;
+  color: #CBD0B8;
   cursor: pointer;
 }
 
 .hamburger-change-avatar:hover {
-  background: #2a2b2f;
+  background: #40328D;
   color: #ffffff;
 }
 
 .hamburger-change-avatar-icon {
   width: 18px;
-  height: 11px;
+  height: 18px;
   opacity: 0.85;
 }
 
@@ -4313,7 +4336,7 @@ input[type="number"]::-webkit-outer-spin-button {
   height: 28px;
   border-radius: 6px;
   border: none;
-  background: #2c2d31;
+  background: #2a0b8a;
   color: #fff;
   font-weight: 700;
   cursor: pointer;
@@ -4340,7 +4363,8 @@ input[type="number"]::-webkit-outer-spin-button {
 .hamburger-menu-list li {
   padding: 10px 8px;
   border-radius: 8px;
-  background: #1b1c1d;
+  background: #40328D;
+  color: #CBD0B7;
   margin-bottom: 6px;
 }
 
@@ -5056,7 +5080,7 @@ thead tr th {
   gap: 4px;
   flex-shrink: 0;
   border-radius: 12px;
-  border: 2px solid #1b1c1e;
+  /* border: 1px solid #17FBF9; */
   background: #1b1c1e;
   padding: 3px 3px 0 3px;
   /* margin-top: 5px; */
@@ -5264,7 +5288,7 @@ thead tr th {
 }
 
 .crashed-button button {
-  background: #f04438;
+  background: #B40224;
   width: 100%;
   height: 49px;
   border-radius: 6px;
@@ -5274,6 +5298,7 @@ thead tr th {
   align-items: center;
   cursor: not-allowed;
   pointer-events: none;
+  border: 1px solid #FFF;
 }
 
 .bets-closed-button button {
@@ -6057,8 +6082,11 @@ input {
 
 .title-at {
   /* padding: 0 16px; */
+  height: 70px;
+  width: 80px;
+  padding-left: 10px;
   padding-top: 10px;
-  margin-bottom: 5px;
+  padding-bottom: 10px;
   display: block;
 }
 
@@ -6929,7 +6957,7 @@ input.buyInInput::placeholder {
 }
 
 .menu-item-toggle span {
-  color: var(--Neutral-0, #f4f4f5);
+  color: #CBD0B7;
   font-family: "Poppins", sans-serif;
   font-size: 14px;
   font-weight: 500;
@@ -6950,8 +6978,8 @@ input.buyInInput::placeholder {
 }
 
 .toggle-track {
-  width: 43px;
-  height: 22px;
+  width: 66px;
+  height: 27px;
   background: black;
   border-radius: 999px;
   border: 3px solid black;
@@ -6962,10 +6990,10 @@ input.buyInInput::placeholder {
 .toggle-thumb {
   position: absolute;
   top: 0px;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: var(--Neutral-0, #f4f4f5);
+  width: 37px;
+  height: 20px;
+  border-radius: 8px;
+  background: #9A4BEE;
   box-shadow: 0 1px 0 0 var(--Neutral-9, #0a0b0c);
   transition: transform 0.2s ease;
 }
@@ -7397,12 +7425,12 @@ input.buyInInput::placeholder {
 
 @media (max-width: 380px) {
     .bet-module-aviator #bet1-buttons-wrapper {
-    min-width: 175px;
+    min-width: 190px;
     max-width: fit-content;
   }
 
   .bet-module-aviator #bet2-buttons-wrapper {
-    min-width: 175px;
+    min-width: 190px;
     max-width: fit-content;
   }
 }
@@ -8479,6 +8507,11 @@ input.buyInInput::placeholder {
   gap: 14px;
 }
 
+.table-row-container{
+  background-color: #150056;
+  padding-top: 2px;
+}
+
 .my-bets-row {
   padding: 4px 3px;
 }
@@ -8821,7 +8854,7 @@ input.buyInInput::placeholder {
   color: white;
   flex: 1;
   min-width: 0;
-  background-color: #1b1c1e;
+  background-color: #150056;
   border-radius: 8px;
   display: flex;
   justify-content: center;
@@ -8841,7 +8874,7 @@ input.buyInInput::placeholder {
   color: white;
   flex: 1;
   min-width: 0;
-  background-color: #1b1c1e;
+  background-color: #150056;
   border-radius: 8px;
 }
 
@@ -8849,12 +8882,25 @@ input.buyInInput::placeholder {
 .panel-table-container {
   width: 100%; 
   height: 100%;
-  background: #1b1c1e;
+  background: #422689;
   border-radius: 12px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
   padding: var(--paddingMedium) var(--paddingMedium) 0;
+  border: 1px solid #17FBF9;
+}
+
+.panel-table-container-all {
+  background: #422689;
+}
+
+.panel-table-container-previous {
+  background: #422689;
+}
+
+.panel-table-container-top {
+  background: #422689;
 }
 
 
@@ -8869,7 +8915,7 @@ input.buyInInput::placeholder {
   align-items: center;
   gap: 4px;
   align-self: stretch;
-  background: #08080a;
+  background: #150056;
   border-radius: 32px;
   padding-left: 2px;
   padding-right: 2px;
@@ -8894,12 +8940,12 @@ input.buyInInput::placeholder {
 }
 
 .panel-tab:hover{
-  color: tomato;
+  color: #9A4BEE;
 }
 
 .panel-tab.active {
-  background: #2c2d31;
-  border-color: #2c2d31;
+  background: #9A4BEE;
+  border-color: #9A4BEE;
   color: white;
   padding: 0;
   border-radius: 32px;
@@ -8909,7 +8955,7 @@ input.buyInInput::placeholder {
 .panel-stats {
   display: flex;
   justify-content: space-between;
-  background-color: #08080a;
+  background-color: #40328D;
   border-radius: 14px;
   padding: 8px;
   gap: 8px;
@@ -8919,13 +8965,13 @@ input.buyInInput::placeholder {
 
 .total-win {
   font-size: 16px;
-  color: #ccc;
+  color: #A3A3A3;
   text-align: end;
 }
 
 .total-win-label {
   font-size: 12px;
-  color: #888;
+  color: #A3A3A3;
   white-space: nowrap;
 }
 
@@ -8954,12 +9000,12 @@ input.buyInInput::placeholder {
 
 .bet-count-total{
   font-size: 14px;
-  color: #ccc;
+  color: #A3A3A3;
 }
 
 .bet-count-text {
   font-size: 12px;
-  color: #7b7b7b;
+  color: #A3A3A3;
 }
 
 .progress-bar {
@@ -8989,7 +9035,7 @@ input.buyInInput::placeholder {
 }
 
 .header-item {
-  color: #888;
+  color: #958B85;
   font-size: 11px;
   letter-spacing: 0.5px;
   white-space: nowrap;
@@ -9001,8 +9047,8 @@ input.buyInInput::placeholder {
   padding: 0 0;
   display: flex;
   flex-direction: column;
-  gap: 5px;
   padding: 0px 2px;
+  background: #40328D;
 }
 
 .table-row {
@@ -9058,7 +9104,7 @@ input.buyInInput::placeholder {
   justify-content: center;
   align-items: center;
   height: 200px;
-  color: #666;
+  color: #958B85;
   font-size: 16px;
 }
 
@@ -9477,8 +9523,8 @@ input.buyInInput::placeholder {
 .cashout-input-bet1-wrapper {
   display: flex;
   align-items: center;
-  background: linear-gradient(145deg, #1e1e1e, #2a2a2a);
-  border: 1px solid #3a3a3a;
+  background: #0E0433;
+  border: 1px solid #5B5A60;
   border-radius: 6px;
   padding: 0;
   width: 85px;
@@ -9569,7 +9615,7 @@ input.buyInInput::placeholder {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: #2f2f2f;
+  background: #150056;
   padding: 12px 16px;
 }
 
@@ -9580,18 +9626,20 @@ input.buyInInput::placeholder {
 }
 
 .avatar-close-btn {
-  background: #3a3a3a;
-  color: #ddd;
+  background: #40328D;
+  color: #CBD0B8;
   border: 1px solid #4a4a4a;
   border-radius: 8px;
-  padding: 8px 14px;
+  width: 119px;
+  height: 41px;
+  padding: 4.118px 31.573px;
   cursor: pointer;
 }
 
 .avatar-popup-body {
   padding: 16px;
   overflow: auto;
-  background: #1f2023;
+  background: rgba(0, 0, 0, 0.50);
 }
 
 .avatar-grid {
@@ -9627,7 +9675,7 @@ input.buyInInput::placeholder {
   padding: 12px 16px;
   display: flex;
   justify-content: center;
-  background: #2f2f2f;
+  background: #150056;
   border-top: 1px solid #3a3a3a;
 }
 
@@ -9656,6 +9704,7 @@ input.buyInInput::placeholder {
   .bet-module-aviator{
     margin-top: 0 !important;
     grid-template-columns: 159px 0fr;
+    max-width: 392px;
   }
 
   .bet-module-aviator .place-bet-child {
@@ -9663,8 +9712,8 @@ input.buyInInput::placeholder {
   }
 
   .preset-amount-btn, .preset-amount-btn-2 {
-    width: 61px;
-    height: 19px;
+    width: 40px;
+    height: 28.045px;
   }
 
   #gameplayIframeWrapper {
@@ -9683,7 +9732,6 @@ input.buyInInput::placeholder {
   .auto-cashout-bet1-label{
     font-size: 12px;
   }
-
 
   .bet-panels-container{
     max-height: 100% !important;
@@ -9707,7 +9755,7 @@ input.buyInInput::placeholder {
   }
 
   .bet-selected-details{
-    width: 150px;
+    width: 171px;
   }
 
   .bet-cashout-auto-wrapper{
@@ -10094,7 +10142,7 @@ input.buyInInput::placeholder {
 
 
 /* Button sizes  */
-@media (min-width: 1055px) and (max-width: 1143px){
+@media (min-width: 1055px) and (max-width: 1220px){
   .bet-module-aviator #bet1-buttons-wrapper{
       min-width: 200px !important;
       max-width: fit-content !important;
@@ -10108,6 +10156,11 @@ input.buyInInput::placeholder {
   .place-bet-child{
     min-width: 100px !important;
     max-width: 200px !important;
+  }
+
+  .bet-selected-details{
+    min-width: 200px !important;
+    max-width: fit-content !important;
   }
 
 }
@@ -10127,5 +10180,27 @@ input.buyInInput::placeholder {
     min-width: 100px !important;
     max-width: 180px !important;
   }
+}
 
+
+@media (min-width: 809px) and (max-width: 925px){
+  .bet-module-aviator #bet1-buttons-wrapper{
+      min-width: 180px !important;
+      max-width: fit-content !important;
+  }
+
+  .bet-module-aviator #bet2-buttons-wrapper{
+      min-width: 180px !important;
+      max-width: fit-content !important;
+  }
+
+  .place-bet-child{
+    min-width: 100px !important;
+    max-width: 180px !important;
+  }
+
+  .bet-selected-details{
+    min-width: 200px !important;
+    max-width: fit-content !important;
+  }
 }
