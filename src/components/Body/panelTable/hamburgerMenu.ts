@@ -28,9 +28,20 @@ export class HamburgerMenu {
       : `./assets/icons/user-icon.svg`;
   }
 
+  private formatUsername(username: string): string {
+    if (!username || username.length <= 2) {
+      return username;
+    }
+    const firstChar = username.charAt(0);
+    const lastChar = username.charAt(username.length - 1);
+    const middleLength = username.length - 2;
+    const asterisks = '*'.repeat(Math.min(middleLength, 5));
+    return `${firstChar}${asterisks}${lastChar}`;
+  }
+
   private getTruncatedName(name: string | null | undefined): string {
     const displayName = name || "Player";
-    return displayName.length > 6 ? `${displayName.substring(0, 6)}...` : displayName;
+    return this.formatUsername(displayName);
   }
    
 

@@ -906,8 +906,6 @@ export class BetButtons2 {
             this.crashBetAmount2 = data.betAmount;
             this.crashbetplacedData2 = data;
             this.betResults[data.betIndex] = data;
-            shouldDisableToolbar = true;
-            gamePlayComponent?.updateToolbarState();
             //console.log("STOP-BET2-AUTO")
             if (this.buttonState2 !== "stop_auto_bet") {
               this.updateButtonStateInStore("stop_auto_bet");
@@ -937,8 +935,6 @@ export class BetButtons2 {
         if (data?.betIndex == 2) {
           this.crashbetplacedData2 = data;
           this.crashBetAmount2 = data?.betAmount;
-          shouldDisableToolbar = true;
-          gamePlayComponent?.updateToolbarState();
           //console.log("crashbetplacedData1", this.crashbetplacedData);
         }
       });
@@ -1086,8 +1082,6 @@ export class BetButtons2 {
             this.isAutoBettingActive2 = data.isAuto;
             this.crashbetplacedData2 = data;
             this.betResults[data.betIndex] = data;
-            shouldDisableToolbar = true;
-            gamePlayComponent?.updateToolbarState();
 
             if (data && data.autoRate) {
               this.currentAutoRate = data.autoRate;
@@ -2584,6 +2578,8 @@ export class BetButtons2 {
 
     switch (this.buttonState2) {
       case "place_bet":
+        shouldDisableToolbar = false;
+        gamePlayComponent?.updateToolbarState();
         lastChildClass2 = "place-bet-last-child";
         this.previousLastChildClass = lastChildClass2;
         if (
@@ -2593,6 +2589,8 @@ export class BetButtons2 {
           isDisabled = true;
         }
         if (this.stopAutoBetFlag2 == true) {
+          shouldDisableToolbar = true;
+          gamePlayComponent?.updateToolbarState();
           buttonText2 = `<div style="display: flex; flex-direction: column; align-items: center; line-height: 1.1;">
             <span style="font-size: 0.9em;">Stop Autoplay</span>
             <span style="font-size: 0.8em;">(∞)</span>
@@ -2615,6 +2613,8 @@ export class BetButtons2 {
         break;
 
       case "stop_auto_bet":
+        shouldDisableToolbar = true;
+        gamePlayComponent?.updateToolbarState();
         lastChildClass2 = "stop-auto-bet-last-child";
         this.previousLastChildClass = lastChildClass2;
         if ((this.currentRoundState == 2 || this.currentRoundState == 0) && this.stopAutoBetFlag2 == true) {
@@ -2756,6 +2756,8 @@ export class BetButtons2 {
         //buttonAmount = `${displayBetAmount.toFixed(2)} ${this.currencyCode}`;
         buttonTextClass2 = "cancel-bet-text";
         //buttonAmountClass = "cancel-amount";
+        shouldDisableToolbar = true;
+        gamePlayComponent?.updateToolbarState();
         if ((this.roundCountDown <= 1500 )&& this.currentRoundState == 1) {
           //console.log("HIT1111")
           isDisabled = true;
@@ -2778,9 +2780,13 @@ export class BetButtons2 {
         buttonAmount2 = "Waiting For Next Round";
         buttonTextClass2 = "cancel-next-round-text";
         buttonAmountClass2 = "next-round-small";
+        shouldDisableToolbar = true;
+        gamePlayComponent?.updateToolbarState();
         break;
 
       case "cashout":
+        shouldDisableToolbar = true;
+        gamePlayComponent?.updateToolbarState();
         lastChildClass2 = "cashout-last-child-panel2";
         this.previousLastChildClass = lastChildClass2;
         let betAmount = 0;
@@ -2884,6 +2890,8 @@ export class BetButtons2 {
         break;
 
       case "place_bet_next_round":
+        shouldDisableToolbar = false;
+        gamePlayComponent?.updateToolbarState()
         lastChildClass2 = "place-bet-last-child";
         this.previousLastChildClass = lastChildClass2;
         buttonText2 = "PLACE BET";

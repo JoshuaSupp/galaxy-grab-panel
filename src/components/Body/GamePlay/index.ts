@@ -103,6 +103,7 @@ export class GamePlayComponent {
             if (panel1) this.renderToolbar(panel1 as HTMLElement, 'single');
           }
           this.attachToggleEventListeners();
+          this.updateToolbarState();
         } catch (_) {
         }
       });
@@ -415,6 +416,7 @@ export class GamePlayComponent {
       this.betPanel.attachEventListeners();
       this.renderToolbar(panel1, 'single');
       this.attachToggleEventListeners();
+      this.updateToolbarState();
       panel2.innerHTML = "";
       panel2.classList.add("hide");
     }
