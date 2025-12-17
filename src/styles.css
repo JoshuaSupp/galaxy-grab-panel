@@ -49,10 +49,12 @@ body {
   margin-top:4px
 }
 
-#gamePlayIframeContainer,
-#gameplayIframeWrapper {
-  flex: 1;
-  height: calc(105dvh - var(--stageBoardOffset)) !important;
+#gameplayIframeWrapper{
+  border-radius: 16px;
+  display: flex;
+  flex-shrink: 0;
+  flex-basis: auto;
+  align-self: auto;
 }
 
 
@@ -865,8 +867,8 @@ body {
 @media (min-width: 481px) and (max-width: 1401px) {
   #gamePlayIframeContainer, 
   #gameplayIframeWrapper {
-    flex: 1 1 auto !important;
-    /* height: 322px; */
+    /* flex: 1 1 auto !important; */
+   height: 304px !important; 
   }
 }
 
@@ -8872,8 +8874,6 @@ input.buyInInput::placeholder {
   gap: 3px;
   flex: 1;
   border-radius: 8px;
-  margin-top: 3px;
-  max-height: 229px;
 }
 
 .bottom-bet-panel2 {
@@ -9734,9 +9734,14 @@ input.buyInInput::placeholder {
   }
 
   #gameplayIframeWrapper {
-    height: 100% !important;
-    flex: 1 1 auto;
+    height: 303px !important;
+    /* flex: 1 1 auto; */
   } 
+
+  #gamePlayContainer:has(#singleBetPanelContainer:not(.hide)) #gameplayIframeWrapper {
+    height: 400px !important;
+    flex: 1 1 auto !important;
+  }
 
   #gamePlayIframeContainer{
     flex: 1 1 auto;
@@ -9787,13 +9792,6 @@ input.buyInInput::placeholder {
     max-width: 200px;
   }
 
-}
-
-@media (max-width: 808px){
-  #gamePlayContainer{
-    height: 600px!important;
-    /* max-height: 500px; */
-  }
 }
 
 /* Bottom actions bar: positions Auto Play (left) and Auto Cash Out (right) */
@@ -10221,5 +10219,4 @@ input.buyInInput::placeholder {
     max-width: fit-content !important;
   }
 }
-
 
