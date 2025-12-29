@@ -2963,6 +2963,7 @@ export class BetButtons {
 
       case "none":
         lastChildClass = "crashed-bet-last-child";
+        buttonTextClass = "you-won-text";
         buttonText = "Crashed";
         buttonAmountClass = "loading-amount";
         // isDisabled = true;
@@ -2970,6 +2971,7 @@ export class BetButtons {
 
       case "bets_closed":
         lastChildClass = "bets-closed-last-child";
+        buttonTextClass = "you-won-text";
         buttonText = "Bets Closed";
         // isDisabled = true;
         break;

@@ -182,10 +182,10 @@ export class AutoCashoutBet2 {
     return `
       </style>
       <div class="auto-cashout-bet2">
-        <span class="auto-cashout-bet2-label">Auto Cash Out</span>
         <div class="auto-cashout-bet1-radio-wrapper">
           <input type="radio" id="autoCashoutBet2Radio" class="auto-cashout-bet1-radio" ${this.isEnabled ? 'checked' : ''}>
         </div> 
+        <span class="auto-cashout-bet2-label">Auto Cash Out</span>
         <div id="cashoutInputBet2Wrapper" class="cashout-input-bet1-wrapper" aria-disabled="${(!this.isEnabled).toString()}" style="${this.isEnabled ? '' : 'pointer-events: none; opacity: 0.9;'}">
           <input 
             type="text" 

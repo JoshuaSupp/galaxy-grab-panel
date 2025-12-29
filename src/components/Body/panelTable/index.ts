@@ -453,7 +453,7 @@ export class PanelTable {
             <div class="round-result-card"
                  style="
                     padding: 5px 5px;
-                    background: #150056;
+                    background: #4711BB;
                     border-radius: 12px;
                     color: #c9c9c9;
                     display: flex;
@@ -461,7 +461,7 @@ export class PanelTable {
                     align-items: center;
                  ">
                 <div style="font-size: 12px; opacity: 0.8;">Round Result</div>
-                <div style="font-size: 24px; font-weight: 600; color: #17E6D2;">${displayRate}x</div>
+                <div style="font-size: 24px; font-weight: 600; color: #EEE8FD;">${displayRate}x</div>
             </div>
         `;
     }
