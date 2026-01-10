@@ -5,6 +5,7 @@ export class AutoCashoutBet2 {
   cashoutValue: number = 1.01;
   onCashoutChange?: (cashoutValue: number | null) => void;
   private lastSentCashoutValue: number | null = null;
+  private onStateChangeCallback?: (isEnabled: boolean) => void;
 
   constructor(initialEnabled?: boolean, initialValue?: number) {
     this.loadConfigFromStore(); 
@@ -21,12 +22,17 @@ export class AutoCashoutBet2 {
     this.onCashoutChange = callback;
   }
 
+  setOnStateChange(callback: (isEnabled: boolean) => void) {
+    this.onStateChangeCallback = callback;
+  }
+
   setEnabled(enabled: boolean) {
     if (this.isEnabled !== enabled) {
       this.isEnabled = enabled;
       this.updateUI();
       const cashoutValue = this.isEnabled ? this.cashoutValue : null;
       this.onCashoutChange?.(cashoutValue);
+      this.onStateChangeCallback?.(this.isEnabled);
     }
   }
 
@@ -181,7 +187,7 @@ export class AutoCashoutBet2 {
   render() {
     return `
       </style>
-      <div class="auto-cashout-bet2">
+      <div class="auto-cashout-bet2">  
         <div class="auto-cashout-bet1-radio-wrapper">
           <input type="radio" id="autoCashoutBet2Radio" class="auto-cashout-bet1-radio" ${this.isEnabled ? 'checked' : ''}>
         </div> 

@@ -292,9 +292,8 @@ private setupCancelBetButtonObserver() {
 
   renderBetModeOnly() {
     return `
-            <div class="mode-toggle">
+            <div data-animate class="mode-toggle">
                 <div id="modeBet" class="mode-option-panel1 active">
-                    <div id="modeBetDot" class="mode-dot-panel1 billactive"></div>
                     <span>${getTranslation("Bet")}</span>
                 </div>
             </div>
@@ -303,13 +302,13 @@ private setupCancelBetButtonObserver() {
 
   betModeRender() {
     return `
-            <div class="mode-toggle">
+            <div data-animate class="mode-toggle">
                     <div id="modeBet" class="mode-option active">
-                        <div id="modeBetDot" class="mode-dot active"></div>
+                        <div id="modeBetDot" class="mode-dot active bet-mode-btn"></div>
                         <span>${getTranslation("Bet")}</span>
                     </div>
                     <div id="modeAuto" class="mode-option">
-                        <div id="modeAutoDot" class="mode-dot"></div>
+                       
                         <span>${getTranslation("Auto")}</span>
                     </div>
                 </div>
@@ -320,7 +319,6 @@ private setupCancelBetButtonObserver() {
     return `
             <div class="mode-toggle">
                 <div id="modeBet" class="mode-option">
-                    <div id="modeBetDot" class="mode-dot"></div>
                     <span>${getTranslation("Bet")}</span>
                 </div>
                 <div id="modeAuto" class="mode-option active">

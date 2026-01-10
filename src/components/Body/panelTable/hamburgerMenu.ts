@@ -1,13 +1,21 @@
 import { AvatarPopup } from "./avatarPopup";
+import { MyBetHistoryPopup } from "./myBetHistoryPopup";
 import { storeClass } from "../../../classes/GamePlay";
 import { gameSDKV2 } from "../../../websocket";
 import { playerAvatar } from "../../../pkg";
+import { HowToPlayPopup } from "./howtoPlayPopup";
+import { GameRulesPopup } from "./gameRulesPopup";
+import { GameLimitsPopup } from "./gameLimitsPopup";
 
 export class HamburgerMenu {
   private backdropEl: HTMLElement | null = null;
   private closeBtnEl: HTMLElement | null = null;
   private avatarPopup: AvatarPopup | null = null;
+  private betHistoryPopup: MyBetHistoryPopup | null = null;
   private configAvatar: string = "";
+  private howToPlayPopup: HowToPlayPopup | null = null;
+  private gameLimitsPopup: GameLimitsPopup | null = null;
+  private gameRulesPopup: GameRulesPopup = GameRulesPopup.getInstance();
 
   private getAvatarSrc(id?: string | number): string {
     const configHasValue =
@@ -45,6 +53,52 @@ export class HamburgerMenu {
   }
    
 
+  private sendToggleMessageToIframe(
+    setting: "sound" | "music" | "animation",
+    enabled: boolean
+  ) {
+    const iframe = document.getElementById(
+      "gameplayIframe"
+    ) as HTMLIFrameElement | null;
+    if (!iframe || !iframe.contentWindow) {
+      return;
+    }
+
+    let type: string;
+    if (setting === "sound") {
+      type = "SOUND_TOGGLE";
+    } else if (setting === "music") {
+      type = "MUSIC_TOGGLE";
+    } else {
+      type = "STOP_BACKGROUND";
+    }
+
+    console.log("[HamburgerMenu] Sending iframe toggle message", {
+      type,
+      setting,
+      enabled,
+    });
+
+    if (type === "STOP_BACKGROUND") {
+      iframe.contentWindow.postMessage(
+        {
+          type,
+          data: !enabled,
+        },
+        "*"
+      );
+    } else {
+      iframe.contentWindow.postMessage(
+        {
+          type,
+          setting,
+          enabled,
+        },
+        "*"
+      );
+    }
+  }
+
   mount() {
     const modalRoot = document.body;
     if (!document.getElementById("hamburger-backdrop")) {
@@ -75,24 +129,107 @@ export class HamburgerMenu {
       this.avatarPopup.mount();
     }
 
+    if (!this.betHistoryPopup) {
+      this.betHistoryPopup = new MyBetHistoryPopup();
+      this.betHistoryPopup.mount();
+    }
+
+    if (!this.howToPlayPopup) {
+      this.howToPlayPopup = new HowToPlayPopup();
+      this.howToPlayPopup.mount();
+    }
+
+    if (!this.gameLimitsPopup) {
+      this.gameLimitsPopup = new GameLimitsPopup();
+      this.gameLimitsPopup.mount();
+    }
+
     const changeAvatarBtn = document.getElementById("hamburger-change-avatar");
     changeAvatarBtn?.addEventListener("click", () => {
       this.avatarPopup?.show();
       this.close();
     });
 
-    const toggleSwitches = document.querySelectorAll('.menu-item-toggle .toggle-switch');
-    toggleSwitches.forEach(toggle => {
-      toggle.addEventListener('click', (e) => {
+    // Add click handler for My Bet History
+    const myBetHistoryBtn = document.getElementById("my-bet-history-btn");
+    if (myBetHistoryBtn) {
+      myBetHistoryBtn.addEventListener("click", () => {
+        this.betHistoryPopup?.open();
+        this.close();
+      });
+      (myBetHistoryBtn as HTMLElement).style.cursor = "pointer";
+    }
+
+    const howToPlayBtn = document.getElementById("how-to-play-btn");
+    if (howToPlayBtn) {
+      howToPlayBtn.addEventListener("click", () => {
+        this.howToPlayPopup?.open();
+        this.close();
+      });
+      (howToPlayBtn as HTMLElement).style.cursor = "pointer";
+    }
+
+    const gameLimitsBtn = document.getElementById("game-limits-btn");
+    if (gameLimitsBtn) {
+      gameLimitsBtn.addEventListener("click", () => {
+        this.gameLimitsPopup?.open();
+        this.close();
+      });
+      (gameLimitsBtn as HTMLElement).style.cursor = "pointer";
+    }
+
+    const gameRulesBtn = document.getElementById("game-rules-btn");
+    if (gameRulesBtn) {
+      gameRulesBtn.addEventListener("click", () => {
+        this.gameRulesPopup.open();
+        this.close();
+      });
+      (gameRulesBtn as HTMLElement).style.cursor = "pointer";
+    }
+
+    const toggleSwitches = document.querySelectorAll(".menu-item-toggle .toggle-switch");
+    toggleSwitches.forEach((toggle) => {
+      toggle.addEventListener("click", (e) => {
         e.preventDefault();
         const checkbox = toggle.querySelector('input[type="checkbox"]') as HTMLInputElement;
         if (checkbox) {
           checkbox.checked = !checkbox.checked;
-          toggle.classList.toggle('on', checkbox.checked);
-          const settingName = toggle.closest('.menu-item-toggle')?.querySelector('span')?.textContent;
+          toggle.classList.toggle("on", checkbox.checked);
+          const settingName = toggle
+            .closest(".menu-item-toggle")
+            ?.querySelector("span")
+            ?.textContent;
           console.log(`${settingName} toggled:`, checkbox.checked);
+
+          const normalized = (settingName || "").trim().toLowerCase();
+          let settingKey: "sound" | "music" | "animation" | null = null;
+          if (normalized === "sound") settingKey = "sound";
+          if (normalized === "music") settingKey = "music";
+          if (normalized === "animation") settingKey = "animation";
+
+          if (settingKey) {
+            this.sendToggleMessageToIframe(settingKey, checkbox.checked);
+          }
         }
       });
+    });
+
+    toggleSwitches.forEach((toggle) => {
+      const checkbox = toggle.querySelector('input[type="checkbox"]') as HTMLInputElement;
+      const settingName = toggle
+        .closest(".menu-item-toggle")
+        ?.querySelector("span")
+        ?.textContent;
+
+      const normalized = (settingName || "").trim().toLowerCase();
+      let settingKey: "sound" | "music" | "animation" | null = null;
+      if (normalized === "sound") settingKey = "sound";
+      if (normalized === "music") settingKey = "music";
+      if (normalized === "animation") settingKey = "animation";
+
+      if (settingKey && checkbox) {
+        this.sendToggleMessageToIframe(settingKey, checkbox.checked);
+      }
     });
 
     const nameEl = document.querySelector(".hamburger-user-name") as HTMLElement | null;
@@ -139,7 +276,9 @@ export class HamburgerMenu {
     return `
       <div id="hamburger-backdrop" class="hamburger-menu-backdrop hide">
         <div class="hamburger-menu-panel" role="dialog" aria-modal="true" aria-label="Menu">
-          <button id="hamburger-close-btn" class="hamburger-close" aria-label="Close">✕</button>
+          <button id="hamburger-close-btn" class="hamburger-close" aria-label="Close">
+            <img src="./assets/icons/hamburger-close-icon.svg" style="width: 16px; height: 16px;" alt="Close"/>
+          </button>
           <div class="hamburger-menu-content">
             <div class="hamburger-user-header">
               <div class="hamburger-user-left">
@@ -181,10 +320,10 @@ export class HamburgerMenu {
                   </span>
                 </label>
               </li>
-              <li>My Bet History</li>
-              <li>How To Play</li>
-              <li>Game Rules</li>
-              <li>Provably Fair Settings</li>
+              <li id="my-bet-history-btn">My Bet History</li>
+              <li id="game-limits-btn">Game Limits</li>
+              <li id="how-to-play-btn">How To Play</li>
+              <li id="game-rules-btn">Game Rules</li>
             </ul>
           </div>
         </div>

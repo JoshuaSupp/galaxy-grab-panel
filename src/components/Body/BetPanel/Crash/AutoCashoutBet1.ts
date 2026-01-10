@@ -7,6 +7,7 @@ export class AutoCashoutBet1 {
   cashoutValue: number = 1.01;
   onCashoutChange?: (cashoutValue: number | null) => void;
   private lastSentCashoutValue: number | null = null;
+  private onStateChangeCallback?: (isEnabled: boolean) => void;
 
   constructor(initialEnabled?: boolean, initialValue?: number) {
     this.loadConfigFromStore(); 
@@ -23,6 +24,10 @@ export class AutoCashoutBet1 {
     this.onCashoutChange = callback;
   }
 
+  setOnStateChange(callback: (isEnabled: boolean) => void) {
+    this.onStateChangeCallback = callback;
+  }
+
   // Toggle between OFF and ON
   setEnabled(enabled: boolean) {
     if (this.isEnabled !== enabled) {
@@ -30,6 +35,7 @@ export class AutoCashoutBet1 {
       this.updateUI();
       const cashoutValue = this.isEnabled ? this.cashoutValue : null;
       this.onCashoutChange?.(cashoutValue);
+      this.onStateChangeCallback?.(this.isEnabled);
     }
   }
 
@@ -192,11 +198,11 @@ export class AutoCashoutBet1 {
   render() {
     return `
       </style>   
-      <div class="auto-cashout-bet1">
+      <div class="auto-cashout-bet1">          
         <div class="auto-cashout-bet1-radio-wrapper">
           <input type="radio" id="autoCashoutBet1Radio" class="auto-cashout-bet1-radio" ${this.isEnabled ? 'checked' : ''}>
         </div>
-         <span class="auto-cashout-bet1-label">Auto Cash Out</span>    
+        <span class="auto-cashout-bet1-label">Auto Cash Out</span>  
         <div 
           class="cashout-input-bet1-wrapper ${this.isEnabled ? '' : 'disabled'}" 
           aria-disabled="${!this.isEnabled}" 

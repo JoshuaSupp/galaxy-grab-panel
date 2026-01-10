@@ -17,6 +17,24 @@ export const updateMinAmount = (value: boolean) => {
   isMinAmount = value;
 };
 
+
+const BET_AMOUNT_STORAGE_KEY = 'lastBetAmount2';
+const saveLastBetAmount = (amount: string): void => {
+  try {
+    localStorage.setItem(BET_AMOUNT_STORAGE_KEY, amount);
+  } catch (error) {
+    console.warn('Failed to save bet amount to localStorage:', error);
+  }
+};
+const getLastBetAmount = (): string | null => {
+  try {
+    return localStorage.getItem(BET_AMOUNT_STORAGE_KEY);
+  } catch (error) {
+    console.warn('Failed to read bet amount from localStorage:', error);
+    return null;
+  }
+};
+
 export class InputComponent2 {
   activeGameMode: string;
   betAmount: string;
@@ -32,7 +50,12 @@ export class InputComponent2 {
      if (unfinishedBetAmount > 0 && (betResult || manualCashout || autocashoutResult2)) {
           this.betAmount = unfinishedBetAmount.toString();
       } else {
-          this.syncFromStore();
+          const lastBetAmount = getLastBetAmount();
+          if (lastBetAmount) {
+            this.betAmount = lastBetAmount;
+          } else {
+            this.syncFromStore();
+          }
       }
     
     const config = storeClass.getConfig();
@@ -99,6 +122,7 @@ export class InputComponent2 {
     const unfinishedAmount = unfinishedBetAmount.toString();
       if (unfinishedAmount !== this.betAmount) {
           this.betAmount = unfinishedAmount;
+          saveLastBetAmount(unfinishedAmount);
           this.updateInputDisplay();
       }
     return;
@@ -114,6 +138,7 @@ export class InputComponent2 {
 
     if (newBetAmount !== this.betAmount) {
       this.betAmount = newBetAmount;
+      saveLastBetAmount(newBetAmount);
       this.updateInputDisplay();
       this.notifyRouletteSelector();
     }
@@ -144,9 +169,11 @@ export class InputComponent2 {
     if (isNaN(numericValue) || numericValue < 0) {
       return; 
     }
+    this.betAmount = inputAmount;
+    saveLastBetAmount(inputAmount);
     updateBetByValue2(inputAmount, storeClass.getLocalBets());
     this.notifyRouletteSelector();
-}
+  }
   private notifyRouletteSelector(): void {
     const event = new CustomEvent('betAmountChanged', {
       detail: {
@@ -347,6 +374,7 @@ export class InputComponent2 {
     const newAmount = Math.max(currentAmount - 1, this.minBetAmount);
     if (newAmount !== currentAmount) {
       this.betAmount = newAmount.toString();
+      saveLastBetAmount(this.betAmount);
       updateBetByValue2(this.betAmount, storeClass.getLocalBets());
       this.updateInputDisplay();
       this.notifyRouletteSelector();
@@ -360,6 +388,7 @@ export class InputComponent2 {
     const newAmount = Math.min(currentAmount + 1, this.maxBetAmount);
     if (newAmount !== currentAmount) {
       this.betAmount = newAmount.toString();
+      saveLastBetAmount(this.betAmount);
       updateBetByValue2(this.betAmount, storeClass.getLocalBets());
       this.updateInputDisplay();
       this.notifyRouletteSelector();

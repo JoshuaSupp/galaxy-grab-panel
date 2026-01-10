@@ -36,6 +36,8 @@ export class PanelTable {
     private userCodeToUsernameMap: Map<string, string> = new Map();
     private roundStats: { totalCashedOutAmount: number; totalPlayersBet: number ; totalBets: number} = { totalCashedOutAmount: 0, totalPlayersBet: 0, totalBets: 0 };
     private crashRate: string = "";
+    private loadingStates: { [key: string]: boolean } = { all: false, previous: false, top: false };
+    private timeoutIds: Set<number> = new Set();
 
 
     constructor() {
@@ -64,14 +66,79 @@ export class PanelTable {
         //         status: 'loss'
         //     }
         // ];
+        
         this.setupCrashServiceIntegration();
         this.currencyCode;
-        setTimeout(() => this.updateContainerBackground(), 100);
+        this.setTimeout(() => this.updateContainerBackground(), 100);
     }
 
     private get currencyCode(): string {
-        const config = storeClass.getConfig();
-        return config?.currency.currencyCode || '';
+        const config = this.crashService.getConfig();
+        return config?.gameSettings.currencySettings.currencyCode || '';
+    }
+
+    private getCurrency(): string {
+        // Priority 1: Get from URL parameters (case-insensitive key match)
+        const urlParams = new URLSearchParams(window.location.search);
+        let urlCurrency: string | null = null;
+        urlParams.forEach((value, key) => {
+        if (urlCurrency) {
+            return;
+        }
+        const normalizedKey = key.toLowerCase();
+        if (normalizedKey === 'currency' || normalizedKey === 'currencycode') {
+            urlCurrency = value;
+        }
+        });
+        const config = storeClass.getConfig?.() || {};
+        const configCurrency =
+        config.currencyCode ||
+        config.currency?.code ||
+        config.currency?.symbol ||
+        config.defaultCurrency;
+
+        // Priority 3: Fallback to any globally exposed currency (if present)
+        const globalCurrency = (window as any)?.currencyCode || (window as any)?.Currency || (window as any)?.currency;
+
+        const resolved = (urlCurrency || configCurrency || globalCurrency || 'USD').toString().trim();
+        return resolved.toUpperCase();
+    }
+
+    private setTimeout(callback: () => void, delay: number): number {
+        const timeoutId = window.setTimeout(() => {
+            this.timeoutIds.delete(timeoutId);
+            callback();
+        }, delay);
+        this.timeoutIds.add(timeoutId);
+        return timeoutId;
+    }
+
+    private clearAllTimeouts(): void {
+        this.timeoutIds.forEach(timeoutId => {
+            window.clearTimeout(timeoutId);
+        });
+        this.timeoutIds.clear();
+    }
+
+    private getCurrencySymbol(currency?: string): string {
+    const currencyCode = currency || this.getCurrency();
+    
+    const currencySymbols: Record<string, string> = {
+      'USD': '$',
+      'EUR': '€',
+      'TRY': '₺',
+      'INR': '₹',
+      'BRL': 'R$',
+      'KGS': 'лв',
+      'AZN': '₼',
+      'MXN': 'MX$',
+      'CLP': '$',
+      'CAD': 'C$',
+      'ARS': '$',
+      'KES': 'KSh'
+    };
+    
+    return currencySymbols[currencyCode] || currencyCode;
     }
 
     private formatUsername(username: string): string {
@@ -126,9 +193,17 @@ export class PanelTable {
         return result;
     }
 
+    private formatWinAmountForTopTab(winAmount: number): string {
+        const amountStr = winAmount.toFixed(2);
+        const [beforeDecimal, afterDecimal] = amountStr.split('.');
+        return `<span style="color: var(--Teal-400, var(--Colors-Teal-400, #EE46BC));">${beforeDecimal}</span><span style="color: var(--Teal-400, var(--Colors-Teal-400, #EE46BC));">.${afterDecimal}</span>`;
+    }
+
     private renderTableRows(): string {
         const filteredData = this.getFilteredData();
-        
+        if (this.isTabLoading(this.currentTab)) {
+            return this.getLoaderHtml();
+        }
         if (filteredData.length === 0) {
             return `
                 <div class="empty-state">
@@ -156,13 +231,18 @@ export class PanelTable {
                         <span class="player-name">${this.formatUsername(bet.player)}</span>
                     </div>
                     <div class="row-item bet-amount-table" style="width: 25%;">
-                        ${bet.betAmount.toFixed(2)}
+                        ${this.getCurrencySymbol()}${bet.betAmount.toFixed(2)}
                     </div>
                     <div class="row-item multiplier" style="width: 20%;">
-                        ${bet.status === 'active' ? '' : bet.multiplier > 0 ? bet.multiplier.toFixed(2) + 'x' : ''}
+                        ${bet.status === 'active' ? '' : bet.multiplier > 0 ?  bet.multiplier.toFixed(2) + 'x' : ''}
                     </div>
                     <div class="row-item win-amount ${bet.status}" style="width: 25%;">
-                        ${bet.status === 'win' ? bet.winAmount.toFixed(2) : bet.status === 'loss' ? '0.00' : ''}
+                        ${bet.status === 'win'
+                            ? `${this.getCurrencySymbol()}${isTopTab ? this.formatWinAmountForTopTab(bet.winAmount) : bet.winAmount.toFixed(2)}`
+                            : bet.status === 'loss'
+                                ? `${this.getCurrencySymbol()}0.00`
+                                : ''
+                        }
                     </div>
                 </div>
             </div>
@@ -195,9 +275,12 @@ export class PanelTable {
     switchTab(tab: 'all' | 'previous' | 'top'): void {
         this.currentTab = tab;
         if (tab === 'previous') {
+            this.setLoadingState('previous', true);
             this.fetchMyBetsHistory();
         }
-        
+        if (tab === 'top' && this.topBetsData.length === 0) {
+            this.setLoadingState('top', true);
+        }    
         this.refreshTable();
     }
 
@@ -230,6 +313,23 @@ export class PanelTable {
         });
     }
 
+    private setLoadingState(tab: string, isLoading: boolean): void {
+        this.loadingStates[tab] = isLoading;
+        this.refreshTable();
+    }
+
+    private isTabLoading(tab: string): boolean {
+        return this.loadingStates[tab] || false;
+    }
+
+    private getLoaderHtml(): string {
+        return `
+            <div class="panel-table-loader">
+                <div class="panel-table-loader-spinner"></div>
+            </div>
+        `;
+    }
+
     private setupCrashServiceIntegration(): void {
         if (CRASH_GAME_IDS.includes(gameIdG) && gameSDKV2) {
             this.crashService = gameSDKV2;
@@ -241,6 +341,7 @@ export class PanelTable {
                     if (Array.isArray(data) && data.length > 0) {
                         this.updateTopBetsData(data);
                     }
+                    this.setLoadingState('top', false);
                 });
             } else {
                 // console.warn("onTopBetsUpdates method not available in crash service");
@@ -269,6 +370,7 @@ export class PanelTable {
                         this.updateMyBetsData(data.bets, data.avatar, data.username);
                         //console.log("BET_HISTORY_RECEIVED_AVATAR", data.username);
                     }
+                    this.setLoadingState('previous', false);
                 });
             } else {
                 // console.warn("onBetHistory method not available in crash service");
@@ -370,7 +472,7 @@ export class PanelTable {
 
             if (shouldRemove) {
                 const timeout = (bet.result === 'cancelled') ? 5000 : 6000;
-                setTimeout(() => {
+                this.setTimeout(() => {
                     this.removeBetById(bet.betId);
                 }, timeout);
             }
@@ -453,15 +555,18 @@ export class PanelTable {
             <div class="round-result-card"
                  style="
                     padding: 5px 5px;
-                    background: #4711BB;
+                    background: var(--Colors-Teal-700, #4711BB);
                     border-radius: 12px;
-                    color: #c9c9c9;
+                    color: var(--Teal-50, var(--Colors-Teal-50, #EEE8FD));;
                     display: flex;
                     flex-direction: column;
                     align-items: center;
+                    margin-top: 5px;
+                    margin-right: 8px;
+                    margin-left: 8px;
                  ">
-                <div style="font-size: 12px; opacity: 0.8;">Round Result</div>
-                <div style="font-size: 24px; font-weight: 600; color: #EEE8FD;">${displayRate}x</div>
+                <div style="font-size: 11px; font-weight: 400;">Round Result</div>
+                <div style="font-size: 32px; font-weight: 600; color: var(--Colors-Warning-25, var(--Colors-Warning-25, #EEE8FD));">${displayRate}x</div>
             </div>
         `;
     }
@@ -492,7 +597,7 @@ export class PanelTable {
                     <div class="panel-stats">
                         <div class="bet-count">
                             ${this.getTopAvatarsHtml()}
-                            <span class="bet-count-total">${totalBets}/500<span class="bet-count-text"> Bets</span></span>
+                            <span class="bet-count-total">${totalBets}/${totalBets}<span class="bet-count-text"> Bets</span></span>
                         </div>
                         <div class="total-win">
                             ${totalWinTRY.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
@@ -517,5 +622,9 @@ export class PanelTable {
                 </div>
             </div>
         `;
+    }
+
+    public destroy(): void {
+        this.clearAllTimeouts();
     }
 }

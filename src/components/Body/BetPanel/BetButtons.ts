@@ -399,8 +399,8 @@ export class BetButtons {
   }
 
   private get currencyCode(): string {
-    const config = storeClass.getConfig();
-    return config?.currencyCode || config?.currency?.symbol || "USD";
+     const config = this.crashService.getConfig();
+     return config?.gameSettings.currencySettings.currencyCode || '';
   }
 
   /**
@@ -526,7 +526,7 @@ export class BetButtons {
           if (this.currentRoundState == 1 || this.currentRoundState == 0) {
             this.updateButtonStateInStore("place_bet");
             //console.log("HITRC",this.buttonState)
-          } else if (this.currentRoundState == 2 && this.autobetStopped && Object.keys(this.autobetStopped).length > 0 ) {
+          } else if (this.currentRoundState == 2  ) {
             //console.log("HIT0")
             this.updateButtonStateInStore("place_bet_next_round");
           }
@@ -882,9 +882,7 @@ export class BetButtons {
           this.buttonState != "you_won" &&
           this.buttonState != "you_lost" &&
           this.buttonState != "stop_auto_bet" &&
-          this.buttonState == "bets_closed" &&
-          this.cashoutResult == null &&
-          this.autobetStopped && Object.keys(this.autobetStopped).length > 0
+          this.buttonState == "bets_closed" 
         ) {
           //console.log("HIT61");
           this.updateButtonStateInStore("place_bet_next_round");
@@ -1468,7 +1466,7 @@ export class BetButtons {
           //   break;
 
           case "you_won":
-            buttonTextElement.textContent = "You Won!";
+            buttonTextElement.textContent = "YOU WON!";
             if (buttonAmountElement) {
               const winAmount = Number(this.cashoutAmount ?? 0);
               const formattedWinAmount =
@@ -1480,7 +1478,7 @@ export class BetButtons {
             break;
 
           case "you_lost":
-            buttonTextElement.textContent = "You Lost!";
+            buttonTextElement.textContent = "YOU LOST!";
             break;
 
           case "please_wait":
@@ -1493,10 +1491,10 @@ export class BetButtons {
 
           // case 'stop_auto_bet':
           //   if (this.totalNumberOfBets == 0 ){
-          //     buttonTextElement.textContent = 'Stop Autoplay (∞) 2';
+          //     buttonTextElement.textContent = 'STOP AUTOPLAY (∞) 2';
           //   } else {
           //     const remainingBets = this.totalNumberOfBets - this.currentAutoBetRound;
-          //     buttonTextElement.textContent = `Stop Autoplay (${remainingBets})`;
+          //     buttonTextElement.textContent = `STOP AUTOPLAY (${remainingBets})`;
           //   }
           //   break;
 
@@ -1505,11 +1503,11 @@ export class BetButtons {
             break;
 
           case "none":
-            buttonTextElement.textContent = "Crashed";
+            buttonTextElement.textContent = "CRASHED";
             break;
 
           case "bets_closed":
-            buttonTextElement.textContent = "Bets Closed";
+            buttonTextElement.textContent = "BETS CLOSED";
             break;
 
           default:
@@ -2678,7 +2676,7 @@ export class BetButtons {
           if (this.currentMultiplier >= this.currentAutoRate) {
             if (this.totalNumberOfBets == 0) {
               buttonText = `<div style="display: flex; flex-direction: column; align-items: center; line-height: 1.1;">
-                  <span style="font-size: 0.9em;">Stop Autoplay/span>
+                  <span style="font-size: 0.9em;">Stop Autoplay</span>
                   <span style="font-size: 0.8em;">(∞)</span>
                 </div>`;
             } else {
@@ -2934,7 +2932,7 @@ export class BetButtons {
 
       case "you_lost":
         lastChildClass = "you-lost-last-child-panel1";
-        buttonText = "You Lost!";
+        buttonText = "YOU LOST!";
         buttonTextClass = "you-lost-text";
         buttonAmountClass = "you-lost-amount";
         isDisabled = true;
@@ -2942,7 +2940,7 @@ export class BetButtons {
 
       case "you_won":
         lastChildClass = "you-won-last-child";
-        buttonText = `You Won!`;
+        buttonText = "YOU WON!";
         const winAmount = Number(this.cashoutAmount ?? 0);
         const formattedWinAmount =
           winAmount % 1 === 0 ? winAmount.toFixed(0) : winAmount.toFixed(2);
@@ -2963,16 +2961,14 @@ export class BetButtons {
 
       case "none":
         lastChildClass = "crashed-bet-last-child";
-        buttonTextClass = "you-won-text";
-        buttonText = "Crashed";
+        buttonText = "CRASHED";
         buttonAmountClass = "loading-amount";
         // isDisabled = true;
         break;
 
       case "bets_closed":
         lastChildClass = "bets-closed-last-child";
-        buttonTextClass = "you-won-text";
-        buttonText = "Bets Closed";
+        buttonText = "BETS CLOSED";
         // isDisabled = true;
         break;
 

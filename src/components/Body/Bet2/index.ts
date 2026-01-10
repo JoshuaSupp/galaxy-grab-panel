@@ -101,6 +101,12 @@ export class BetPanel2 {
     this.liveUpdateTableCrash = new LiveUpdateTableCrash();
     this.buttons2 = new BetButtons2(this.modeSelector, this.autoPlayButton2);
 
+    this.autoCashoutBet2.setOnStateChange((isEnabled) => {
+      this.autoPlayButton2.setAutoCashoutEnabled(isEnabled);
+    });
+    
+    this.autoPlayButton2.setAutoCashoutEnabled(this.autoCashoutBet2.isEnabled);
+
     this.autoGenerateBlocksToggle = new AutoGenerateBlocksToggle({
       checked: true,
     });
@@ -682,34 +688,35 @@ export class BetPanel2 {
                           ${modeSelectorContent}
                     </div>
                       <div class="bet-module-aviator">
-                      <div class="bet-module-wrapper">
+                        <div class="bet-module-wrapper">
+                          <div class="bet-left-wrapper">
                             <div class="bet-selector-wrapper2">
                                 ${inputContent}
                             </div>
                             <div class="prefixed-buttons-wrapper2">
                                 ${preFixedButtonsContent}
-                           </div>
+                            </div>
+                          </div>
                           <div id="bet2-buttons-wrapper" class="bet-module-4">
                             ${buttonsContent}
                           </div>
-                          </div>
-                          <div class="bet-cashout-auto-wrapper">
-                     
-                            ${
+                        </div>
+                        <div class="bet-cashout-auto-wrapper">
+                          ${
                             this.currentMode === "auto"
                               ? `<div class="bet-module-auto-play">
-                                ${this.autoPlayButton2.render()}
-                                </div>
-                                <div class="auto-cashout-bet2-wrapper">
-                                ${autoCashoutBet2Content}
-                                </div>`
+                                    ${this.autoPlayButton2.render()}
+                                  </div>
+                                  <div class="auto-cashout-bet2-wrapper">
+                                    ${autoCashoutBet2Content}
+                                  </div>`
                               : ""
                           }          
-                          </div>
+                        </div>
 
-                        </div> 
-                      
-                        <div id="contentBlock" class="hide"></div>
+                      </div> 
+                    
+                      <div id="contentBlock" class="hide"></div>
             `,
     };
     const gameType = this.getGameType();

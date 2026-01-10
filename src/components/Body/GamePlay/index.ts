@@ -5,6 +5,48 @@ import { BetPanel2 } from "../Bet2";
 import { shouldDisableToolbar } from "../BetPanel/BetButtons2";
 export let burgerMenuOpen = false;
 import { GameTypeManager } from "./Adapters/GameTypeManager";
+import { gameSDKV2 } from "../../../websocket";
+
+class MultiplierStripComponent {
+  private container: HTMLElement | null = null;
+  private strip: HTMLElement | null = null;
+  private roundMultipliers: number[] = [];
+
+  init() {
+    this.container = document.querySelector(".multiplier-strip-container") as HTMLElement | null;
+    this.strip = document.querySelector(".multiplier-strip") as HTMLElement | null;
+    this.render();
+  }
+
+  addMultiplier(multiplier: number) {
+    this.roundMultipliers.unshift(multiplier);
+    if (this.roundMultipliers.length > 80) {
+      this.roundMultipliers = this.roundMultipliers.slice(0, 80);
+    }
+    this.render();
+  }
+
+  private getMultiplierColor(multiplier: number): string {
+    if (multiplier < 5) return "rgb(52, 180, 255)";
+    if (multiplier <= 20) return "#8A2BE2";
+    return "#FF1493";
+  }
+
+  private render() {
+    if (!this.strip) {
+      return;
+    }
+
+    this.strip.innerHTML = this.roundMultipliers
+      .map(
+        (multiplier) =>
+          `<div class="multiplier-item" style="color: ${this.getMultiplierColor(multiplier)}">
+          ${multiplier.toFixed(2)}x
+        </div>`
+      )
+      .join("");
+  }
+}
 
 export class GamePlayComponent {
   currentNumberElement: HTMLElement | null;
@@ -15,6 +57,7 @@ export class GamePlayComponent {
   private betPanel: BetPanel;
   private bet2Panel: BetPanel2;
   private isDualPanel: boolean = true;
+  private multiplierStrip: MultiplierStripComponent;
 
   constructor() {
     this.currentNumberElement = null;
@@ -27,16 +70,21 @@ export class GamePlayComponent {
 
     this.betPanel = new BetPanel();
     this.bet2Panel = new BetPanel2();
+    this.multiplierStrip = new MultiplierStripComponent();
   }
 
   init() {
     const gamePlay = `
         <div id="gamePlayContainer" class="gamePlayContainer nonSelect" dir="ltr">
             <div id="gamePlayIframeContainer" class="gamePlayWrapper nonSelect" dir="ltr">
+                <div class="multiplier-strip-container">
+                  <div class="multiplier-strip"></div>
+                </div>
                 <div id="gameplayIframeWrapper" style="border-radius: 16px;display: flex;">
                     <!-- Iframe for external gameplay application -->
                     <iframe 
                         id="gameplayIframe" 
+                        allow="autoplay; encrypted-media"
                         src="about:blank"
                         sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-pointer-lock allow-modals"
                         data-pixi="true"
@@ -91,6 +139,15 @@ export class GamePlayComponent {
       this.bet2Panel.attachEventListeners();
       this.attachToggleEventListeners();
       this.updatePanelsView();
+      this.multiplierStrip.init();
+
+      if (typeof gameSDKV2.onRoundProgress === "function") {
+        gameSDKV2.onRoundProgress().subscribe((data: any) => {
+          if (data && data.isCrash === true && data.currentMultiplier) {
+            this.multiplierStrip.addMultiplier(data.currentMultiplier);
+          }
+        });
+      }
 
       window.addEventListener('bet-panels-content-updated', (e: any) => {
         try {

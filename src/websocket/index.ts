@@ -47,7 +47,7 @@ export class Websocket {
   private async fallbackLogin(): Promise<string> {
     try {
       const credentials = this.generateRandomCredentials();
-      console.log('[Websocket] No operatorUserToken found, attempting fallback login with:', credentials.username);
+      //console.log('[Websocket] No operatorUserToken found, attempting fallback login with:', credentials.username);
       const response = await fetch('http://10.255.254.44:3003/login', {
         method: 'POST',
         headers: {
@@ -63,7 +63,7 @@ export class Websocket {
       if (!operatorUserToken) {
         throw new Error('No operatorUserToken received from fallback login');
       }
-      console.log('[Websocket] Fallback login successful');
+      //console.log('[Websocket] Fallback login successful');
       return operatorUserToken;
     } catch (error) {
       console.error('[Websocket] Fallback login failed:', error);
@@ -120,18 +120,61 @@ export class Websocket {
     return true;
   }
 
+  private sendMessageToIframe(type: string, data: any = {}): void {
+    const iframe = document.getElementById('gameplayIframe') as HTMLIFrameElement;
+    //console.log(`[Websocket] Attempting to send message to iframe: ${type}`, { iframeFound: !!iframe, hasContentWindow: !!iframe?.contentWindow });
+    
+    if (iframe && iframe.contentWindow) {
+      iframe.contentWindow.postMessage({ type, ...data }, '*');
+      //console.log(`[Websocket] Successfully sent message to gameplay iframe: ${type}`, data);
+
+      // Schedule audio unlock on next user click
+      if (type === 'GAME_STARTED') {
+        this.unlockAudioOnFirstClick();
+      }
+    } else {
+      //console.warn(`[Websocket] Could not send message to iframe: ${type} - iframe not found or not loaded`);
+      if (!iframe) {
+        //console.warn('[Websocket] iframe element with id "gameplayIframe" not found in DOM');
+      } else if (!iframe.contentWindow) {
+        //console.warn('[Websocket] iframe found but contentWindow is not available - iframe may not be fully loaded');
+      }
+    }
+  }
+
+  private unlockAudioOnFirstClick(): void {
+    const iframe = document.getElementById('gameplayIframe') as HTMLIFrameElement;
+    if (!iframe || !iframe.contentWindow) return;
+    let done = false;
+    const sendUnlock = () => {
+      if (done) return; 
+      done = true;
+      iframe.contentWindow.postMessage({ type: 'SOUND_TOGGLE', data: { setting: 'sound', enabled: true } }, '*');
+      iframe.contentWindow.postMessage({ type: 'MUSIC_TOGGLE', data: { setting: 'music', enabled: true } }, '*');
+      window.removeEventListener('click', sendUnlock, true);
+      window.removeEventListener('pointerdown', sendUnlock, true);
+    };
+    window.addEventListener('click', sendUnlock, { once: true, capture: true });
+    window.addEventListener('pointerdown', sendUnlock, { once: true, capture: true });
+  }
+
   private setupGameCanStartListener(): void {
     window.addEventListener('message', (event) => {
+      console.log("[Websocket] Received message from iframe:", event.data);
       if (event.data.type == 'GAME_CAN_START'){
+          console.log("[Websocket] GAME_CAN_START received from iframe - processing...");
           this.gameCanStart = true;
           this.checkAndHideSpinner();
+          this.sendMessageToIframe('GAME_STARTED', { timestamp: Date.now() });
       }
     });
 
     if (gameSDKV2 && typeof gameSDKV2.on === 'function') {
       gameSDKV2.on('GAME_CAN_START', () => {
+        //console.log("[Websocket] GAME_CAN_START event received from SDK");
         this.gameCanStart = true;
         this.checkAndHideSpinner();;
+        this.sendMessageToIframe('GAME_STARTED', { timestamp: Date.now() });
       });
     }
 
@@ -231,7 +274,7 @@ export class Websocket {
       );
 
       gameSDKV2.onConfig().subscribe((data: any) => {
-        //console.log("CRASH_CONFIG_UPDATED", data.gameSettings.player.username);
+        console.log("CRASH_CONFIG_UPDATED", data.gameSettings.player.username);
         const alias = data?.gameSettings?.player?.username ?? "";
         const avatar = data?.gameSettings?.player?.avatar ?? "0"
         playerUsername = alias;

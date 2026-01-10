@@ -99,6 +99,12 @@ export class BetPanel {
     this.autoPlayButton = new AutoPlayButton();
     this.buttons = new BetButtons(this.modeSelector, this.autoPlayButton);
 
+    this.autoCashoutBet1.setOnStateChange((isEnabled) => {
+      this.autoPlayButton.setAutoCashoutEnabled(isEnabled);
+    });
+    
+    this.autoPlayButton.setAutoCashoutEnabled(this.autoCashoutBet1.isEnabled);
+
     this.autoGenerateBlocksToggle = new AutoGenerateBlocksToggle({
       checked: true,
     });
@@ -685,16 +691,18 @@ export class BetPanel {
                     </div>
                       <div class="bet-module-aviator">
                       <div class="bet-module-wrapper">
-                            <div class="bet-selector-wrapper">
-                                ${inputContent}
+                            <div class="bet-left-wrapper">
+                              <div class="bet-selector-wrapper">
+                                  ${inputContent}
+                              </div>
+                              <div class="prefixed-buttons-wrapper">
+                                  ${preFixedButtonsContent}
+                              </div>
                             </div>
-                            <div class="prefixed-buttons-wrapper">
-                                ${preFixedButtonsContent}
-                           </div>
-                          <div id="bet1-buttons-wrapper" class="bet-module-4">
-                            ${buttonsContent}
-                          </div>
-                          </div>
+                            <div id="bet1-buttons-wrapper" class="bet-module-4">
+                              ${buttonsContent}
+                            </div>
+                      </div>
                           <div class="bet-cashout-auto-wrapper">
                           ${
                             this.currentMode === "auto"
