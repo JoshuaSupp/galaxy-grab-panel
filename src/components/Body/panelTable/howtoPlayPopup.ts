@@ -1,9 +1,16 @@
 import { GameRulesPopup } from "./gameRulesPopup";
+import { getTranslatedText, initializeTranslation } from "../../../helpers/translationHelper";
+
+
 
 export class HowToPlayPopup {
   private backdropEl: HTMLElement | null = null;
   private closeBtnEl: HTMLElement | null = null;
   private gameRulesPopup: GameRulesPopup = GameRulesPopup.getInstance();
+
+  constructor (){
+    initializeTranslation();
+  }
 
   mount() {
     const modalRoot = document.body;
@@ -82,7 +89,7 @@ export class HowToPlayPopup {
         >
           <div class="howto-play-header">
             <span class="howto-play-header-title">
-              HOW TO PLAY?
+              ${getTranslatedText("How To Play?")}
             </span>
             <button
               id="howto-play-close-btn"
@@ -109,7 +116,7 @@ export class HowToPlayPopup {
                   />
                 </div>
                 <div class="howto-play-step-text">
-                  Make a bet, or even two at the same time and wait for the round to start.
+                  ${getTranslatedText("Make a bet, or even two at the same time and wait for the round to start.")}
                 </div>
               </div>
 
@@ -122,7 +129,7 @@ export class HowToPlayPopup {
                   />
                 </div>
                 <div class="howto-play-step-text">
-                  Watch the lucky aztec man. Your win is bet multiplied by the round multiplier.
+                  ${getTranslatedText("Watch the lucky aztec man. Your win is bet multiplied by the round multiplier.")}
                 </div>
               </div>
 
@@ -135,13 +142,13 @@ export class HowToPlayPopup {
                   />
                 </div>
                 <div class="howto-play-step-text">
-                  Cash out before the aztec man falls and the money is yours.
+                  ${getTranslatedText("Cash out before the aztec man falls and the money is yours.")}
                 </div>
               </div>
             </div>
 
             <a class="howto-play-rules-btn" href="#">
-              detailed rules
+              ${getTranslatedText("detailed rules")}
             </a>
           </div>
         </div>

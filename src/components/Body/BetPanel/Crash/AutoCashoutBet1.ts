@@ -1,6 +1,7 @@
 import { getTranslation } from "../../../../helpers/helper";
 import { storeClass } from "../../../../classes/GamePlay";
 import { gamePlayComponent } from "../../index"; 
+import { getTranslatedText, initializeTranslation } from "../../../../helpers/translationHelper";
 
 export class AutoCashoutBet1 {
   isEnabled: boolean = false; 
@@ -13,6 +14,7 @@ export class AutoCashoutBet1 {
     this.loadConfigFromStore(); 
     this.isEnabled = initialEnabled !== undefined ? initialEnabled : false;
     this.cashoutValue = initialValue !== undefined ? initialValue : 1.01;
+    initializeTranslation();
   }
 
   private loadConfigFromStore() {
@@ -202,7 +204,7 @@ export class AutoCashoutBet1 {
         <div class="auto-cashout-bet1-radio-wrapper">
           <input type="radio" id="autoCashoutBet1Radio" class="auto-cashout-bet1-radio" ${this.isEnabled ? 'checked' : ''}>
         </div>
-        <span class="auto-cashout-bet1-label">Auto Cash Out</span>  
+        <span class="auto-cashout-bet1-label">${getTranslatedText("Auto Cash Out")}</span>  
         <div 
           class="cashout-input-bet1-wrapper ${this.isEnabled ? '' : 'disabled'}" 
           aria-disabled="${!this.isEnabled}" 

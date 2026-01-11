@@ -6,6 +6,7 @@ import { playerAvatar } from "../../../pkg";
 import { HowToPlayPopup } from "./howtoPlayPopup";
 import { GameRulesPopup } from "./gameRulesPopup";
 import { GameLimitsPopup } from "./gameLimitsPopup";
+import { initializeTranslation, getTranslatedText } from "../../../helpers/translationHelper";
 
 export class HamburgerMenu {
   private backdropEl: HTMLElement | null = null;
@@ -16,6 +17,10 @@ export class HamburgerMenu {
   private howToPlayPopup: HowToPlayPopup | null = null;
   private gameLimitsPopup: GameLimitsPopup | null = null;
   private gameRulesPopup: GameRulesPopup = GameRulesPopup.getInstance();
+
+  constructor () {
+    initializeTranslation();
+  }
 
   private getAvatarSrc(id?: string | number): string {
     const configHasValue =
@@ -289,12 +294,12 @@ export class HamburgerMenu {
               </div>
               <button id="hamburger-change-avatar" class="hamburger-change-avatar">
                 <img class="hamburger-change-avatar-icon" src="./assets/icons/user-icon.svg" alt="change-avatar" />
-                <span class="hamburger-change-avatar-text">Change Avatar</span>
+                <span class="hamburger-change-avatar-text">${getTranslatedText("Change Avatar")}</span>
               </button>
             </div>
             <ul class="hamburger-menu-list">
               <li class="menu-item-toggle">
-                <span>Sound</span>
+                <span>${getTranslatedText("Sound")}</span>
                 <label class="toggle-switch on">
                   <input type="checkbox" checked>
                   <span class="toggle-track">
@@ -303,7 +308,7 @@ export class HamburgerMenu {
                 </label>
               </li>
               <li class="menu-item-toggle">
-                <span>Music</span>
+                <span>${getTranslatedText("Music")}</span>
                 <label class="toggle-switch on">
                   <input type="checkbox" checked>
                   <span class="toggle-track">
@@ -312,7 +317,7 @@ export class HamburgerMenu {
                 </label>
               </li>
               <li class="menu-item-toggle">
-                <span>Animation</span>
+                <span>${getTranslatedText("Animation")}</span>
                 <label class="toggle-switch on">
                   <input type="checkbox" checked>
                   <span class="toggle-track">
@@ -320,10 +325,10 @@ export class HamburgerMenu {
                   </span>
                 </label>
               </li>
-              <li id="my-bet-history-btn">My Bet History</li>
-              <li id="game-limits-btn">Game Limits</li>
-              <li id="how-to-play-btn">How To Play</li>
-              <li id="game-rules-btn">Game Rules</li>
+              <li id="my-bet-history-btn">${getTranslatedText("My Bet History")}</li>
+              <li id="game-limits-btn">${getTranslatedText("Game Limits")}</li>
+              <li id="how-to-play-btn">${getTranslatedText("How To Play")}</li>
+              <li id="game-rules-btn">${getTranslatedText("Game Rules")}</li>
             </ul>
           </div>
         </div>

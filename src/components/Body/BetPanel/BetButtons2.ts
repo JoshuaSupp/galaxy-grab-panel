@@ -7,6 +7,7 @@ import {
   placeBetByGameId,
   placeAutoBetByGameId,
 } from "../../../helpers/helper";
+import { getTranslatedText, initializeTranslation } from "../../../helpers/translationHelper";
 import {
   insufficientFunds,
   isMinAmount,
@@ -132,7 +133,7 @@ export class BetButtons2 {
     //   // this.updateButtonState(status);
     //   this.checkPlayerBalance();
     // });
-
+    initializeTranslation();
     storeClass.onBets((bets: any) => {
       this.checkPlayerBalance();
     });
@@ -1444,7 +1445,7 @@ export class BetButtons2 {
               displayBetAmount % 1 === 0
                 ? displayBetAmount.toFixed(0)
                 : displayBetAmount.toFixed(2);
-            buttonTextElement.textContent = "PLACE BET";
+            buttonTextElement.textContent = `${getTranslatedText("PLACE BET")}`;
             if (buttonAmountElement) {
               buttonAmountElement.textContent = `${formattedAmount} ${
                 this.currencyCode || "USD"
@@ -1467,7 +1468,7 @@ export class BetButtons2 {
           //   break;
 
           case "you_won":
-            buttonTextElement.textContent = "YOU WON!";
+            buttonTextElement.textContent = `${getTranslatedText("YOU WON")!}`;
             if (buttonAmountElement) {
               const winAmount = Number(this.cashoutAmount ?? 0);
               const formattedWinAmount =
@@ -1479,7 +1480,7 @@ export class BetButtons2 {
             break;
 
           case "you_lost":
-            buttonTextElement.textContent = "YOU LOST!";
+            buttonTextElement.textContent = `${getTranslatedText("YOU LOST")}!`;
             break;
 
           case "please_wait":
@@ -1487,7 +1488,7 @@ export class BetButtons2 {
             break;
 
           case "cancel_bet":
-            buttonTextElement.textContent = "Cancel Bet";
+            buttonTextElement.textContent = `${getTranslatedText("CANCEL BET")}`;
             break;
 
           //
@@ -1497,16 +1498,16 @@ export class BetButtons2 {
             break;
 
           case "none":
-            buttonTextElement.textContent = "CRASHED";
+            buttonTextElement.textContent = `${getTranslatedText("CRASHED")}`;
             break;
 
           case "bets_closed":
-            buttonTextElement.textContent = "BETS CLOSED";
+            buttonTextElement.textContent = `${getTranslatedText("BETS CLOSED")}`;
             break;
 
           default:
             if (this.mode === "auto" && this.isAutoBetting2) {
-              buttonTextElement.textContent = "STOP";
+              buttonTextElement.textContent = `${getTranslatedText("STOP")}`;
             }
           // else {
           //   buttonTextElement.textContent = 'Bet';
@@ -1807,10 +1808,10 @@ export class BetButtons2 {
     ) as HTMLElement | null;
     if (startButton && startButtonText) {
       if (this.isAutoBetting2) {
-        startButtonText.textContent = "STOP";
+        startButtonText.textContent = `${getTranslatedText("STOP")}`;
         startButton.classList.add("stop-mode");
       } else {
-        startButtonText.textContent = "START";
+        startButtonText.textContent = `${getTranslatedText("AUTO")}`;
         startButton.classList.remove("stop-mode");
       }
     }
@@ -2597,7 +2598,7 @@ export class BetButtons2 {
           this.buttonState2 = "stop_auto_bet";
           // buttonClass += " stop-mode";
         } else {
-          buttonText2 = "PLACE BET";
+          buttonText2 = `${getTranslatedText("PLACE BET")}`;
           const formattedAmount =
             displayBetAmount % 1 === 0
               ? displayBetAmount.toFixed(0)
@@ -2625,7 +2626,7 @@ export class BetButtons2 {
           // buttonClass += " stop-mode";
           break;
         } else if ((this.currentRoundState == 1) && this.crashbetplacedData2 === null) {
-          buttonText2 = "PLACE BET";
+          buttonText2 = `${getTranslatedText("PLACE BET")}`;
           lastChildClass2 = "place-bet-last-child";
           this.previousLastChildClass = lastChildClass2;
           buttonAmount2 = "";
@@ -2738,7 +2739,7 @@ export class BetButtons2 {
           buttonText2 = "STOP";
           buttonClass2 += " stop-mode";
         } else {
-          buttonText2 = "Cancel";
+          buttonText2 = `${getTranslatedText("CANCEL")}`;
         }
         //buttonAmount = `${displayBetAmount.toFixed(2)} ${this.currencyCode}`;
         buttonTextClass2 = "cancel-text";
@@ -2748,7 +2749,7 @@ export class BetButtons2 {
       case "cancel_bet":
         lastChildClass2 = "cancel-last-child-panel2";
         this.previousLastChildClass = lastChildClass2;
-        buttonText2 = "Cancel";
+        buttonText2 = `${getTranslatedText("CANCEL")}`;
         //buttonAmount = `${displayBetAmount.toFixed(2)} ${this.currencyCode}`;
         buttonTextClass2 = "cancel-bet-text";
         //buttonAmountClass = "cancel-amount";
@@ -2759,7 +2760,7 @@ export class BetButtons2 {
           isDisabled = true;
           if (this.crashbetplacedData2 === null || this.crashbetplacedData2 == undefined){
           //console.log("HIT1112", this.roundCountDown, this.currentRoundState, this.crashbetplacedData)
-          buttonText2 = "PLACE BET";
+          buttonText2 = `${getTranslatedText("PLACE BET")}`;
           lastChildClass2 = "place-bet-last-child";
           this.previousLastChildClass = lastChildClass2;
           buttonAmount2 = "";
@@ -2772,8 +2773,8 @@ export class BetButtons2 {
       case "cancel_next_round":
         lastChildClass2 = "cancel-next-round-last-child-panel1";
         this.previousLastChildClass = lastChildClass2;
-        buttonText2 = "Cancel";
-        buttonAmount2 = "Waiting For Next Round";
+        buttonText2 = `${getTranslatedText("CANCEL")}`;
+        buttonAmount2 = `${getTranslatedText("Waiting For Next Round")}`;
         buttonTextClass2 = "cancel-next-round-text";
         buttonAmountClass2 = "next-round-small";
         shouldDisableToolbar = true;
@@ -2890,7 +2891,7 @@ export class BetButtons2 {
         gamePlayComponent?.updateToolbarState()
         lastChildClass2 = "place-bet-last-child";
         this.previousLastChildClass = lastChildClass2;
-        buttonText2 = "PLACE BET";
+        buttonText2 = `${getTranslatedText("PLACE BET")}`;
         const formattedAmountNextRound =
           displayBetAmount % 1 === 0
             ? displayBetAmount.toFixed(0)
@@ -2902,7 +2903,7 @@ export class BetButtons2 {
 
       case "you_lost":
         lastChildClass2 = "you-lost-last-child-panel2";
-        buttonText2 = "YOU LOST!";
+        buttonText2 = `${getTranslatedText("YOU LOST")!}`;
         buttonTextClass2 = "you-lost-text";
         buttonAmountClass2 = "you-lost-amount";
         isDisabled = true;
@@ -2910,7 +2911,7 @@ export class BetButtons2 {
 
       case "you_won":
         lastChildClass2 = "you-won-last-child";
-        buttonText2 = "YOU WON!";
+        buttonText2 = `${getTranslatedText("YOU WON")!}`;
         const winAmount = Number(this.cashoutAmount ?? 0);
         const formattedWinAmount =
           winAmount % 1 === 0 ? winAmount.toFixed(0) : winAmount.toFixed(2);
@@ -2931,14 +2932,14 @@ export class BetButtons2 {
 
       case "none":
         lastChildClass2 = "crashed-bet-last-child";
-        buttonText2 = "Crashed";
+        buttonText2 = `${getTranslatedText("CRASHED")}`;
         buttonAmountClass2 = "loading-amount";
         // isDisabled = true;
         break;
 
       case "bets_closed":
         lastChildClass2 = "bets-closed-last-child";
-        buttonText2 = "BETS CLOSED";
+        buttonText2 = `${getTranslatedText("BETS CLOSED")}`;
         // isDisabled = true;
         break;
 
@@ -2951,7 +2952,7 @@ export class BetButtons2 {
             </div>`;
           buttonClass2 += " stop-mode";
         } else {
-          buttonText2 = "PLACE BET";
+          buttonText2 = `${getTranslatedText("PLACE BET")}`;
         }
         const formattedAmountDefault =
           displayBetAmount % 1 === 0

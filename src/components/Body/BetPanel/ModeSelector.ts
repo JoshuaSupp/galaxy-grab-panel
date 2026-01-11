@@ -1,6 +1,9 @@
 import { storeClass } from "../../../classes/GamePlay";
 import { getTranslation } from "../../../helpers/helper";
 import { gameIdG } from "../../../index";
+import { initializeTranslation, getTranslatedText } from "../../../helpers/translationHelper";
+
+
 
 export class ModeSelector {
   currentMode: string = "bet";
@@ -17,6 +20,7 @@ export class ModeSelector {
   };
 
   constructor() {
+    initializeTranslation();
     this.gameId = gameIdG;
     if (!storeClass) {
       console.error("[ModeSelector2] Store not available!");
@@ -294,7 +298,7 @@ private setupCancelBetButtonObserver() {
     return `
             <div data-animate class="mode-toggle">
                 <div id="modeBet" class="mode-option-panel1 active">
-                    <span>${getTranslation("Bet")}</span>
+                    <span>${getTranslatedText("Bet")}</span>
                 </div>
             </div>
         `;
@@ -305,11 +309,11 @@ private setupCancelBetButtonObserver() {
             <div data-animate class="mode-toggle">
                     <div id="modeBet" class="mode-option active">
                         <div id="modeBetDot" class="mode-dot active bet-mode-btn"></div>
-                        <span>${getTranslation("Bet")}</span>
+                        <span>${getTranslatedText("Bet")}</span>
                     </div>
                     <div id="modeAuto" class="mode-option">
                        
-                        <span>${getTranslation("Auto")}</span>
+                        <span>${getTranslatedText("Auto")}</span>
                     </div>
                 </div>
         `;
@@ -319,11 +323,11 @@ private setupCancelBetButtonObserver() {
     return `
             <div class="mode-toggle">
                 <div id="modeBet" class="mode-option">
-                    <span>${getTranslation("Bet")}</span>
+                    <span>${getTranslatedText("Bet")}</span>
                 </div>
                 <div id="modeAuto" class="mode-option active">
                     <div id="modeAutoDot" class="mode-dot active"></div>
-                    <span>${getTranslation("Auto")}</span>
+                    <span>${getTranslatedText("Auto")}</span>
                 </div>
             </div>
         `;

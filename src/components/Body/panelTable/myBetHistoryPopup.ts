@@ -1,5 +1,6 @@
 import { gameSDKV2 } from "../../../websocket";
 import { ClientServerSeedPopup, SeedPopupData } from "./clientServerSeedPopup";
+import { initializeTranslation, getTranslatedText } from "../../../helpers/translationHelper";
 
 export class MyBetHistoryPopup {
   private backdropEl: HTMLElement | null = null;
@@ -10,6 +11,15 @@ export class MyBetHistoryPopup {
   private itemsPerPage: number = 10;
   private currentPage: number = 1;
   private seedPopup = new ClientServerSeedPopup();
+
+  private get currencyCode(): string {
+    const queryParams = new URLSearchParams(window.location.search);
+    return queryParams.get('Currency') || queryParams.get('currency') || 'USD';
+  }
+
+  constructor () {
+    initializeTranslation();
+  }
 
   mount() {
     const modalRoot = document.body;
@@ -182,7 +192,7 @@ export class MyBetHistoryPopup {
     if (bets.length === 0) {
       contentArea.innerHTML = `
         <div class="bet-history-empty">
-          <div class="bet-history-empty-text">No bet history available</div>
+          <div class="bet-history-empty-text">${getTranslatedText("No bet history available")}</div>
         </div>
       `;
       return;
@@ -201,10 +211,10 @@ export class MyBetHistoryPopup {
     contentArea.innerHTML = `
       <div class="bet-history-table">
         <div class="bet-history-table-header">
-          <div class="bet-history-col bet-history-col-date">Date</div>
-          <div class="bet-history-col bet-history-col-bet">Bet USD</div>
-          <div class="bet-history-col bet-history-col-x">X</div>
-          <div class="bet-history-col bet-history-col-cashout">Cash Out USD</div>
+          <div class="bet-history-col bet-history-col-date">${getTranslatedText("Date")}</div>
+          <div class="bet-history-col bet-history-col-bet">${getTranslatedText("Bet")} ${this.currencyCode}</div>
+          <div class="bet-history-col bet-history-col-x">${getTranslatedText("X")}</div>
+          <div class="bet-history-col bet-history-col-cashout">${getTranslatedText("Cash Out")} ${this.currencyCode}</div>
           <div class="bet-history-col bet-history-col-actions"></div>
         </div>
         <div class="bet-history-table-body">
@@ -214,7 +224,7 @@ export class MyBetHistoryPopup {
       ${hasMore ? `
         <div class="bet-history-load-more-container">
           <button class="bet-history-load-more-btn" type="button">
-            Load More
+            ${getTranslatedText("Load More")}
           </button>
         </div>
       ` : ''}
@@ -374,12 +384,12 @@ export class MyBetHistoryPopup {
             <img src="./assets/icons/hamburger-close-icon.svg" style="width: 16px; height: 16px;" alt="Close"/>
           </button>
           <div class="bet-history-header">
-            <h2 class="bet-history-title">My Bet History</h2>
+            <h2 class="bet-history-title">${getTranslatedText("My Bet History")}</h2>
           </div>
           <div class="bet-history-content" id="bet-history-content">
             <div class="bet-history-loading">
               <div class="bet-history-loading-spinner"></div>
-              <div class="bet-history-loading-text">Loading bet history...</div>
+              <div class="bet-history-loading-text">${getTranslatedText("Loading bet history...")}</div>
             </div>
           </div>
         </div>
