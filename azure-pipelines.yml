@@ -62,10 +62,10 @@ stages:
         Write-Host "Branch detected: $branchName"
 
         switch ($branchName) {
-            "test"  { $gameId = 2 }
-            "stage" { $gameId = 2 }
-            "pre"   { $gameId = 2 }
-            "prod"  { $gameId = 2 }
+            "test"  { $gameId = 3 }
+            "stage" { $gameId = 3 }
+            "pre"   { $gameId = 3 }
+            "prod"  { $gameId = 3 }
             default {
                 Write-Error "Unsupported branch: $branchName"
                 exit 1
