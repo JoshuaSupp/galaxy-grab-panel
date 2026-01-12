@@ -557,9 +557,9 @@ export class PanelTable {
             <div class="round-result-card"
                  style="
                     padding: 5px 5px;
-                    background: var(--Colors-Teal-700, #A4BCFD);
+                    background: var(--Colors-Teal-700, #4711BB);
                     border-radius: 12px;
-                    color: var(--Teal-50, var(--Colors-Teal-50, #1F235B));;
+                    color: var(--Teal-50, var(--Colors-Teal-50, #EEE8FD));;
                     display: flex;
                     flex-direction: column;
                     align-items: center;
@@ -568,7 +568,7 @@ export class PanelTable {
                     margin-left: 8px;
                  ">
                 <div style="font-size: 11px; font-weight: 400;"> ${getTranslatedText("Round Result")}</div>
-                <div style="font-size: 32px; font-weight: 600; color: var(--Colors-Warning-25, var(--Colors-Warning-25, #1F235B));">${displayRate}x</div>
+                <div style="font-size: 32px; font-weight: 600; color: var(--Colors-Warning-25, var(--Colors-Warning-25, #EEE8FD));">${displayRate}x</div>
             </div>
         `;
     }

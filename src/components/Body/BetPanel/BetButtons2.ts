@@ -982,7 +982,7 @@ export class BetButtons2 {
     if (!btn.querySelector('.cashout-amount')) {
       btn.innerHTML = `
         <div style="display: flex; flex-direction: column; align-items: center; line-height: 1.1;">
-          <span style="font-size: 0.9em;">Cash Out</span>
+          <span style="font-size: 0.9em;">${getTranslatedText("CASH OUT")}</span>
           <div style="display: flex; gap: 4px;">
             <span class="cashout-amount">1.00</span>
             <span class="cashout-currency">${this.currencyCode || "USD"}</span>
@@ -2681,7 +2681,7 @@ export class BetButtons2 {
                 betAmount * (this.currentMultiplier || 1);
               //console.log("this.currentMultiplier", this.currentMultiplier);
               buttonText2 = `<div style="display: flex; flex-direction: column; align-items: center; line-height: 1.1;">
-                    <span style="font-size: 0.9em;">Cash Out</span>
+                    <span style="font-size: 0.9em;">${getTranslatedText("CASH OUT")}</span>
                     <div style="display: flex; gap: 4px;">
                       <span class="cashout-amount">${dynamicCashoutAmount.toFixed(
                         2
@@ -2809,7 +2809,7 @@ export class BetButtons2 {
           this.isAutoBettingActive2
         ) {
           buttonText2 = `<div style="display: flex; flex-direction: column; align-items: center; line-height: 1.1;">
-              <span style="font-size: 0.9em;">Cash Out</span>
+              <span style="font-size: 0.9em;">${getTranslatedText("CASH OUT")}</span>
               <div style="display: flex; gap: 4px;">
                 <span class="cashout-amount">${dynamicCashoutAmount.toFixed(
                   2
@@ -2843,7 +2843,7 @@ export class BetButtons2 {
               lastChildClass2 = "stop-auto-bet-last-child";
             } else {
               buttonText2 = `<div style="display: flex; flex-direction: column; align-items: center; line-height: 1.1;">
-                  <span style="font-size: 0.9em;">Cash Out</span>
+                  <span style="font-size: 0.9em;">${getTranslatedText("CASH OUT")}t</span>
                   <div style="display: flex; gap: 4px;">
                     <span class="cashout-amount">${dynamicCashoutAmount.toFixed(
                       2
@@ -2857,7 +2857,7 @@ export class BetButtons2 {
             // isDisabled = true;
           } else {
             buttonText2 = `<div style="display: flex; flex-direction: column; align-items: center; line-height: 1.1;">
-                  <span style="font-size: 0.9em;">Cash Out</span>
+                  <span style="font-size: 0.9em;">${getTranslatedText("CASH OUT")}</span>
                   <div style="display: flex; gap: 4px;">
                     <span class="cashout-amount">${dynamicCashoutAmount.toFixed(
                       2
@@ -2871,7 +2871,7 @@ export class BetButtons2 {
           }
         } else {
           buttonText2 = `<div style="display: flex; flex-direction: column; align-items: center; line-height: 1.1;">
-                <span style="font-size: 0.9em;">Cash Out</span>
+                <span style="font-size: 0.9em;">${getTranslatedText("CASH OUT")}</span>
                 <div style="display: flex; gap: 4px;">
                   <span class="cashout-amount">${dynamicCashoutAmount.toFixed(
                     2

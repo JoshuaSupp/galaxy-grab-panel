@@ -130,6 +130,11 @@ export class Websocket {
 
       // Schedule audio unlock on next user click
       if (type === 'GAME_STARTED') {
+        const isAnimationOn = localStorage.getItem("animation") !== "false";
+        iframe.contentWindow.postMessage({ 
+          type: 'STOP_BACKGROUND', 
+          data: !isAnimationOn 
+        }, '*');
         this.unlockAudioOnFirstClick();
       }
     } else {
@@ -149,8 +154,10 @@ export class Websocket {
     const sendUnlock = () => {
       if (done) return; 
       done = true;
-      iframe.contentWindow.postMessage({ type: 'SOUND_TOGGLE', data: { setting: 'sound', enabled: true } }, '*');
-      iframe.contentWindow.postMessage({ type: 'MUSIC_TOGGLE', data: { setting: 'music', enabled: true } }, '*');
+      const isSoundOn = localStorage.getItem("sound") !== "false";
+      const isMusicOn = localStorage.getItem("music") !== "false";
+      iframe.contentWindow.postMessage({ type: 'SOUND_TOGGLE', data: { setting: 'sound', enabled: isSoundOn } }, '*');
+      iframe.contentWindow.postMessage({ type: 'MUSIC_TOGGLE', data: { setting: 'music', enabled: isMusicOn } }, '*');
       window.removeEventListener('click', sendUnlock, true);
       window.removeEventListener('pointerdown', sendUnlock, true);
     };
@@ -159,13 +166,16 @@ export class Websocket {
   }
 
   private setupGameCanStartListener(): void {
+    const queryParams = new URLSearchParams(window.location.search);
+    const lang = queryParams.get('lang') || queryParams.get('Lang') || queryParams.get('language') || 'en';
+
     window.addEventListener('message', (event) => {
       console.log("[Websocket] Received message from iframe:", event.data);
       if (event.data.type == 'GAME_CAN_START'){
           console.log("[Websocket] GAME_CAN_START received from iframe - processing...");
           this.gameCanStart = true;
           this.checkAndHideSpinner();
-          this.sendMessageToIframe('GAME_STARTED', { timestamp: Date.now() });
+          this.sendMessageToIframe('GAME_STARTED', { timestamp: Date.now(), lang });
       }
     });
 
@@ -174,7 +184,7 @@ export class Websocket {
         //console.log("[Websocket] GAME_CAN_START event received from SDK");
         this.gameCanStart = true;
         this.checkAndHideSpinner();;
-        this.sendMessageToIframe('GAME_STARTED', { timestamp: Date.now() });
+        this.sendMessageToIframe('GAME_STARTED', { timestamp: Date.now(), lang });
       });
     }
 
