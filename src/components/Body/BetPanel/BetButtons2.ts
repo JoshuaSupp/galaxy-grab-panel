@@ -2969,9 +2969,9 @@ export class BetButtons2 {
     }" data-action="${this.buttonState2}" style="cursor: ${
       isDisabled ? "not-allowed" : "pointer"
     }; user-select: none; opacity: ${
-      this.buttonState2 === "none" ||
-      this.buttonState2 === "bets_closed" ||
       this.buttonState2 === "stop_auto_bet"
+        ? "0.8"
+        : "1"
     };">
                 <div class="place-bet-container" style="cursor: ${
                   isDisabled ? "not-allowed" : "pointer"
@@ -3046,7 +3046,7 @@ export class BetButtons2 {
     const autoCashoutBet2Radio = document.getElementById(
       "autoCashoutBet2Radio"
     ) as HTMLInputElement;
-    const mainCancelButtonTwo = document.querySelector('[data-action="cancel_bet"]') as HTMLElement;
+    const mainCancelButtonTwo = document.querySelector('#bet2-buttons-wrapper [data-action="cancel_bet"]') as HTMLElement;
 
     if (this.stopAutoBetFlag2 && (buttonState !== "cashout" && buttonState !== "you_won" && buttonState !== "please_wait")) {
       if (betAmountDisplay) {

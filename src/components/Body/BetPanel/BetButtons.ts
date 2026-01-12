@@ -1921,7 +1921,7 @@ export class BetButtons {
       return;
     }
     //console.log("stop_auto_bet2", this.currentRoundId, this.autoBetRoundId, this.currentRoundState, this.isAutoBettingActive, this.hasAutoRate, this.currentAutoRate)
-    console.log("exaction",action)
+    // console.log("exaction",action)
     switch (action) { 
       case "place_bet":
         if (gameIdG === "30") {
@@ -3004,9 +3004,9 @@ export class BetButtons {
     }" data-action="${this.buttonState}" style="cursor: ${
       isDisabled ? "not-allowed" : "pointer"
     }; user-select: none; opacity: ${
-      this.buttonState === "none" ||
-      this.buttonState === "bets_closed" ||
       this.buttonState === "stop_auto_bet"
+        ? "0.8"
+        : "1"
     };">
                 <div class="place-bet-container" style="cursor: ${
                   isDisabled ? "not-allowed" : "pointer"
@@ -3081,7 +3081,7 @@ export class BetButtons {
     const autoCashoutBet1Radio = document.getElementById(
       "autoCashoutBet1Radio"
     ) as HTMLInputElement;
-    const mainCancelButton = document.querySelector('[data-action="cancel_bet"]') as HTMLElement;
+    const mainCancelButton = document.querySelector('#bet1-buttons-wrapper [data-action="cancel_bet"]') as HTMLElement;
     //console.log("togglelebuttonstate",buttonState)
 
     if (this.stopAutoBetFlag && (buttonState !== "cashout" && buttonState !== "you_won" && buttonState !== "please_wait")) {
