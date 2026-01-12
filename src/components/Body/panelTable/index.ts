@@ -3,6 +3,7 @@ import { gameSDKV2 } from "../../../websocket";
 import { CRASH_GAME_IDS } from "../../../utils/constants";
 import { gameIdG } from "../../../index";
 import { storeClass } from "../../../classes/GamePlay";
+import {getTranslatedText, initializeTranslation} from "../../../helpers/translationHelper";
 
 export interface BetData {
     player: string;
@@ -42,6 +43,7 @@ export class PanelTable {
 
     constructor() {
         this.betData = [];
+        initializeTranslation();
         
         // this.betData = [
         //     {
@@ -207,7 +209,7 @@ export class PanelTable {
         if (filteredData.length === 0) {
             return `
                 <div class="empty-state">
-                    <div class="empty-message">No bets to display</div>
+                    <div class="empty-message">${getTranslatedText("No bets to display")}</div>
                 </div>
             `;
         }
@@ -565,7 +567,7 @@ export class PanelTable {
                     margin-right: 8px;
                     margin-left: 8px;
                  ">
-                <div style="font-size: 11px; font-weight: 400;">Round Result</div>
+                <div style="font-size: 11px; font-weight: 400;"> ${getTranslatedText("Round Result")}</div>
                 <div style="font-size: 32px; font-weight: 600; color: var(--Colors-Warning-25, var(--Colors-Warning-25, #EEE8FD));">${displayRate}x</div>
             </div>
         `;
@@ -581,13 +583,13 @@ export class PanelTable {
             <div class="panel-table-container panel-table-container-${this.currentTab}">
                 <div class="panel-tabs">
                     <button class="panel-tab ${this.currentTab === 'all' ? 'active' : ''}" data-tab="all">
-                        All Bets
+                        ${getTranslatedText("All Bets")}
                     </button>
                     <button class="panel-tab ${this.currentTab === 'previous' ? 'active' : ''}" data-tab="previous">
-                        My Bets
+                        ${getTranslatedText("My Bets")}
                     </button>
                     <button class="panel-tab ${this.currentTab === 'top' ? 'active' : ''}" data-tab="top">
-                        Top
+                        ${getTranslatedText("Top Bets")}
                     </button>
                 </div>
                 ${this.currentTab === 'previous' ? this.getRoundResultHtml() : ''}
@@ -597,11 +599,11 @@ export class PanelTable {
                     <div class="panel-stats">
                         <div class="bet-count">
                             ${this.getTopAvatarsHtml()}
-                            <span class="bet-count-total">${totalBets}/${totalBets}<span class="bet-count-text"> Bets</span></span>
+                            <span class="bet-count-total">${totalBets}/${totalBets}<span class="bet-count-text"> ${getTranslatedText("Bets")}</span></span>
                         </div>
                         <div class="total-win">
                             ${totalWinTRY.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
-                            <div class="total-win-label">Total win ${this.currencyCode}</div>
+                            <div class="total-win-label">${getTranslatedText("Total Win")} ${this.currencyCode}</div>
                         </div>
                     </div>
                     <div class="progress-bar">
@@ -611,10 +613,10 @@ export class PanelTable {
                 ` : ''}
 
                 <div class="table-headers">
-                    <div class="header-item" style="width: 30%;">Player</div>
-                    <div class="header-item" style="width: 28%;">Bet ${this.currencyCode}</div>
+                    <div class="header-item" style="width: 30%;">${getTranslatedText("Player")}</div>
+                    <div class="header-item" style="width: 28%;">${getTranslatedText("Bet")} ${this.currencyCode}</div>
                     <div class="header-item" style="width: 19%;">X</div>
-                    <div class="header-item" style="width: 25%;">Win ${this.currencyCode}</div>
+                    <div class="header-item" style="width: 25%;">${getTranslatedText("Win")} ${this.currencyCode}</div>
                 </div>
 
                 <div class="table-content">

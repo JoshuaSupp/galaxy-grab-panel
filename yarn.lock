@@ -2090,6 +2090,11 @@ exagaming-integration-sdk@^1.0.5:
     rxjs "^7.8.2"
     socket.io-client "^4.8.1"
 
+exagaming-translations-package@^1.0.43:
+  version "1.0.43"
+  resolved "https://pkgs.dev.azure.com/exagaming/Backend/_packaging/exagaming-packages/npm/registry/exagaming-translations-package/-/exagaming-translations-package-1.0.43.tgz"
+  integrity sha1-p3UU+WNAG6iE0FfBmGOkYHppH9Q=
+
 execa@^1.0.0:
   version "1.0.0"
   resolved "https://pkgs.dev.azure.com/exagaming/Backend/_packaging/exagaming-packages/npm/registry/execa/-/execa-1.0.0.tgz"

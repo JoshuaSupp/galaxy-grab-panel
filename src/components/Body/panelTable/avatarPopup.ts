@@ -1,11 +1,15 @@
 import { gameSDKV2 } from "../../../websocket";
 import { storeClass } from "../../../classes/GamePlay";
-
+import { initializeTranslation, getTranslatedText } from "../../../helpers/translationHelper";
 export class AvatarPopup {
   private backdropEl: HTMLElement | null = null;
   private modalEl: HTMLElement | null = null;
   private mounted = false;
   private readonly avatarIds = Array.from({ length: 10 }, (_, i) => i ); // 0..10
+
+  constructor () {
+    initializeTranslation();
+  }
 
   mount(container: HTMLElement = document.body) {
     if (this.mounted || !container) return;
@@ -75,13 +79,13 @@ export class AvatarPopup {
       <div class="avatar-popup-backdrop hide">
         <div class="avatar-popup-modal" role="dialog" aria-modal="true">
           <div class="avatar-popup-header">
-            <span class="avatar-title">Change Avatar</span>
+            <span class="avatar-title">${getTranslatedText("Change Avatar")}</span>
           </div>
           <div class="avatar-popup-body">
             <div class="avatar-grid">${grid}</div>
           </div>
           <div class="avatar-popup-footer">
-            <button class="avatar-close-btn">Close</button>
+            <button class="avatar-close-btn">${getTranslatedText("Close")}</button>
           </div>
         </div>
       </div>

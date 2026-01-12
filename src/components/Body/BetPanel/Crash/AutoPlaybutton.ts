@@ -1,3 +1,4 @@
+import { getTranslatedText, initializeTranslation } from "../../../../helpers/translationHelper";
 export class AutoPlayButton {
   private isEnabled: boolean = false;
   private checkboxElement: HTMLInputElement | null = null;
@@ -9,6 +10,7 @@ export class AutoPlayButton {
   constructor(betIndex: number = 1) {
     this.isEnabled = false;
     this.betIndex = betIndex;
+    initializeTranslation();
   }
 
   setOnStateChange(callback: (isEnabled: boolean, betIndex: number) => void): void {
@@ -49,9 +51,9 @@ export class AutoPlayButton {
       const labelElement = this.checkboxElement.closest('.auto-play-button-container')?.querySelector('.auto-play-toggle-label') as HTMLElement;
       if (labelElement) {
         if (!this.isAutoCashoutEnabled) {
-          labelElement.textContent = "Auto Play";
+          labelElement.textContent = getTranslatedText("Auto Play");
         } else {
-          labelElement.textContent = this.isEnabled ? "Stop" : "Auto Play";
+          labelElement.textContent = this.isEnabled ? getTranslatedText("Stop Auto") : getTranslatedText("Auto Play");
         }
       }
       if (!this.isAutoCashoutEnabled) {
@@ -93,9 +95,9 @@ export class AutoPlayButton {
       const labelElement = this.checkboxElement.closest('.auto-play-button-container')?.querySelector('.auto-play-toggle-label') as HTMLElement;
       if (labelElement) {
         if (!this.isAutoCashoutEnabled) {
-          labelElement.textContent = "Auto Play";
+          labelElement.textContent = getTranslatedText("Auto Play");
         } else {
-          labelElement.textContent = this.isEnabled ? "Stop Auto" : "Auto Play";
+          labelElement.textContent = this.isEnabled ? getTranslatedText("Stop Auto") : getTranslatedText("Auto Play");
         }
       }
     }
@@ -116,7 +118,7 @@ export class AutoPlayButton {
   };
 
   render(): string {
-    const labelText = !this.isAutoCashoutEnabled ? "Auto Play" : (this.isEnabled ? "Stop Auto" : "Auto Play");
+    const labelText = !this.isAutoCashoutEnabled ? getTranslatedText("Auto Play") : (this.isEnabled ? getTranslatedText("Stop Auto") : getTranslatedText("Auto Play"));
     return `
       <div class="auto-play-button-container auto-play-button-container-${this.betIndex}">
       <span class="auto-play-toggle-label">${labelText}</span>

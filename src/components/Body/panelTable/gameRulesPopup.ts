@@ -1,4 +1,5 @@
 import { ProvablyFairPopup } from "./provablyFairPopup";
+import { initializeTranslation, getTranslatedText } from "../../../helpers/translationHelper";
 
 export class GameRulesPopup {
   private static instance: GameRulesPopup | null = null;
@@ -15,7 +16,9 @@ export class GameRulesPopup {
   private mounted = false;
   private provablyFairPopup = new ProvablyFairPopup();
 
-  private constructor() {}
+  constructor() {
+    initializeTranslation();
+  }
 
   mount() {
     if (this.mounted) return;
@@ -93,7 +96,7 @@ export class GameRulesPopup {
         >
           <div class="game-rules-header">
             <span class="game-rules-header-title">
-              GAME RULES
+              ${getTranslatedText("Game Rules")}
             </span>
             <button
               id="game-rules-close-btn"
@@ -112,17 +115,16 @@ export class GameRulesPopup {
           <div class="game-rules-body">
             <div class="game-rules-section">
               <p class="game-rules-text">
-                Aztec Man is a new generation of iGaming entertainment. You can win many times more, in seconds.
-                Aztec Man is built on a provably fair system, which is the real guarantee of honesty in the gambling industry.
+                ${getTranslatedText("Aztec Man is a new generation of iGaming entertainment. You can win many times more, in seconds. Aztec Man is built on a provably fair system, which is the real guarantee of honesty in the gambling industry.")}
               </p>
               <button class="game-rules-provably-link" type="button">
-                Read more about provably fair system
+                ${getTranslatedText("Read more about provably fair system")}
               </button>
             </div>
 
             <div class="game-rules-section">
               <div class="game-rules-section-title">
-                HOW TO PLAY
+                ${getTranslatedText("How To Play?")}
               </div>
 
               <div class="game-rules-steps-row">
@@ -132,7 +134,7 @@ export class GameRulesPopup {
                     <img class="game-rules-step-image-placeholder" src="./assets/icons/bet01.png" alt="IMAGE 1">
                   </div>
                   <div class="game-rules-step-caption">
-                    <span class="game-rules-step-caption-strong">BET</span> before take-off.
+                    <span class="game-rules-step-caption-strong">${getTranslatedText("BET")}</span> ${getTranslatedText("before the hammer is thrown.")}
                   </div>
                 </div>
 
@@ -142,7 +144,7 @@ export class GameRulesPopup {
                     <img class="game-rules-step-image-placeholder" src="./assets/icons/mult021.png" alt="IMAGE 2">
                   </div>
                   <div class="game-rules-step-caption">
-                    <span class="game-rules-step-caption-strong">WATCH</span> as your lucky man takes off and your winnings increase.
+                    <span class="game-rules-step-caption-strong">${getTranslatedText("WATCH")}</span> ${getTranslatedText("as your lucky hammer takes off and your winnings increase.")}
                   </div>
                 </div>
 
@@ -152,86 +154,85 @@ export class GameRulesPopup {
                     <img class="game-rules-step-image-placeholder" src="./assets/icons/cashout03.png" alt="IMAGE 3">
                   </div>
                   <div class="game-rules-step-caption">
-                    <span class="game-rules-step-caption-strong">CASH OUT</span> before the man disappears and win X times more.
+                    <span class="game-rules-step-caption-strong">${getTranslatedText("CASH OUT")}</span> ${getTranslatedText("before the hammer disappears and win X times more.")}
                   </div>
                 </div>
               </div>
 
               <p class="game-rules-text">
-                But remember, if you did not cash out before the lucky aztec man falls, your bet will be lost.
-                Aztec Man is pure excitement. Risk and win. It is all in your hands.
+                ${getTranslatedText("But remember, if you did not cash out before the lucky hammer disappears, your bet will be lost. Power of Thor is pure excitement. Risk and win. It is all in your hands.")}
               </p>
             </div>
 
             <div class="game-rules-section">
               <div class="game-rules-subtitle">
-                More details
+                ${getTranslatedText("More details")}
               </div>
               <ul class="game-rules-list">
-                <li>The win multiplier starts at 1x and grows more and more as the lucky aztec man runs.</li>
-                <li>Your winnings are calculated at the multiplier at which you cashed out, multiplied by your bet.</li>
-                <li>Before the start of each round, the provably fair random number generator creates the multiplier at which the aztec man will fall.</li>
+                <li>${getTranslatedText("The win multiplier starts at 1x and grows more and more as the lucky hammer flies.")}</li>
+                <li>${getTranslatedText("Your winnings are calculated at the multiplier at which you cashed out, multiplied by your bet.")}</li>
+                <li>${getTranslatedText("Before the start of each round, the provably fair random number generator creates the multiplier at which the hammer will disappear.")}</li>
               </ul>
             </div>
 
             <div class="game-rules-section">
               <div class="game-rules-section-title">
-                GAME FUNCTIONS
+                ${getTranslatedText("Game Functions")}
               </div>
 
               <div class="game-rules-subtitle">
-                Bet & Cash Out
+                ${getTranslatedText("Bet & Cash Out")}
               </div>
               <ul class="game-rules-list">
-                <li>Select an amount and press the Bet button to place a bet.</li>
-                <li>You can cancel the bet if the round has not yet started.</li>
-                <li>Adjust the bet size using the plus and minus buttons or enter a value manually.</li>
-                <li>You can make two bets simultaneously by adding a second bet panel.</li>
-                <li>Press the Cash Out button to take your winnings at the current multiplier.</li>
-                <li>Your bet is lost if you did not cash out before the plane flies away.</li>
+                <li>${getTranslatedText("Select an amount and press the Bet button to place a bet.")}</li>
+                <li>${getTranslatedText("You can cancel the bet if the round has not yet started.")}</li>
+                <li>${getTranslatedText("Adjust the bet size using the plus and minus buttons or enter a value manually.")}</li>
+                <li>${getTranslatedText("You can make two bets simultaneously by adding a second bet panel.")}</li>
+                <li>${getTranslatedText("Press the Cash Out button to take your winnings at the current multiplier.")}</li>
+                <li>${getTranslatedText("Your bet is lost if you did not cash out before the plane flies away.")}</li>
               </ul>
 
               <div class="game-rules-subtitle">
-                Auto Play & Auto Cash Out
+                ${getTranslatedText("Auto Play & Auto Cash Out")}
               </div>
               <ul class="game-rules-list">
-                <li>Select the bet size you want to play with before enabling auto play.</li>
-                <li>Auto play places bets automatically each round according to your settings.</li>
-                <li>Auto cash out automatically cashes out when the multiplier reaches your chosen value.</li>
+                <li>${getTranslatedText("Select the bet size you want to play with before enabling auto play.")}</li>
+                <li>${getTranslatedText("Auto play places bets automatically each round according to your settings.")}</li>
+                <li>${getTranslatedText("Auto cash out automatically cashes out when the multiplier reaches your chosen value.")}</li>
               </ul>
 
               <div class="game-rules-subtitle">
-                Live Bets & Statistics
+                ${getTranslatedText("Live Bets & Statistics")}
               </div>
               <ul class="game-rules-list">
-                <li>The live bets panel shows all bets placed in the current round.</li>
-                <li>The top panel shows game statistics such as biggest wins and multipliers.</li>
+                <li>${getTranslatedText("The live bets panel shows all bets placed in the current round.")}</li>
+                <li>${getTranslatedText("The top panel shows game statistics such as biggest wins and multipliers.")}</li>
               </ul>
 
               <div class="game-rules-subtitle">
-                Randomisation
+                ${getTranslatedText("Randomisation")}
               </div>
               <ul class="game-rules-list">
-                <li>The multiplier for each round is generated by a provably fair algorithm and is completely transparent.</li>
-                <li>You can check and modify provably fair settings from the game menu.</li>
+                <li>${getTranslatedText("The multiplier for each round is generated by a provably fair algorithm and is completely transparent.")}</li>
+                <li>${getTranslatedText("You can check and modify provably fair settings from the game menu.")}</li>
               </ul>
 
               <div class="game-rules-subtitle">
-                Game Menu
+                ${getTranslatedText("Game Menu")}
               </div>
               <ul class="game-rules-list">
-                <li>Use the menu button to access settings and additional information.</li>
-                <li>Toggle sound, music, and animations on or off.</li>
-                <li>Open My Bet History to review your previous bets.</li>
-                <li>Open Game Rules to read detailed rules of the game.</li>
+                <li>${getTranslatedText("Use the menu button to access settings and additional information.")}</li>
+                <li>${getTranslatedText("Toggle sound, music, and animations on or off.")}</li>
+                <li>${getTranslatedText("Open My Bet History to review your previous bets.")}</li>  
+                <li>${getTranslatedText("Open Game Rules to read detailed rules of the game.")}</li>
               </ul>
 
               <div class="game-rules-subtitle">
-                Other
+                ${getTranslatedText("Other")}
               </div>
               <ul class="game-rules-list">
-                <li>If the internet connection is interrupted when the bet is active, the game will attempt to settle according to the current multiplier.</li>
-                <li>In the event of a malfunction of the game hardware or software, all affected bets and payouts are void.</li>
+                <li>${getTranslatedText("If the internet connection is interrupted when the bet is active, the game will attempt to settle according to the current multiplier.")}</li>
+                <li>${getTranslatedText("In the event of a malfunction of the game hardware or software, all affected bets and payouts are void.")}</li>
               </ul>
             </div>
           </div>

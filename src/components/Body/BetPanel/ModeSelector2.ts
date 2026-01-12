@@ -1,6 +1,7 @@
 import { storeClass } from "../../../classes/GamePlay";
 import { getTranslation } from "../../../helpers/helper";
 import { gameIdG } from "../../../index";
+import { initializeTranslation, getTranslatedText } from "../../../helpers/translationHelper";
 
 export class ModeSelector2 {
   currentMode: string = "bet";
@@ -17,6 +18,7 @@ export class ModeSelector2 {
   };
 
   constructor() {
+    initializeTranslation();
     this.gameId = gameIdG;
     if (!storeClass) {
       console.error("[ModeSelector2] Store not available!");
@@ -295,7 +297,7 @@ private setupCancelBetButtonObserver() {
             <div data-animate class="mode-toggle-panel2">
                 <div id="modeBet-panel2" class="mode-option-panel2 active">
                     <div id="modeBetDot-panel2" class="mode-dot-panel2 billactive"></div>
-                    <span>${getTranslation("Bet")}</span>
+                    <span>${getTranslatedText("Bet")}</span>
                 </div>
             </div>
         `;
@@ -306,11 +308,11 @@ private setupCancelBetButtonObserver() {
             <div data-animate class="mode-toggle-panel2">
                     <div id="modeBet-panel2" class="mode-option-panel2 active">
                         <div id="modeBetDot-panel2" class="mode-dot-panel2 active"></div>
-                        <span>${getTranslation("Bet")}</span>
+                        <span>${getTranslatedText("Bet")}</span>
                     </div>
                     <div id="modeAuto-panel2" class="mode-option-panel2">
                       
-                        <span>${getTranslation("Auto")}</span>
+                        <span>${getTranslatedText("Auto")}</span>
                     </div>
                 </div>
         `;
@@ -320,11 +322,11 @@ private setupCancelBetButtonObserver() {
     return `
             <div data-animate class="mode-toggle-panel2">
                 <div id="modeBet-panel2" class="mode-option-panel2">
-                    <span>${getTranslation("Bet")}</span>
+                    <span>${getTranslatedText("Bet")}</span>
                 </div>
                 <div id="modeAuto-panel2" class="mode-option-panel2 active">
                     <div id="modeAutoDot-panel2" class="mode-dot-panel2 active"></div>
-                    <span>${getTranslation("Auto")}</span>
+                    <span>${getTranslatedText("Auto")}</span>
                 </div>
             </div>
         `;

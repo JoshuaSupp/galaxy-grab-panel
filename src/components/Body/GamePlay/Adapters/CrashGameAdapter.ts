@@ -53,6 +53,8 @@ export class CrashGameAdapter {
     };
     this.config = { ...defaultConfig, ...customConfig };
     this.simpleIframeService = SimpleIframeService.getInstance(this.config);
+    const queryParams = new URLSearchParams(window.location.search);
+    this.lang = queryParams.get('lang') || queryParams.get('Lang') || queryParams.get('language') || 'en';
   }
 
   /**
@@ -105,7 +107,7 @@ export class CrashGameAdapter {
           } else {
             this.sendToIframe("PLAYER_BALANCE_UPDATED", balanceData);
           }
-          //console.log("PLAYER_BALANCE_UPDATED", balanceData);
+          console.log("PLAYER_BALANCE_UPDATED", balanceData);
         }
       });
 
@@ -152,7 +154,8 @@ export class CrashGameAdapter {
       });
 
       this.crashService.onPlayerBalanceChanged().subscribe((data: any) => {
-        this.sendToIframe("PLAYER_BALANCE_UPDATED", data);
+        const dataWithLang = { ...data, lang: this.lang };
+        this.sendToIframe("PLAYER_BALANCE_UPDATED", dataWithLang);
       });
 
       this.crashService.onAutoCashOutBet().subscribe((data: any) => {
@@ -220,6 +223,7 @@ export class CrashGameAdapter {
     try {
       let balance: number;
       let currencyCode: string;
+      const lang = this.lang;
 
       if (
         data &&
@@ -231,6 +235,7 @@ export class CrashGameAdapter {
         const balanceData = {
           balance: balance,
           currencyCode: currencyCode,
+          lang: lang,
         };
         const iframe = document.getElementById(
           "gameplayIframe"
@@ -241,6 +246,7 @@ export class CrashGameAdapter {
             data: balanceData,
           });
         }
+        console.log("PLAYER_BALANCE_UPDATED", balanceData);
       }
       // Remove the else block that causes delayed duplicate sending
     } catch (error) {

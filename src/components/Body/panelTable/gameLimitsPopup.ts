@@ -1,5 +1,6 @@
 import { storeClass } from "../../../classes/GamePlay";
 import { gameSDKV2 } from "../../../websocket";
+import { getTranslatedText, initializeTranslation } from "../../../helpers/translationHelper";
 
 export class GameLimitsPopup {
   private backdropEl: HTMLElement | null = null;
@@ -23,6 +24,7 @@ export class GameLimitsPopup {
     this.maxBetValueConfig = config?.gameSettings?.currencySettings?.maxBet || 0;
     this.maxProfitValueConfig = config?.gameSettings?.currencySettings?.maxProfit || 0;
     this.currencyCode = config?.gameSettings?.currencySettings?.currencyCode || "";
+    initializeTranslation();
   }
 
   mount() {
@@ -137,7 +139,7 @@ export class GameLimitsPopup {
         >
           <div class="game-limits-header">
             <span class="game-limits-header-title">
-              GAME LIMITS
+              ${getTranslatedText("Game Limits")}
             </span>
             <button
               id="game-limits-close-btn"
@@ -154,7 +156,7 @@ export class GameLimitsPopup {
           </div>
           <div class="game-limits-body">
             <div class="game-limits-row">
-              <div class="game-limits-label">Minimum bet</div>
+              <div class="game-limits-label">${getTranslatedText("Minimum bet")}</div>
               <div class="game-limits-value">
                 <span
                   id="game-limits-min-bet"
@@ -165,7 +167,7 @@ export class GameLimitsPopup {
               </div>
             </div>
             <div class="game-limits-row">
-              <div class="game-limits-label">Maximum bet</div>
+              <div class="game-limits-label">${getTranslatedText("Maximum bet")}</div>
               <div class="game-limits-value">
                 <span
                   id="game-limits-max-bet"
@@ -176,7 +178,7 @@ export class GameLimitsPopup {
               </div>
             </div>
             <div class="game-limits-row">
-              <div class="game-limits-label">Maximum win for one bet</div>
+              <div class="game-limits-label">${getTranslatedText("Maximum win for one bet")}</div>
               <div class="game-limits-value">
                 <span
                   id="game-limits-max-win"

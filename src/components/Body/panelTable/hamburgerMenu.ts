@@ -6,6 +6,7 @@ import { playerAvatar } from "../../../pkg";
 import { HowToPlayPopup } from "./howtoPlayPopup";
 import { GameRulesPopup } from "./gameRulesPopup";
 import { GameLimitsPopup } from "./gameLimitsPopup";
+import { initializeTranslation, getTranslatedText } from "../../../helpers/translationHelper";
 
 export class HamburgerMenu {
   private backdropEl: HTMLElement | null = null;
@@ -16,6 +17,10 @@ export class HamburgerMenu {
   private howToPlayPopup: HowToPlayPopup | null = null;
   private gameLimitsPopup: GameLimitsPopup | null = null;
   private gameRulesPopup: GameRulesPopup = GameRulesPopup.getInstance();
+
+  constructor () {
+    initializeTranslation();
+  }
 
   private getAvatarSrc(id?: string | number): string {
     const configHasValue =
@@ -195,19 +200,13 @@ export class HamburgerMenu {
         if (checkbox) {
           checkbox.checked = !checkbox.checked;
           toggle.classList.toggle("on", checkbox.checked);
-          const settingName = toggle
+          const settingKey = toggle
             .closest(".menu-item-toggle")
-            ?.querySelector("span")
-            ?.textContent;
-          console.log(`${settingName} toggled:`, checkbox.checked);
-
-          const normalized = (settingName || "").trim().toLowerCase();
-          let settingKey: "sound" | "music" | "animation" | null = null;
-          if (normalized === "sound") settingKey = "sound";
-          if (normalized === "music") settingKey = "music";
-          if (normalized === "animation") settingKey = "animation";
+            ?.getAttribute("data-setting") as "sound" | "music" | "animation" | null;
+          console.log(`${settingKey} toggled:`, checkbox.checked);
 
           if (settingKey) {
+            localStorage.setItem(settingKey, String(checkbox.checked));
             this.sendToggleMessageToIframe(settingKey, checkbox.checked);
           }
         }
@@ -216,16 +215,9 @@ export class HamburgerMenu {
 
     toggleSwitches.forEach((toggle) => {
       const checkbox = toggle.querySelector('input[type="checkbox"]') as HTMLInputElement;
-      const settingName = toggle
+      const settingKey = toggle
         .closest(".menu-item-toggle")
-        ?.querySelector("span")
-        ?.textContent;
-
-      const normalized = (settingName || "").trim().toLowerCase();
-      let settingKey: "sound" | "music" | "animation" | null = null;
-      if (normalized === "sound") settingKey = "sound";
-      if (normalized === "music") settingKey = "music";
-      if (normalized === "animation") settingKey = "animation";
+        ?.getAttribute("data-setting") as "sound" | "music" | "animation" | null;
 
       if (settingKey && checkbox) {
         this.sendToggleMessageToIframe(settingKey, checkbox.checked);
@@ -273,6 +265,11 @@ export class HamburgerMenu {
       (window as any).storeClass?.getPlayer?.() || null;
     const displayName = player?.username || "Player";
 
+    // Read settings from localStorage (default to true if not set)
+    const isSoundOn = localStorage.getItem("sound") !== "false";
+    const isMusicOn = localStorage.getItem("music") !== "false";
+    const isAnimationOn = localStorage.getItem("animation") !== "false";
+
     return `
       <div id="hamburger-backdrop" class="hamburger-menu-backdrop hide">
         <div class="hamburger-menu-panel" role="dialog" aria-modal="true" aria-label="Menu">
@@ -289,41 +286,41 @@ export class HamburgerMenu {
               </div>
               <button id="hamburger-change-avatar" class="hamburger-change-avatar">
                 <img class="hamburger-change-avatar-icon" src="./assets/icons/user-icon.svg" alt="change-avatar" />
-                <span class="hamburger-change-avatar-text">Change Avatar</span>
+                <span class="hamburger-change-avatar-text">${getTranslatedText("Change Avatar")}</span>
               </button>
             </div>
             <ul class="hamburger-menu-list">
-              <li class="menu-item-toggle">
-                <span>Sound</span>
-                <label class="toggle-switch on">
-                  <input type="checkbox" checked>
+              <li class="menu-item-toggle" data-setting="sound">
+                <span>${getTranslatedText("Sound")}</span>
+                <label class="toggle-switch ${isSoundOn ? "on" : ""}">
+                  <input type="checkbox" ${isSoundOn ? "checked" : ""}>
                   <span class="toggle-track">
                     <span class="toggle-thumb"></span>
                   </span>
                 </label>
               </li>
-              <li class="menu-item-toggle">
-                <span>Music</span>
-                <label class="toggle-switch on">
-                  <input type="checkbox" checked>
+              <li class="menu-item-toggle" data-setting="music">
+                <span>${getTranslatedText("Music")}</span>
+                <label class="toggle-switch ${isMusicOn ? "on" : ""}">
+                  <input type="checkbox" ${isMusicOn ? "checked" : ""}>
                   <span class="toggle-track">
                     <span class="toggle-thumb"></span>
                   </span>
                 </label>
               </li>
-              <li class="menu-item-toggle">
-                <span>Animation</span>
-                <label class="toggle-switch on">
-                  <input type="checkbox" checked>
+              <li class="menu-item-toggle" data-setting="animation">
+                <span>${getTranslatedText("Animation")}</span>
+                <label class="toggle-switch ${isAnimationOn ? "on" : ""}">
+                  <input type="checkbox" ${isAnimationOn ? "checked" : ""}>
                   <span class="toggle-track">
                     <span class="toggle-thumb"></span>
                   </span>
                 </label>
               </li>
-              <li id="my-bet-history-btn">My Bet History</li>
-              <li id="game-limits-btn">Game Limits</li>
-              <li id="how-to-play-btn">How To Play</li>
-              <li id="game-rules-btn">Game Rules</li>
+              <li id="my-bet-history-btn">${getTranslatedText("My Bet History")}</li>
+              <li id="game-limits-btn">${getTranslatedText("Game Limits")}</li>
+              <li id="how-to-play-btn">${getTranslatedText("How To Play")}</li>
+              <li id="game-rules-btn">${getTranslatedText("Game Rules")}</li>
             </ul>
           </div>
         </div>
