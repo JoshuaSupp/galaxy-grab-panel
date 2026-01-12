@@ -519,7 +519,7 @@ export class BetButtons2 {
         }
         if (
           data >= 1 &&
-          data <= 1500 &&
+          data <= 2000 &&
           this.buttonState2 !== "cashout" &&
           this.buttonState2 !== "cancel_bet" &&
           this.currentRoundState == 1 && 

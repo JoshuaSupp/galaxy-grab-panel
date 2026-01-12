@@ -65,7 +65,7 @@ export const GAME_CONFIGS: Record<string, GameConfig> = {
   "3": {
     gameId: "3",
     gameName: "GALAXY_GRAB",
-    iframeUrl: "http://10.17.1.127:5189/",
+    iframeUrl: "http://10.255.254.154:5182/",
     adapterClass: CrashGameAdapter,
     iframeConfig: {
       allowedOrigins: ["http://localhost:3000", "http://localhost:8080", "*"],
@@ -203,7 +203,7 @@ export function getGameConfig(gameId: string): GameConfig | null {
     if (dynamicLaunchUrl) {
       return {
         ...baseConfig,
-       iframeUrl: dynamicLaunchUrl,
+       iframeUrl: `${String(dynamicLaunchUrl)}?v=1.0.2`,
         iframeConfig: {
           ...baseConfig.iframeConfig,
           targetOrigin: dynamicLaunchUrl
