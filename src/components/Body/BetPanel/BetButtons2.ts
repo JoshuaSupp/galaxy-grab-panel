@@ -1004,7 +1004,7 @@ export class BetButtons2 {
     if (!btn.querySelector('.stop-auto-bet-content')) {
       btn.innerHTML = `
         <div class="stop-auto-bet-content" style="display: flex; flex-direction: column; align-items: center; line-height: 1.1;">
-          <span style="font-size: 0.9em;">Stop Autoplay</span>
+          <span style="font-size: 0.9em;">${getTranslatedText("STOP AUTOPLAY")}</span>
           <span class="stop-auto-bet-count" style="font-size: 0.8em;">(∞)</span>
         </div>
       `;
@@ -2589,7 +2589,7 @@ export class BetButtons2 {
           shouldDisableToolbar = true;
           gamePlayComponent?.updateToolbarState();
           buttonText2 = `<div style="display: flex; flex-direction: column; align-items: center; line-height: 1.1;">
-            <span style="font-size: 0.9em;">Stop Autoplay</span>
+            <span style="font-size: 0.9em;">${getTranslatedText("STOP AUTOPLAY")}</span>
             <span style="font-size: 0.8em;">(∞)</span>
           </div>`;
           lastChildClass2 = "stop-auto-bet-last-child";
@@ -2616,7 +2616,7 @@ export class BetButtons2 {
         this.previousLastChildClass = lastChildClass2;
         if ((this.currentRoundState == 2 || this.currentRoundState == 0) && this.stopAutoBetFlag2 == true) {
           buttonText2 = `<div style="display: flex; flex-direction: column; align-items: center; line-height: 1.1;">
-              <span style="font-size: 0.9em;">Stop Autoplay</span>
+              <span style="font-size: 0.9em;">${getTranslatedText("STOP AUTOPLAY")}</span>
               <span style="font-size: 0.8em;">(∞)</span>
             </div>`;
           lastChildClass2 = "stop-auto-bet-last-child";
@@ -2641,14 +2641,14 @@ export class BetButtons2 {
           if (this.currentMultiplier >= this.currentAutoRate) {
             if (this.totalNumberOfBets == 0) {
               buttonText2 = `<div style="display: flex; flex-direction: column; align-items: center; line-height: 1.1;">
-                <span style="font-size: 0.9em;">Stop Autoplay</span>
+                <span style="font-size: 0.9em;">${getTranslatedText("STOP AUTOPLAY")}</span>
                 <span style="font-size: 0.8em;">(∞)</span>
               </div>`;
             } else {
               const remainingBets =
                 this.totalNumberOfBets - this.currentAutoBetRound;
               buttonText2 = `<div style="display: flex; flex-direction: column; align-items: center; line-height: 1.1;">
-                <span style="font-size: 0.9em;">Stop AutoplayY</span>
+                <span style="font-size: 0.9em;">${getTranslatedText("STOP AUTOPLAY")}</span>
                 <span style="font-size: 0.8em;">(${remainingBets})</span>
               </div>`;
             }
@@ -2694,14 +2694,14 @@ export class BetButtons2 {
             } else if (this.stopAutoBetFlag2) {
               if (this.totalNumberOfBets == 0) {
                 buttonText2 = `<div style="display: flex; flex-direction: column; align-items: center; line-height: 1.1;">
-                  <span style="font-size: 0.9em;">Stop Autoplay</span>
+                  <span style="font-size: 0.9em;">${getTranslatedText("STOP AUTOPLAY")}</span>
                   <span style="font-size: 0.8em;">(∞)</span>
                 </div>`;
               } else {
                 const remainingBets =
                   this.totalNumberOfBets - this.currentAutoBetRound;
                 buttonText2 = `<div style="display: flex; flex-direction: column; align-items: center; line-height: 1.1;">
-                  <span style="font-size: 0.9em;">Stop Autoplay</span>
+                  <span style="font-size: 0.9em;">${getTranslatedText("STOP AUTOPLAY")}</span>
                   <span style="font-size: 0.8em;">(${remainingBets})</span>
                 </div>`;
               }
@@ -2711,7 +2711,7 @@ export class BetButtons2 {
         } else {
           if (this.totalNumberOfBets == 0 && this.stopAutoBetFlag2) {
             buttonText2 = `<div style="display: flex; flex-direction: column; align-items: center; line-height: 1.1;">
-              <span style="font-size: 0.9em;">Stop Autoplay</span>
+              <span style="font-size: 0.9em;">${getTranslatedText("STOP AUTOPLAY")}</span>
               <span style="font-size: 0.8em;">(∞)</span>
             </div>`;
           } else if (this.stopAutoBetFlag2 && this.crashbetplacedData2) {
@@ -2719,12 +2719,12 @@ export class BetButtons2 {
               this.totalNumberOfBets - this.currentAutoBetRound;
             if (remainingBets > 0) {
               buttonText2 = `<div style="display: flex; flex-direction: column; align-items: center; line-height: 1.1;">
-                  <span style="font-size: 0.9em;">Stop Autoplay</span>
+                  <span style="font-size: 0.9em;">${getTranslatedText("STOP AUTOPLAY")}</span>
                   <span style="font-size: 0.8em;">(${remainingBets})</span>
                 </div>`;
             } else {
               buttonText2 = `<div style="display: flex; flex-direction: column; align-items: center; line-height: 1.1;">
-                  <span style="font-size: 0.9em;">Stop Autoplay</span>
+                  <span style="font-size: 0.9em;">${getTranslatedText("STOP AUTOPLAY")}</span>
                   <span style="font-size: 0.8em;">(∞)</span>
                 </div>`;
             }
@@ -2829,14 +2829,14 @@ export class BetButtons2 {
             if (this.isAutoBettingActive2) {
               if (this.totalNumberOfBets == 0) {
                 buttonText2 = `<div style="display: flex; flex-direction: column; align-items: center; line-height: 1.1;">
-                <span style="font-size: 0.9em;">Stop Autoplay</span>
+                <span style="font-size: 0.9em;">${getTranslatedText("STOP AUTOPLAY")}</span>
                 <span style="font-size: 0.8em;">(∞)</span>
               </div>`;
               } else {
                 const remainingBets =
                   this.totalNumberOfBets - this.currentAutoBetRound;
                 buttonText2 = `<div style="display: flex; flex-direction: column; align-items: center; line-height: 1.1;">
-                <span style="font-size: 0.9em;">Stop Autoplay</span>
+                <span style="font-size: 0.9em;">${getTranslatedText("STOP AUTOPLAY")}</span>
                 <span style="font-size: 0.8em;">(${remainingBets})</span>
               </div>`;
               }
@@ -2947,7 +2947,7 @@ export class BetButtons2 {
         lastChildClass2 = "place-bet-last-child";
         if (this.isAutoBetting2) {
           buttonText2 = `<div style="display: flex; flex-direction: column; align-items: center; line-height: 1.1;">
-                <span style="font-size: 0.9em;">Stop Autoplay</span>
+                <span style="font-size: 0.9em;">${getTranslatedText("STOP AUTOPLAY")}</span>
                 <span style="font-size: 0.8em;">(∞)</span>
             </div>`;
           buttonClass2 += " stop-mode";
