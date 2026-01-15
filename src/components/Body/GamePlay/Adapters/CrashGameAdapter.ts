@@ -15,6 +15,7 @@ import {
   GameConfig,
   getGameConfig,
 } from "../../../../helpers/gameConfigHelper";
+import { triggerCrashRoundProgress } from "../../../../helpers/helper";
 
 /**
  * Crash Game Adapter - Extends GamePlay component functionality for Crash game
@@ -33,6 +34,7 @@ export class CrashGameAdapter {
   private gameCanStart: boolean = false;
   private pendingBalanceData: any = null;
   private lang: string = 'en';
+  private onRoundProgressCallback: ((data: any) => void) | null = null;
 
   constructor(
     gamePlayComponent: GamePlayComponent,
@@ -126,9 +128,9 @@ export class CrashGameAdapter {
         );
       });
 
-      this.crashService.onJoinRoom().subscribe((data: any) => {
-        this.sendToIframe("CRASH_ROOM_JOINED", data);
-      });
+      // this.crashService.onJoinRoom().subscribe((data: any) => {
+      //   this.sendToIframe("CRASH_ROOM_JOINED", data);
+      // });
 
       // this.crashService.onRoundStats().subscribe((data: any) => {
       //   console.log("CRASH_ROUND_STATS", data);
@@ -197,6 +199,10 @@ export class CrashGameAdapter {
 
       this.crashService.onRoundProgress().subscribe((data: any) => {
         this.sendToIframe("CRASH_ROUND_PROGRESS", data);
+        triggerCrashRoundProgress(data);
+        if (this.onRoundProgressCallback) {
+          this.onRoundProgressCallback(data);
+        }
       });
 
       this.crashService.onRoundStateUpdated().subscribe((data: any) => {
@@ -289,5 +295,9 @@ export class CrashGameAdapter {
    */
   public async crashGame(): Promise<boolean> {
     return await this.initializeCrashGame();
+  }
+
+  public setOnRoundProgressCallback(callback: (data: any) => void): void {
+    this.onRoundProgressCallback = callback;
   }
 }

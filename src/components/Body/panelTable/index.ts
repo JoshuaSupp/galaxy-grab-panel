@@ -35,7 +35,7 @@ export class PanelTable {
     private myBetsData: BetData[] = [];
     private crashService: any;
     private userCodeToUsernameMap: Map<string, string> = new Map();
-    private roundStats: { totalCashedOutAmount: number; totalPlayersBet: number ; totalBets: number} = { totalCashedOutAmount: 0, totalPlayersBet: 0, totalBets: 0 };
+    private roundStats: { totalCashedOutAmount: number; connectedUserCount: number ; totalBets: number} = { totalCashedOutAmount: 0, connectedUserCount: 0, totalBets: 0 };
     private crashRate: string = "";
     private loadingStates: { [key: string]: boolean } = { all: false, previous: false, top: false };
     private timeoutIds: Set<number> = new Set();
@@ -170,7 +170,7 @@ export class PanelTable {
         //     return `<img class="tableuser" src="./assets/icons/tableuser-icon.svg" alt="tableuser-icon" />`;
         // }
         return `
-            <div class="top-avatars" style="display:flex; justify-content:flex-start; align-items:center; width:100%;">
+            <div class="top-avatars" style="display:flex; justify-content:flex-start; align-items:center; width:100%; min-height: 28px;">
                 ${avatars.map((a, idx) => {
                     const ml = idx === 0 ? 0 : -8;
                     //console.log("map", a);
@@ -222,8 +222,8 @@ export class PanelTable {
             
             return `
             <div class="table-row-container">
-                <div class="table-row-new ${bet.status} ${isMyBetsTab ? 'my-bets-row' : ''}" style="${(this.currentTab === 'all' || this.currentTab === 'previous') && bet.status === 'win' ? 'background-color: rgba(36, 206, 100, 0.30); border-radius: 24px;margin-bottom: 2px;' : ''}">
-                    <div class="row-item player-cell" style=" display: flex; align-items: center; gap: 1px;">
+                <div class="table-row-new ${bet.status} ${isMyBetsTab ? 'my-bets-row' : ''}" style="${(this.currentTab === 'all' || this.currentTab === 'previous') && bet.status === 'win' ? 'background-color: rgba(35 178 89 / 0.30); border-radius: 24px;margin-bottom: 6px;' : ''}">
+                    <div class="row-item player-cell" style=" display: flex; align-items: center; gap: 3px;">
                         <img
                         class="player-avatar"
                         src="${this.getAvatarSrc(bet.avatar)}"
@@ -380,7 +380,7 @@ export class PanelTable {
 
             // Setup Round Stats Listener
             if (typeof this.crashService.onRoundStats === "function") {
-                this.crashService.onRoundStats().subscribe((data: any) => {
+                this.crashService.onRoundStatsUpdate().subscribe((data: any) => {
                     //console.log("CRASH_ROUND_STATS", data);
                     if (data) {
                         this.updateRoundStats(data);
@@ -532,8 +532,8 @@ export class PanelTable {
     private updateRoundStats(data: any): void {
         this.roundStats = {
             totalCashedOutAmount: Math.max(0, data.totalCashedOutAmount || 0),
-            totalPlayersBet: Math.max(0, data.totalPlayersBet || 0), 
-            totalBets: Math.max(0, data.totalBets || 0),
+            connectedUserCount: Math.max(0, data.connectedUserCount || 0), 
+            totalBets: Math.max(0, data.totalBetsPlacedForRound || 0),
         };
         if (this.currentTab === 'all') {
             this.refreshTable();
@@ -566,8 +566,9 @@ export class PanelTable {
                     margin-top: 5px;
                     margin-right: 8px;
                     margin-left: 8px;
+                    max-height: 72px;
                  ">
-                <div style="font-size: 11px; font-weight: 400;"> ${getTranslatedText("Round Result")}</div>
+                <div style="font-size: 10px; font-weight: 400;"> ${getTranslatedText("Round Result")}</div>
                 <div style="font-size: 32px; font-weight: 600; color: var(--Colors-Warning-25, var(--Colors-Warning-25, #EEE8FD));">${displayRate}x</div>
             </div>
         `;
@@ -576,8 +577,10 @@ export class PanelTable {
 
     render(): string {
         const totalWinTRY = this.currentTab === 'all' ? this.roundStats.totalCashedOutAmount : this.calculateTotalWin();
+        const connectedUserCount = this.currentTab === 'all' ? this.roundStats.connectedUserCount : this.getCurrentTabBetCount();
         const totalBets = this.currentTab === 'all' ? this.roundStats.totalBets : this.getCurrentTabBetCount();
         const showHeaderAndProgress = this.currentTab === 'all'; 
+        const hasBets = this.getFilteredData().length > 0;
 
         return `
             <div class="panel-table-container panel-table-container-${this.currentTab}">
@@ -599,7 +602,7 @@ export class PanelTable {
                     <div class="panel-stats">
                         <div class="bet-count">
                             ${this.getTopAvatarsHtml()}
-                            <span class="bet-count-total">${totalBets}/${totalBets}<span class="bet-count-text"> ${getTranslatedText("Bets")}</span></span>
+                            <span class="bet-count-total">${totalBets}/${connectedUserCount}<span class="bet-count-text"> ${getTranslatedText("Bets")}</span></span>
                         </div>
                         <div class="total-win">
                             ${totalWinTRY.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
@@ -607,7 +610,7 @@ export class PanelTable {
                         </div>
                     </div>
                     <div class="progress-bar">
-                        <div class="progress-fill" style="width: ${(totalBets / 500) * 100}%"></div>
+                        <div class="progress-fill" style="width: ${(totalBets / 100) * 100}%"></div>
                     </div>
                 </div>
                 ` : ''}
@@ -619,7 +622,7 @@ export class PanelTable {
                     <div class="header-item" style="width: 25%;">${getTranslatedText("Win")} ${this.currencyCode}</div>
                 </div>
 
-                <div class="table-content">
+                <div class="table-content ${hasBets ? 'has-bets' : ''}">
                     ${this.renderTableRows()}
                 </div>
             </div>

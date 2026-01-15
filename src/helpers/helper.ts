@@ -24,6 +24,9 @@ import {
 } from "./rouletteHelper";
 import { getCrashTargetMultiplier } from "./crashHelper";
 import { CRASH_GAME_IDS } from "../utils/constants";
+import { handleRoundProgress } from "../components/Body/BetPanel/BetButtons";
+import { handleRoundProgress2 } from "../components/Body/BetPanel/BetButtons2";
+
 
 /**
  * Get auto cashout data from the specified bet panel component
@@ -48,6 +51,18 @@ export const getAutoCashoutData = (betIndex: number = 0): { isAutoCashout: boole
   }
 };
 
+
+/**
+ * Trigger crash round progress update in bet buttons
+ */
+export const triggerCrashRoundProgress = (data: any) => {
+  try {
+    handleRoundProgress(data);
+    handleRoundProgress2(data);
+  } catch (error) {
+    console.error("[Helper] Error triggering crash round progress:", error);
+  }
+};
 
 let lastClickedValue: string | number = 0;
 export let isRtl: boolean = false;

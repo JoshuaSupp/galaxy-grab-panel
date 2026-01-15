@@ -2082,18 +2082,18 @@ eventsource@^2.0.2:
   resolved "https://pkgs.dev.azure.com/exagaming/Backend/_packaging/exagaming-packages/npm/registry/eventsource/-/eventsource-2.0.2.tgz"
   integrity sha1-dt/MApMPsv8zlSC20pDaVzqehQg=
 
-exagaming-integration-sdk@^1.0.5:
-  version "1.0.5"
-  resolved "https://pkgs.dev.azure.com/exagaming/Backend/_packaging/exagaming-packages/npm/registry/exagaming-integration-sdk/-/exagaming-integration-sdk-1.0.5.tgz"
-  integrity sha1-QjTXtBHnJOoQ0qrnEyDb5rLu2NM=
+exagaming-integration-sdk@^1.0.10:
+  version "1.0.10"
+  resolved "https://pkgs.dev.azure.com/exagaming/Backend/_packaging/exagaming-packages/npm/registry/exagaming-integration-sdk/-/exagaming-integration-sdk-1.0.10.tgz"
+  integrity sha1-xfPR0OwhK9U6InifAygktT/OoS4=
   dependencies:
     rxjs "^7.8.2"
     socket.io-client "^4.8.1"
 
-exagaming-translations-package@^1.0.52:
-  version "1.0.52"
-  resolved "https://pkgs.dev.azure.com/exagaming/Backend/_packaging/exagaming-packages/npm/registry/exagaming-translations-package/-/exagaming-translations-package-1.0.52.tgz"
-  integrity sha1-73XCGBHZjNSCDJShevCsuZWOBy4=
+exagaming-translations-package@^1.0.54:
+  version "1.0.54"
+  resolved "https://pkgs.dev.azure.com/exagaming/Backend/_packaging/exagaming-packages/npm/registry/exagaming-translations-package/-/exagaming-translations-package-1.0.54.tgz"
+  integrity sha1-XVW1IKIoIpjjJwubWxCqmwIS0as=
 
 execa@^1.0.0:
   version "1.0.0"
@@ -2921,6 +2921,11 @@ interpret@^2.2.0:
   version "2.2.0"
   resolved "https://pkgs.dev.azure.com/exagaming/Backend/_packaging/exagaming-packages/npm/registry/interpret/-/interpret-2.2.0.tgz"
   integrity sha1-GnigtZZcQKVBbQB61vUK0nxBffk=
+
+intro.js@^8.3.2:
+  version "8.3.2"
+  resolved "https://pkgs.dev.azure.com/exagaming/Backend/_packaging/exagaming-packages/npm/registry/intro.js/-/intro.js-8.3.2.tgz"
+  integrity sha1-lCEpvM8EkKdQqwSx23ROO7XwALc=
 
 ip-address@^10.0.1:
   version "10.1.0"
