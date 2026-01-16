@@ -39,30 +39,8 @@ export class ErrorPopup {
     // Create popup HTML
     const popupHTML = `
       <div id="error-popup-backdrop" class="error-popup-backdrop ${gameRtl ? 'rtl-font' : 'ltr-font'}" dir="${gameRtl ? "rtl" : "ltr"}" style="
-        position: fixed;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        width: 100vw;
-        height: 100dvh;
-        background-color: rgba(0, 0, 0, 0.8);
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        z-index: 99999;
-        font-family: Arial, sans-serif;
       ">
         <div id="error-popup-content" style="
-          background: linear-gradient(180deg, rgb(0 0 0 / 80%) 64.67%, rgb(79 69 69 / 87%) 100%);
-          border-radius: 12px;
-          border: 1px solid #ffffff;
-          padding: 30px;
-          max-width: 400px;
-          width: 90%;
-          text-align: center;
-          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-          animation: errorPopupFadeIn 0.3s ease-out;
         ">
           <div style="
             font-size: 24px;

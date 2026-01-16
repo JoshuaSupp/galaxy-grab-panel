@@ -51,7 +51,73 @@ export class GameRulesPopup {
       });
     }
 
+    if (this.backdropEl) {
+        const bodyEl = this.backdropEl.querySelector(".game-rules-body") as HTMLElement;
+        if (bodyEl) {
+            this.enableDragScroll(bodyEl);
+        }
+    }
+
     this.mounted = true;
+  }
+
+
+  private enableDragScroll(element: HTMLElement) {
+    let isDown = false;
+    let startX: number;
+    let startY: number;
+    let scrollTop: number;
+    let scrollLeft: number;
+    let hasMoved = false;
+
+    element.addEventListener("mousedown", (e) => {
+      isDown = true;
+      hasMoved = false;
+      element.classList.add("active");
+      startX = e.pageX - element.offsetLeft;
+      startY = e.pageY - element.offsetTop;
+      scrollLeft = element.scrollLeft;
+      scrollTop = element.scrollTop;
+      element.style.cursor = "grabbing";
+    });
+
+    element.addEventListener("mouseleave", () => {
+      isDown = false;
+      element.classList.remove("active");
+      element.style.cursor = "grab";
+    });
+
+    element.addEventListener("mouseup", () => {
+      isDown = false;
+      element.classList.remove("active");
+      element.style.cursor = "grab";
+    });
+
+    element.addEventListener("mousemove", (e) => {
+      if (!isDown) return;
+      e.preventDefault();
+      const x = e.pageX - element.offsetLeft;
+      const y = e.pageY - element.offsetTop;
+      const walkX = (x - startX) * 1; 
+      const walkY = (y - startY) * 1;
+      
+      if (Math.abs(walkX) > 5 || Math.abs(walkY) > 5) {
+          hasMoved = true;
+      }
+
+      element.scrollLeft = scrollLeft - walkX;
+      element.scrollTop = scrollTop - walkY;
+    });
+
+    element.addEventListener("click", (e) => {
+        if (hasMoved) {
+            e.preventDefault();
+            e.stopPropagation();
+            hasMoved = false;
+        }
+    }, true);
+
+    element.style.cursor = "grab";
   }
 
   private handleKeydown = (e: KeyboardEvent) => {
@@ -77,7 +143,9 @@ export class GameRulesPopup {
 
   close() {
     if (this.backdropEl) {
-      this.backdropEl.classList.add("hide");
+      this.backdropEl.remove();
+      this.backdropEl = null;
+      this.mounted = false;
       document.body.style.overflow = "";
     }
   }
@@ -115,7 +183,7 @@ export class GameRulesPopup {
           <div class="game-rules-body">
             <div class="game-rules-section">
               <p class="game-rules-text">
-                ${getTranslatedText("Aztec Man is a new generation of iGaming entertainment. You can win many times more, in seconds. Aztec Man is built on a provably fair system, which is the real guarantee of honesty in the gambling industry.")}
+                ${getTranslatedText("Follow The Arrow is a new generation of iGaming entertainment. You can win many times more, in seconds. Follow The Arrow is built on a provably fair system, which is the real guarantee of honesty in the gambling industry.")}
               </p>
               <button class="game-rules-provably-link" type="button">
                 ${getTranslatedText("Read more about provably fair system")}

@@ -54,8 +54,8 @@ export class GamePlayComponent {
   lastRoundsHistoryShort: any[];
   playerNickname: string;
   public gameTypeManager: GameTypeManager;
-  private betPanel: BetPanel;
-  private bet2Panel: BetPanel2;
+  public betPanel: BetPanel;
+  public bet2Panel: BetPanel2;
   private isDualPanel: boolean = true;
   private multiplierStrip: MultiplierStripComponent;
 
@@ -132,6 +132,16 @@ export class GamePlayComponent {
       const success = await this.gameTypeManager.initializeGameAdapter();
       if (success) {
         this.gameTypeManager.updateIframeForGame();
+
+         // Setup crash game round progress listener
+        const crashAdapter = this.gameTypeManager.getCrashGameAdapter();
+        if (crashAdapter) {
+          crashAdapter.setOnRoundProgressCallback((data: any) => {
+            if (data && data.isCrash === true && data.currentMultiplier) {
+              this.multiplierStrip.addMultiplier(data.currentMultiplier);
+            }
+          });
+        }
       }
 
       this.setupIframePostMessage();
@@ -141,13 +151,13 @@ export class GamePlayComponent {
       this.updatePanelsView();
       this.multiplierStrip.init();
 
-      if (typeof gameSDKV2.onRoundProgress === "function") {
-        gameSDKV2.onRoundProgress().subscribe((data: any) => {
-          if (data && data.isCrash === true && data.currentMultiplier) {
-            this.multiplierStrip.addMultiplier(data.currentMultiplier);
-          }
-        });
-      }
+      // if (typeof gameSDKV2.onRoundProgress === "function") {
+      //   gameSDKV2.onRoundProgress().subscribe((data: any) => {
+      //     if (data && data.isCrash === true && data.currentMultiplier) {
+      //       this.multiplierStrip.addMultiplier(data.currentMultiplier);
+      //     }
+      //   });
+      // }
 
       window.addEventListener('bet-panels-content-updated', (e: any) => {
         try {

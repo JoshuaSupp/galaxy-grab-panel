@@ -40,19 +40,87 @@ export class AvatarPopup {
       });
     });
 
+    const bodyEl = wrapper.querySelector(".avatar-popup-body") as HTMLElement;
+    if (bodyEl) {
+      this.enableDragScroll(bodyEl);
+    }
+
     container.appendChild(wrapper);
     this.mounted = true;
+  }
+
+  private enableDragScroll(element: HTMLElement) {
+    let isDown = false;
+    let startX: number;
+    let startY: number;
+    let scrollTop: number;
+    let scrollLeft: number;
+    let hasMoved = false;
+
+    element.addEventListener("mousedown", (e) => {
+      isDown = true;
+      hasMoved = false;
+      element.classList.add("active");
+      startX = e.pageX - element.offsetLeft;
+      startY = e.pageY - element.offsetTop;
+      scrollLeft = element.scrollLeft;
+      scrollTop = element.scrollTop;
+      element.style.cursor = "grabbing";
+    });
+
+    element.addEventListener("mouseleave", () => {
+      isDown = false;
+      element.classList.remove("active");
+      element.style.cursor = "grab";
+    });
+
+    element.addEventListener("mouseup", () => {
+      isDown = false;
+      element.classList.remove("active");
+      element.style.cursor = "grab";
+    });
+
+    element.addEventListener("mousemove", (e) => {
+      if (!isDown) return;
+      e.preventDefault();
+      const x = e.pageX - element.offsetLeft;
+      const y = e.pageY - element.offsetTop;
+      const walkX = (x - startX) * 1; 
+      const walkY = (y - startY) * 1;
+      
+      if (Math.abs(walkX) > 5 || Math.abs(walkY) > 5) {
+          hasMoved = true;
+      }
+
+      element.scrollLeft = scrollLeft - walkX;
+      element.scrollTop = scrollTop - walkY;
+    });
+
+    element.addEventListener("click", (e) => {
+        if (hasMoved) {
+            e.preventDefault();
+            e.stopPropagation();
+            hasMoved = false;
+        }
+    }, true);
+
+    element.style.cursor = "grab";
   }
 
   show() {
     if (!this.mounted) this.mount();
     this.lockBackground();
-    this.backdropEl?.classList.remove("hide");
+    this.backdropEl?.offsetHeight;
+    this.backdropEl?.classList.remove("avatar-popup-hidden");
+    const bodyEl = this.backdropEl?.querySelector(".avatar-popup-body");
+    if (bodyEl) {
+      bodyEl.scrollTop = 0;
+    }
   }
 
   hide() {
     this.unlockBackground();
-    this.backdropEl?.classList.add("hide");
+    this.backdropEl?.classList.add("avatar-popup-hidden");
   }
 
   private lockBackground() {
@@ -76,7 +144,7 @@ export class AvatarPopup {
     `).join("");
 
     return `
-      <div class="avatar-popup-backdrop hide">
+      <div id="avatar-popup-backdrop" class="avatar-popup-backdrop avatar-popup-hidden">
         <div class="avatar-popup-modal" role="dialog" aria-modal="true">
           <div class="avatar-popup-header">
             <span class="avatar-title">${getTranslatedText("Change Avatar")}</span>

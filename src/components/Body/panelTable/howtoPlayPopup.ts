@@ -121,15 +121,15 @@ export class HowToPlayPopup {
               </div>
 
               <div class="howto-play-step">
-                <div class="howto-play-step-icon">
+                <div class="howto-play-step-icon" style="gap: 3px;">
                   <span class="howto-play-step-number">02</span>
-                  <img  style="width: 24px; height: 24px;"
-                    src="./assets/icons/aztecmanicon.png"
+                  <img  style="width: 30px; height: 30px;"
+                    src="./assets/icons/galaxygrabicon.png"
                     alt="Step 2"
                   />
                 </div>
                 <div class="howto-play-step-text">
-                  ${getTranslatedText("Watch the lucky aztec man. Your win is bet multiplied by the round multiplier.")}
+                  ${getTranslatedText("Watch the lucky arrow. Your win is bet multiplied by the round multiplier.")}
                 </div>
               </div>
 
@@ -142,7 +142,7 @@ export class HowToPlayPopup {
                   />
                 </div>
                 <div class="howto-play-step-text">
-                  ${getTranslatedText("Cash out before the aztec man falls and the money is yours.")}
+                  ${getTranslatedText("Cash out before the arrow hits the target and the money is yours.")}
                 </div>
               </div>
             </div>

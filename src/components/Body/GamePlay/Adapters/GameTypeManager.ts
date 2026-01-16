@@ -44,6 +44,10 @@ export class GameTypeManager {
     this.gameConfig = getGameConfig(this.gameId);
   }
 
+  public getCrashGameAdapter(): CrashGameAdapter | undefined {
+    return this.crashGameAdapter;
+  }
+
   /**
    * Initialize game adapter based on game type with simple validation
    */

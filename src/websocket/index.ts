@@ -6,6 +6,7 @@ import { Tradeblazer } from "../mocks/tradeblazer-sdk";
 import { PackageHandler } from "../pkg/index";
 import { AuthService } from "../services/AuthService";
 import { storeClass } from "../classes/GamePlay"; 
+import { TourService } from "../services/TourService";
 
 export let gameSDKV2: any;
 export let gameSDKOLD: Tradeblazer;
@@ -176,6 +177,8 @@ export class Websocket {
           this.gameCanStart = true;
           this.checkAndHideSpinner();
           this.sendMessageToIframe('GAME_STARTED', { timestamp: Date.now(), lang });
+          const tourService = TourService.getInstance();
+          tourService.checkAndStart();
       }
     });
 
@@ -185,6 +188,8 @@ export class Websocket {
         this.gameCanStart = true;
         this.checkAndHideSpinner();;
         this.sendMessageToIframe('GAME_STARTED', { timestamp: Date.now(), lang });
+        const tourService = TourService.getInstance();
+        tourService.checkAndStart();
       });
     }
 

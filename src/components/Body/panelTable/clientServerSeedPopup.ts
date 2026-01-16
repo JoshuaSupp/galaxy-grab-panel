@@ -52,11 +52,77 @@ export class ClientServerSeedPopup {
       }
     });
 
+    if (this.backdropEl) {
+        const innerEl = this.backdropEl.querySelector(".seed-popup-inner") as HTMLElement;
+        if (innerEl) {
+            this.enableDragScroll(innerEl);
+        }
+    }
+
     const link = document.querySelector(".seed-popup-link");
     link?.addEventListener("click", (e: MouseEvent) => {
       e.preventDefault();
       this.provablyFairPopup.open();
     });
+  }
+
+
+   private enableDragScroll(element: HTMLElement) {
+    let isDown = false;
+    let startX: number;
+    let startY: number;
+    let scrollTop: number;
+    let scrollLeft: number;
+    let hasMoved = false;
+
+    element.addEventListener("mousedown", (e) => {
+      isDown = true;
+      hasMoved = false;
+      element.classList.add("active");
+      startX = e.pageX - element.offsetLeft;
+      startY = e.pageY - element.offsetTop;
+      scrollLeft = element.scrollLeft;
+      scrollTop = element.scrollTop;
+      element.style.cursor = "grabbing";
+    });
+
+    element.addEventListener("mouseleave", () => {
+      isDown = false;
+      element.classList.remove("active");
+      element.style.cursor = "grab";
+    });
+
+    element.addEventListener("mouseup", () => {
+      isDown = false;
+      element.classList.remove("active");
+      element.style.cursor = "grab";
+    });
+
+    element.addEventListener("mousemove", (e) => {
+      if (!isDown) return;
+      e.preventDefault();
+      const x = e.pageX - element.offsetLeft;
+      const y = e.pageY - element.offsetTop;
+      const walkX = (x - startX) * 1; 
+      const walkY = (y - startY) * 1;
+      
+      if (Math.abs(walkX) > 5 || Math.abs(walkY) > 5) {
+          hasMoved = true;
+      }
+
+      element.scrollLeft = scrollLeft - walkX;
+      element.scrollTop = scrollTop - walkY;
+    });
+
+    element.addEventListener("click", (e) => {
+        if (hasMoved) {
+            e.preventDefault();
+            e.stopPropagation();
+            hasMoved = false;
+        }
+    }, true);
+
+    element.style.cursor = "grab";
   }
 
   open(data: SeedPopupData) {
@@ -75,7 +141,8 @@ export class ClientServerSeedPopup {
 
   close() {
     if (this.backdropEl) {
-      this.backdropEl.classList.add("hide");
+      this.backdropEl.remove();
+      this.backdropEl = null;
       document.body.style.overflow = "";
     }
   }
