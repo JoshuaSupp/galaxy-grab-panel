@@ -183,7 +183,7 @@ export class GameRulesPopup {
           <div class="game-rules-body">
             <div class="game-rules-section">
               <p class="game-rules-text">
-                ${getTranslatedText("Follow The Arrow is a new generation of iGaming entertainment. You can win many times more, in seconds. Follow The Arrow is built on a provably fair system, which is the real guarantee of honesty in the gambling industry.")}
+                ${getTranslatedText("Galaxy Grab is a new generation of iGaming entertainment. You can win many times more, in seconds. Galaxy Grab is built on a provably fair system, which is the real guarantee of honesty in the gambling industry.")}
               </p>
               <button class="game-rules-provably-link" type="button">
                 ${getTranslatedText("Read more about provably fair system")}
@@ -202,7 +202,7 @@ export class GameRulesPopup {
                     <img class="game-rules-step-image-placeholder" src="./assets/icons/bet01.png" alt="IMAGE 1">
                   </div>
                   <div class="game-rules-step-caption">
-                    <span class="game-rules-step-caption-strong">${getTranslatedText("BET")}</span> ${getTranslatedText("before the hammer is thrown.")}
+                    <span class="game-rules-step-caption-strong">${getTranslatedText("BET")}</span> ${getTranslatedText("before the spaceship takes-off.")}
                   </div>
                 </div>
 
@@ -212,7 +212,7 @@ export class GameRulesPopup {
                     <img class="game-rules-step-image-placeholder" src="./assets/icons/mult021.png" alt="IMAGE 2">
                   </div>
                   <div class="game-rules-step-caption">
-                    <span class="game-rules-step-caption-strong">${getTranslatedText("WATCH")}</span> ${getTranslatedText("as your lucky hammer takes off and your winnings increase.")}
+                    <span class="game-rules-step-caption-strong">${getTranslatedText("WATCH")}</span> ${getTranslatedText("as your lucky space-ship takes off and your winnings increase.")}
                   </div>
                 </div>
 
@@ -222,13 +222,13 @@ export class GameRulesPopup {
                     <img class="game-rules-step-image-placeholder" src="./assets/icons/cashout03.png" alt="IMAGE 3">
                   </div>
                   <div class="game-rules-step-caption">
-                    <span class="game-rules-step-caption-strong">${getTranslatedText("CASH OUT")}</span> ${getTranslatedText("before the hammer disappears and win X times more.")}
+                    <span class="game-rules-step-caption-strong">${getTranslatedText("CASH OUT")}</span> ${getTranslatedText("before the space-ship crashes and win X times more.")}
                   </div>
                 </div>
               </div>
 
               <p class="game-rules-text">
-                ${getTranslatedText("But remember, if you did not cash out before the lucky hammer disappears, your bet will be lost. Power of Thor is pure excitement. Risk and win. It is all in your hands.")}
+                ${getTranslatedText("But remember, if you did not cash out before the lucky space-ship disappears, your bet will be lost. Galaxy Grab is pure excitement. Risk and win. It is all in your hands.")}
               </p>
             </div>
 
@@ -237,9 +237,9 @@ export class GameRulesPopup {
                 ${getTranslatedText("More details")}
               </div>
               <ul class="game-rules-list">
-                <li>${getTranslatedText("The win multiplier starts at 1x and grows more and more as the lucky hammer flies.")}</li>
+                <li>${getTranslatedText("The win multiplier starts at 1x and grows more and more as the lucky space-ship flies.")}</li>
                 <li>${getTranslatedText("Your winnings are calculated at the multiplier at which you cashed out, multiplied by your bet.")}</li>
-                <li>${getTranslatedText("Before the start of each round, the provably fair random number generator creates the multiplier at which the hammer will disappear.")}</li>
+                <li>${getTranslatedText("Before the start of each round, the provably fair random number generator creates the multiplier at which the space-ship will crash.")}</li>
               </ul>
             </div>
 

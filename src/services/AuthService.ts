@@ -35,7 +35,36 @@ interface LoginResponse {
 }
 
 export class AuthService {
-  private static readonly SERVER_URL = process.env.SERVER_URL;
+  private static getApiBaseUrl() {
+    const currentUrl = window.location.href;
+    const hostname = window.location.hostname;
+
+    const domainParts = hostname.split('.');
+    const rootDomain = domainParts.slice(-2).join('.');
+
+    const devHosts = ['localhost', '127.0.0.1', 'devtunnels', 'wasmer', '10.255.254.154'];
+    const isDevEnv = devHosts.some(devHost => hostname.includes(devHost));
+    if (isDevEnv) {
+      return 'https://api-test.exagaming.com';
+    }
+    if (currentUrl.includes('/prod/')) {
+      return `https://api.${rootDomain}`;
+    } else if (currentUrl.includes('/stage/')) {
+      return `https://api-stage.${rootDomain}`;
+    } else if (currentUrl.includes('/pre/')) {
+      return `https://api-pre.${rootDomain}`;
+    } else if (currentUrl.includes('/test/')) {
+      return `https://api-test.${rootDomain}`;
+    } else {
+      return `https://api.${rootDomain}`;
+    }
+  }
+  private static readonly SERVER_URL = AuthService.getApiBaseUrl();
+  //private static readonly SERVER_URL = process.env.SERVER_URL;
+
+  static getServerUrl(): string {
+    return this.SERVER_URL;
+  }
 
   static async login(loginData: LoginRequest): Promise<string> {
     try {

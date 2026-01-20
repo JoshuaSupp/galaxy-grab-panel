@@ -540,6 +540,11 @@
     "@types/minimatch" "*"
     "@types/node" "*"
 
+"@types/howler@^2.2.12":
+  version "2.2.12"
+  resolved "https://pkgs.dev.azure.com/exagaming/Backend/_packaging/exagaming-packages/npm/registry/@types/howler/-/howler-2.2.12.tgz"
+  integrity sha1-B40geHkR9uPocaDpOiODLhOrqlk=
+
 "@types/html-minifier-terser@^6.0.0":
   version "6.1.0"
   resolved "https://pkgs.dev.azure.com/exagaming/Backend/_packaging/exagaming-packages/npm/registry/@types/html-minifier-terser/-/html-minifier-terser-6.1.0.tgz"
@@ -581,6 +586,11 @@
   version "6.14.0"
   resolved "https://pkgs.dev.azure.com/exagaming/Backend/_packaging/exagaming-packages/npm/registry/@types/qs/-/qs-6.14.0.tgz"
   integrity sha1-2LYM7PYvLbD7aOXgBgd7kXi4XeU=
+
+"@types/toastify-js@^1.12.4":
+  version "1.12.4"
+  resolved "https://pkgs.dev.azure.com/exagaming/Backend/_packaging/exagaming-packages/npm/registry/@types/toastify-js/-/toastify-js-1.12.4.tgz"
+  integrity sha1-DUZARSKC4ajcxNsJ1llQLuhGA2Y=
 
 "@types/triple-beam@^1.3.2":
   version "1.3.5"
@@ -2090,10 +2100,10 @@ exagaming-integration-sdk@^1.0.10:
     rxjs "^7.8.2"
     socket.io-client "^4.8.1"
 
-exagaming-translations-package@^1.0.54:
-  version "1.0.54"
-  resolved "https://pkgs.dev.azure.com/exagaming/Backend/_packaging/exagaming-packages/npm/registry/exagaming-translations-package/-/exagaming-translations-package-1.0.54.tgz"
-  integrity sha1-XVW1IKIoIpjjJwubWxCqmwIS0as=
+exagaming-translations-package@^1.0.57:
+  version "1.0.57"
+  resolved "https://pkgs.dev.azure.com/exagaming/Backend/_packaging/exagaming-packages/npm/registry/exagaming-translations-package/-/exagaming-translations-package-1.0.57.tgz"
+  integrity sha1-y8Q10/NpmPz6S8on8NDqe9hix7Y=
 
 execa@^1.0.0:
   version "1.0.0"
@@ -2672,6 +2682,11 @@ he@^1.2.0:
   version "1.2.0"
   resolved "https://pkgs.dev.azure.com/exagaming/Backend/_packaging/exagaming-packages/npm/registry/he/-/he-1.2.0.tgz"
   integrity sha1-hK5l+n6vsWX922FWauFLrwVmTw8=
+
+howler@^2.2.4:
+  version "2.2.4"
+  resolved "https://pkgs.dev.azure.com/exagaming/Backend/_packaging/exagaming-packages/npm/registry/howler/-/howler-2.2.4.tgz"
+  integrity sha1-vT30pPaKARilHkvYSiv8LpPm5aE=
 
 hpack.js@^2.1.6:
   version "2.1.6"
@@ -5214,6 +5229,11 @@ supports-preserve-symlinks-flag@^1.0.0:
   resolved "https://pkgs.dev.azure.com/exagaming/Backend/_packaging/exagaming-packages/npm/registry/supports-preserve-symlinks-flag/-/supports-preserve-symlinks-flag-1.0.0.tgz"
   integrity sha1-btpL00SjyUrqN21MwxvHcxEDngk=
 
+sweetalert2@^11.26.17:
+  version "11.26.17"
+  resolved "https://pkgs.dev.azure.com/exagaming/Backend/_packaging/exagaming-packages/npm/registry/sweetalert2/-/sweetalert2-11.26.17.tgz"
+  integrity sha1-vl3SqbjRw7JnLeTeTRcuYve+Om0=
+
 sync-request@^6.1.0:
   version "6.1.0"
   resolved "https://pkgs.dev.azure.com/exagaming/Backend/_packaging/exagaming-packages/npm/registry/sync-request/-/sync-request-6.1.0.tgz"
@@ -5347,6 +5367,11 @@ to-regex@^3.0.1, to-regex@^3.0.2:
     extend-shallow "^3.0.2"
     regex-not "^1.0.2"
     safe-regex "^1.1.0"
+
+toastify-js@^1.12.0:
+  version "1.12.0"
+  resolved "https://pkgs.dev.azure.com/exagaming/Backend/_packaging/exagaming-packages/npm/registry/toastify-js/-/toastify-js-1.12.0.tgz"
+  integrity sha1-zBxPXH5zgOhU4gvtzrUZgOop9k0=
 
 toidentifier@~1.0.1, toidentifier@1.0.1:
   version "1.0.1"

@@ -129,7 +129,7 @@ export class HowToPlayPopup {
                   />
                 </div>
                 <div class="howto-play-step-text">
-                  ${getTranslatedText("Watch the lucky arrow. Your win is bet multiplied by the round multiplier.")}
+                  ${getTranslatedText("Watch the spaceship move. Your win is bet multiplied by the round multiplier.")}
                 </div>
               </div>
 
@@ -142,7 +142,7 @@ export class HowToPlayPopup {
                   />
                 </div>
                 <div class="howto-play-step-text">
-                  ${getTranslatedText("Cash out before the arrow hits the target and the money is yours.")}
+                  ${getTranslatedText("Cash out before the spaceship crashes and the money is yours.")}
                 </div>
               </div>
             </div>

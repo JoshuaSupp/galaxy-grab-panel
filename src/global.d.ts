@@ -3,13 +3,22 @@ declare module "*.png" {
   export default value;
 }
 
+declare module "*.atlas" {
+  const value: string;
+  export default value;
+}
 
+declare module "*.json" {
+  const value: any;
+  export default value;
+}
 
-// declare global {
+declare module "*.webp" {
+  const value: string;
+  export default value;
+}
 
-//     type OddHistoryProps = {
-//       crash: number | string
-//       countId?: string
-//       date?: number
-//    }
-// }
+declare module "*.css" {
+  const value: any;
+  export default value;
+}

@@ -31,9 +31,82 @@ import { PanelTable } from "./panelTable";
 import { HamburgerMenu } from "./panelTable/hamburgerMenu";
 import { UsernamePopup } from "./usernamePopup";
 import { gameSDKV2 } from "../../websocket";
+import { TourService } from "../../services/TourService";
 
 export let gamePlayComponent: GamePlayComponent;
 export let markerRef: { position: any };
+
+let loadingStartTime = Date.now();
+let progressInterval: any = null;
+
+export const hideLoadingScreen = () => {
+    const loadingContainer = document.getElementById("loadingContainer");
+    if (loadingContainer) {
+        const minLoadingTime = 1800;
+        const elapsedTime = Date.now() - loadingStartTime;
+        const remainingTime = Math.max(0, minLoadingTime - elapsedTime);
+        
+        const progressBar = document.getElementById("loadingProgressBar");
+        if (progressBar) {
+            progressBar.style.transition = "width 0.5s ease-out";
+            progressBar.style.width = "100%";
+        }
+        
+        if (progressInterval) {
+            clearInterval(progressInterval);
+            progressInterval = null;
+        }
+
+        setTimeout(() => {
+            const progressContainer = document.querySelector('.loading-progress-bar-container') as HTMLElement;
+            if (progressContainer) {
+                progressContainer.style.transition = "opacity 0.5s ease-out";
+                progressContainer.style.opacity = "0";
+            }
+
+            setTimeout(() => {
+                if (progressContainer) {
+                    progressContainer.style.display = 'none';
+                }
+                
+                const startBtn = document.getElementById('loadingStartButton');
+                if (startBtn) {
+                    startBtn.classList.remove('hide');
+                    startBtn.style.opacity = "0";
+                    startBtn.style.display = 'flex';
+                    void startBtn.offsetWidth;
+                    startBtn.style.transition = "opacity 0.5s ease-in";
+                    startBtn.style.opacity = "1";
+                    
+                    const transitionToGame = () => {
+                        const mainContent = document.querySelector(".main");
+                        if (mainContent) {
+                            mainContent.classList.remove("hide");
+                        }
+                        const tourService = TourService.getInstance();
+                        tourService.checkAndStart();
+                        const iframe = document.getElementById('gameplayIframe') as HTMLIFrameElement;
+                        if (iframe && iframe.contentWindow) {
+                            const isSoundOn = localStorage.getItem("sound") !== "false";
+                            const isMusicOn = localStorage.getItem("music") !== "false";
+                            iframe.contentWindow.postMessage({ type: 'SOUND_TOGGLE', data: { setting: 'sound', enabled: isSoundOn } }, '*');
+                            iframe.contentWindow.postMessage({ type: 'MUSIC_TOGGLE', data: { setting: 'music', enabled: isMusicOn } }, '*');
+                        }
+                        loadingContainer.style.transition = "opacity 0.5s ease-out";
+                        loadingContainer.style.opacity = "0";
+                        setTimeout(() => {
+                            loadingContainer.classList.add("hide");
+                            loadingContainer.style.display = "none";
+                        }, 500);
+                    };
+                    startBtn.onclick = transitionToGame;
+                }
+            }, 500);
+        }, remainingTime + 200); 
+    }
+};
+
+
 export class Body {
   tabs: Tabs;
   betPanel: BetPanel;
@@ -97,10 +170,16 @@ export class Body {
 
     const body = `
             <div id="loadingContainer" class="loading-overlay">
-                    <div class="loading-backdrop"></div>
-                    <svg class="spinner" viewBox="0 0 50 50">
-                        <circle class="path" cx="25" cy="25" r="20" fill="none" stroke-width="5"></circle>
-                    </svg>
+                    <div class="loading-image-container">
+                        <img src="./assets/icons/loading-screen/loading_screenbg.png" alt="Loading" class="loading-image desktop-loading-image" />
+                        <img src="./assets/icons/loading-screen/loading_screenbgmobile.png" alt="Loading" class="loading-image mobile-loading-image" />
+                    </div>
+                    <div class="loading-progress-bar-container">
+                        <div id="loadingProgressBar" class="loading-progress-bar"></div>
+                    </div>
+                    <div id="loadingStartButton" class="loading-start-button hide">
+                        <img src="./assets/icons/loading-screen/loading_startbutton.png" alt="Start Game" />
+                    </div>
              </div>
             <div class="top-container">
               <img src="./assets/icons/galaxy-grab-title.svg" alt="galaxy-grab-title" class="title-at" />
@@ -113,7 +192,8 @@ export class Body {
               </div>
               <img src="./assets/icons/hamburgericon.svg" alt="hamburger-icon" class="hamburger-icon" />
             </div>
-            <div class="container-g">
+            <div id="game-content-container" class="container-g">
+                <div id="toast-wrapper"></div>
                 <!-- Main content - Initially hidden -->
                 <div class='main hide' dir=${gameRtl ? "rtl" : "ltr"}>
                     <div id="panelBody" class="panel-wrapper${
@@ -165,7 +245,22 @@ export class Body {
          
             `;
     if (domBody) {
+      loadingStartTime = Date.now();
       domBody.innerHTML = body;
+
+      const progressBar = document.getElementById("loadingProgressBar");
+      if (progressBar) {
+          let width = 0;
+          progressInterval = setInterval(() => {
+              if (width >= 90) {
+              } else {
+                  const increment = Math.random() * 4 + 1;
+                  width = Math.min(90, width + increment);
+                  progressBar.style.width = width + "%";
+              }
+          }, 200);
+      }
+
       // Don't hide loading container here - wait for GAME_CAN_START from websocket
       // const loadingEl = document.getElementById("loadingContainer");
       // loadingEl?.classList.add("hide");

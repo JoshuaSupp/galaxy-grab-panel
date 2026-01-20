@@ -1,4 +1,4 @@
-import { showErrorReloadPopup } from "../Modals/errorPopup";
+import { showErrorReloadPopup } from "../Modals/components/Popup/errorPopup";
 export interface ToastOptions {
   message: string;
   type?: 'error' | 'success' | 'warning' | 'info';

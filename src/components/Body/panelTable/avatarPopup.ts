@@ -1,6 +1,7 @@
 import { gameSDKV2 } from "../../../websocket";
 import { storeClass } from "../../../classes/GamePlay";
 import { initializeTranslation, getTranslatedText } from "../../../helpers/translationHelper";
+import { SoundService } from "../../../services/soundService";
 export class AvatarPopup {
   private backdropEl: HTMLElement | null = null;
   private modalEl: HTMLElement | null = null;
@@ -20,7 +21,10 @@ export class AvatarPopup {
     this.modalEl = wrapper.querySelector(".avatar-popup-modal") as HTMLElement;
 
     const closeBtns = wrapper.querySelectorAll<HTMLButtonElement>(".avatar-close-btn");
-    closeBtns.forEach(btn => btn.addEventListener("click", () => this.hide()));
+    closeBtns.forEach(btn => btn.addEventListener("click", () => {
+      SoundService.getInstance().playTabSwitchSound();
+      this.hide();
+    }));
     this.backdropEl?.addEventListener("click", (e) => {
       if (e.target === this.backdropEl) this.hide();
     });
