@@ -2,10 +2,11 @@ import { getTranslation } from "../../../../helpers/helper";
 import { storeClass } from "../../../../classes/GamePlay";
 import { gamePlayComponent } from "../../index"; 
 import { getTranslatedText, initializeTranslation } from "../../../../helpers/translationHelper";
+import { SoundService } from "../../../../services/soundService";
 
 export class AutoCashoutBet1 {
   isEnabled: boolean = false; 
-  cashoutValue: number = 1.01;
+  cashoutValue: number = 1.10;
   onCashoutChange?: (cashoutValue: number | null) => void;
   private lastSentCashoutValue: number | null = null;
   private onStateChangeCallback?: (isEnabled: boolean) => void;
@@ -13,7 +14,7 @@ export class AutoCashoutBet1 {
   constructor(initialEnabled?: boolean, initialValue?: number) {
     this.loadConfigFromStore(); 
     this.isEnabled = initialEnabled !== undefined ? initialEnabled : false;
-    this.cashoutValue = initialValue !== undefined ? initialValue : 1.01;
+    this.cashoutValue = initialValue !== undefined ? initialValue : 1.10;
     initializeTranslation();
   }
 
@@ -137,7 +138,7 @@ export class AutoCashoutBet1 {
   public getAutoCashoutData(): { isAutoCashout: boolean; autoRate: number } {
     return {
       isAutoCashout: this.isEnabled,
-      autoRate: this.isEnabled ? this.cashoutValue : 1.01
+      autoRate: this.isEnabled ? this.cashoutValue : 1.10
     };
   }
 
@@ -171,6 +172,7 @@ export class AutoCashoutBet1 {
     const radioButton = document.getElementById('autoCashoutBet1Radio') as HTMLInputElement;
     const textInput = document.getElementById('autoCashoutBet1Input') as HTMLInputElement;
     radioButton?.addEventListener('click', () => {
+      SoundService.getInstance().playTabSwitchSound();
       this.setEnabled(!this.isEnabled);
     });
     if (textInput) {
@@ -216,7 +218,7 @@ export class AutoCashoutBet1 {
             class="cashout-input-bet1" 
             value="${this.cashoutValue.toFixed(2)}" 
             ${!this.isEnabled ? 'disabled' : ''}
-            placeholder="1.01"
+            placeholder="1.10"
             maxlength="6"
             inputmode="decimal"
             pattern="[0-9]*"

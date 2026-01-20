@@ -23,6 +23,9 @@ import { BetPanel } from "../Bet";
 import { ModeSelector } from "./ModeSelector";
 import { CRASH_GAME_IDS } from "../../../utils/constants";
 import { AutoPlayButton2 } from "./Crash/AutoPlayButton2";
+import { showYouWonToast } from "../../Toast/youWonToast";
+import { SoundService } from "../../../services/soundService";
+
 
 // Exported variable for unfinished bet amount
 export let unfinishedBetAmount: number = 0;
@@ -511,14 +514,15 @@ export class BetButtons2 {
       }
     } else if (blockResult.result === "lost") {
       const lostAmount = blockResult.betAmount || 0;
-      this.updateButtonStateInStore("you_lost", lostAmount);
+      //this.updateButtonStateInStore("you_lost", lostAmount);
       if (this.resetButtonTimeout) clearTimeout(this.resetButtonTimeout);
       this.resetButtonTimeout = setTimeout(() => {
         this.updateButtonStateInStore("place_bet", 0, null, null);
       }, 2000);
     } else if (blockResult.result === "won") {
       const winAmount = blockResult.winningAmount || 0;
-      this.updateButtonStateInStore("you_won", winAmount);
+      //this.updateButtonStateInStore("you_won", winAmount);
+      showYouWonToast(winAmount, this.currencyCode, blockResult.multiplier);
       if (this.resetButtonTimeout) clearTimeout(this.resetButtonTimeout);
       this.resetButtonTimeout = setTimeout(() => {
         this.updateButtonStateInStore("place_bet", 0, null, null);
@@ -565,7 +569,7 @@ export class BetButtons2 {
         if (this.buttonState2 !== "please_wait" && this.buttonState2 !== "you_won") {
           if (this.buttonState2 !== "stop_auto_bet" &&  this.stopAutoBetFlag2 == true && this.cashoutResultTwo != null ) {
               if ((this.buttonState2 === "cashout")) {
-              this.updateButtonStateInStore("please_wait");
+              //this.updateButtonStateInStore("please_wait");
               if (this.roundProgressTimeout) clearTimeout(this.roundProgressTimeout);
               this.roundProgressTimeout = setTimeout(() => {
                 if(this.buttonState2 != "stop_auto_bet"){
@@ -637,8 +641,8 @@ export class BetButtons2 {
           this.currentRoundState == 1 && 
           this.buttonState2 != "stop_auto_bet"
         ) {
-          this.updateButtonStateInStore("bets_closed");
-        } else if (this.buttonState2 == "bets_closed") {
+          this.updateButtonStateInStore("place_bet_disabled");
+        } else if (this.buttonState2 == "place_bet_disabled") {
           if (this.currentRoundState == 1 || this.currentRoundState == 0) {
             this.updateButtonStateInStore("place_bet");
           } else if (this.currentRoundState == 2) {
@@ -668,7 +672,8 @@ export class BetButtons2 {
                   const wasAutoBettingActive = this.isAutoBettingActive2;
                   if (this.winLossTimeout) clearTimeout(this.winLossTimeout);
                   this.winLossTimeout = setTimeout(() => {
-                    this.updateButtonStateInStore("you_won", winningAmount);
+                    //this.updateButtonStateInStore("you_won", winningAmount);
+                    showYouWonToast(winningAmount, this.currencyCode, this.currentMultiplier);
                   }, 1500);
                   if (this.resetButtonTimeout) clearTimeout(this.resetButtonTimeout);
                   this.resetButtonTimeout = setTimeout(() => {
@@ -694,7 +699,8 @@ export class BetButtons2 {
                   }, 2000);
                 } else {
                  //console.log("you won 11")
-                  this.updateButtonStateInStore("you_won", winningAmount);
+                  //this.updateButtonStateInStore("you_won", winningAmount);
+                  showYouWonToast(winningAmount, this.currencyCode, this.currentMultiplier);
                   this.isAutoBetting2 = false;
                   this.isAutoBettingActive2 = false;
                   this.stopAutoBetFlag2 = false;
@@ -722,7 +728,8 @@ export class BetButtons2 {
                 }
               } else {
                 //console.log("you won 22")
-                this.updateButtonStateInStore("you_won", winningAmount);
+                //this.updateButtonStateInStore("you_won", winningAmount);
+                showYouWonToast(winningAmount, this.currencyCode, this.currentMultiplier);
                 this.isAutoBettingActive2 = false;
                 window.dispatchEvent(
                   new CustomEvent("enableOtherButtonsSecond", {
@@ -769,12 +776,13 @@ export class BetButtons2 {
             if (CRASH_GAME_IDS.includes(gameIdG)) {
               if (this.buttonState2 == "cashout") {
               // console.log("HIT0");
-              this.updateButtonStateInStore("please_wait");
+              //this.updateButtonStateInStore("please_wait");
               const wasAutoBettingActive = this.isAutoBettingActive2;
               this.isAutoBettingActive2 = false;
                 if (this.autoCashoutTimeout) clearTimeout(this.autoCashoutTimeout);
                 this.autoCashoutTimeout = setTimeout(() => {
-                  this.updateButtonStateInStore("you_won", winningAmount);
+                  //this.updateButtonStateInStore("you_won", winningAmount);
+                  showYouWonToast(winningAmount, this.currencyCode, this.cashoutResultTwo.escapeRate);
                   if (this.resetButtonTimeout) clearTimeout(this.resetButtonTimeout);
                   this.resetButtonTimeout = setTimeout(() => {
                     this.isAutoBettingActive2 = wasAutoBettingActive;
@@ -798,8 +806,8 @@ export class BetButtons2 {
                         null
                       );
                     }
-                  }, 700); 
-                }, 1200);
+                  }, 100); 
+                }, 100);
             } else {
                 if (this.resetButtonTimeout) clearTimeout(this.resetButtonTimeout);
                 this.resetButtonTimeout = setTimeout(() => {
@@ -819,7 +827,7 @@ export class BetButtons2 {
                       null
                     );
                   }
-                }, 1000);
+                }, 100);
               }
             }
           }
@@ -838,7 +846,7 @@ export class BetButtons2 {
               const lostAmount = betResult.betAmount || 0;
               if (this.winLossTimeout) clearTimeout(this.winLossTimeout);
               this.winLossTimeout = setTimeout(() => {
-                this.updateButtonStateInStore("you_lost", lostAmount);
+                //this.updateButtonStateInStore("you_lost", lostAmount);
                 if (this.resetButtonTimeout) clearTimeout(this.resetButtonTimeout);
                 this.resetButtonTimeout = setTimeout(() => {
                   manualCashout = null;
@@ -959,8 +967,6 @@ export class BetButtons2 {
           this.currentRoundState == 2 &&
           this.buttonState2 != "cancel_bet" &&
           this.buttonState2 != "cashout" &&
-          this.buttonState2 != "you_won" &&
-          this.buttonState2 != "you_lost" &&
           this.buttonState2 == "bets_closed"
         ) {
           this.updateButtonStateInStore("place_bet_next_round");
@@ -976,7 +982,7 @@ export class BetButtons2 {
           this.buttonState2 != "cancel_next_round" &&
           this.buttonState2 != "stop_auto_bet"
         ) {
-          this.updateButtonStateInStore("none");
+          this.updateButtonStateInStore("place_bet_disabled");
         }
       });
 
@@ -1237,7 +1243,7 @@ export class BetButtons2 {
             ? betResult.lossAmount
             : Number(betResult?.betAmount ?? 0);
         const finalLostAmount = isFinite(lostAmount) ? lostAmount : 0;
-        this.updateButtonStateInStore("you_lost", finalLostAmount);
+        //this.updateButtonStateInStore("you_lost", finalLostAmount);
         if (this.resetButtonTimeout) clearTimeout(this.resetButtonTimeout);
         this.resetButtonTimeout = setTimeout(() => {
           this.updateButtonStateInStore("place_bet", 0, null, null);
@@ -1269,7 +1275,7 @@ export class BetButtons2 {
             ? betResult.lossAmount
             : Number(betResult?.betAmount ?? 0);
         const finalLostAmount = isFinite(lostAmount) ? lostAmount : 0;
-        this.updateButtonStateInStore("you_lost", finalLostAmount);
+        //this.updateButtonStateInStore("you_lost", finalLostAmount);
         if (this.resetButtonTimeout) clearTimeout(this.resetButtonTimeout);
         this.resetButtonTimeout = setTimeout(() => {
           this.updateButtonStateInStore("place_bet", 0, null, null);
@@ -1384,10 +1390,10 @@ export class BetButtons2 {
     ) {
       return;
     }
-    if (this.buttonState2 == "please_wait") {
+    if (this.buttonState2 == "cashout") {
       this.clearPleaseWaitState();
       if (betResult.status == "won") {
-        this.updateButtonStateInStore("you_won", 0, 0);
+       // this.updateButtonStateInStore("you_won", 0, 0);
         if (this.resetButtonTimeout) clearTimeout(this.resetButtonTimeout);
         this.resetButtonTimeout = setTimeout(() => {
           if (this.currentRoundState == 2) {
@@ -1417,9 +1423,9 @@ export class BetButtons2 {
       this.myBetIds.add(betResult.betId);
     }
 
-    if (this.buttonState2 == "you_won" || this.buttonState2 == "you_lost") {
-      return;
-    }
+    // if (this.buttonState2 == "you_won" || this.buttonState2 == "you_lost") {
+    //   return;
+    // }
 
     if (this.currentRoundState == 1 && this.crashbetplacedData2) {
       this.updateButtonStateInStore("cancel_bet", betResult.betAmount || 0);
@@ -1449,7 +1455,7 @@ export class BetButtons2 {
       this.updateButtonStateInStore("you_won", Number(winAmount) || 0);
     } else if (betResult.result === "lost") {
       const lostAmount = betResult.betAmount || betResult.lossAmount || 0;
-      this.updateButtonStateInStore("you_lost", Number(lostAmount) || 0);
+      //this.updateButtonStateInStore("you_lost", Number(lostAmount) || 0);
     }
 
     if (betResult.result === "won" || betResult.result === "lost") {
@@ -1545,104 +1551,6 @@ export class BetButtons2 {
     }
   }
 
-  /**
-   * Updates the button text content if the button element exists
-   * This ensures the button text reflects the current state and input value
-   */
-  private updateButtonTextIfExists(): void {
-    try {
-      const buttonTextElement = document.getElementById("btnTextexTwo");
-      const buttonAmountElement = document.querySelector(".bet-amountTwo");
-
-      if (buttonTextElement) {
-        switch (this.buttonState2) {
-          case "place_bet":
-          case "place_bet_next_round":
-            const displayBetAmount = this.getBetAmountFromInput(1);
-            const formattedAmount =
-              displayBetAmount % 1 === 0
-                ? displayBetAmount.toFixed(0)
-                : displayBetAmount.toFixed(2);
-            buttonTextElement.textContent = `${getTranslatedText("PLACE BET")}`;
-            if (buttonAmountElement) {
-              buttonAmountElement.textContent = `${formattedAmount} ${
-                this.currencyCode || "USD"
-              }`;
-            }
-            break;
-
-          // case 'cashout':
-          //   const cashoutAmount = Number(this.cashoutAmount ?? 0);
-          //   const formattedCashout = cashoutAmount % 1 === 0
-          //     ? cashoutAmount.toFixed(0)
-          //     : cashoutAmount.toFixed(2);
-          //   buttonTextElement.innerHTML = `<div style="display: flex; flex-direction: column; align-items: center; line-height: 1.1;">
-          //     <span style="font-size: 0.9em;">Cash Out</span>
-          //     <div style="display: flex; gap: 4px;">
-          //       <span class="cashout-amount">${formattedCashout}</span>
-          //       <span class="cashout-currency">${this.currencyCode || "USD"}</span>
-          //     </div>
-          //   </div>`;
-          //   break;
-
-          case "you_won":
-            buttonTextElement.textContent = `${getTranslatedText("YOU WON")!}`;
-            if (buttonAmountElement) {
-              const winAmount = Number(this.cashoutAmount ?? 0);
-              const formattedWinAmount =
-                winAmount % 1 === 0 ? winAmount.toFixed(0) : winAmount.toFixed(2);
-              buttonAmountElement.textContent = `${formattedWinAmount} ${
-                this.currencyCode || "USD"
-              }`;
-            }
-            break;
-
-          case "you_lost":
-            buttonTextElement.textContent = `${getTranslatedText("YOU LOST")}!`;
-            break;
-
-          case "please_wait":
-            buttonTextElement.textContent = "";
-            break;
-
-          case "cancel_bet":
-            buttonTextElement.textContent = `${getTranslatedText("CANCEL BET")}`;
-            break;
-
-          //
-
-          case "loading":
-            buttonTextElement.textContent = "";
-            break;
-
-          case "none":
-            buttonTextElement.textContent = `${getTranslatedText("CRASHED")}`;
-            break;
-
-          case "bets_closed":
-            buttonTextElement.textContent = `${getTranslatedText("BETS CLOSED")}`;
-            break;
-
-          default:
-            if (this.mode === "auto" && this.isAutoBetting2) {
-              buttonTextElement.textContent = `${getTranslatedText("STOP")}`;
-            }
-          // else {
-          //   buttonTextElement.textContent = 'Bet';
-          //   if (buttonAmountElement) {
-          //     const displayBetAmount = this.getBetAmountFromInput(1);
-          //     const formattedAmount = displayBetAmount % 1 === 0
-          //       ? displayBetAmount.toFixed(0)
-          //       : displayBetAmount.toFixed(2);
-          //     buttonAmountElement.textContent = `${formattedAmount} ${this.currencyCode || 'USD'}`;
-          //   }
-          // }
-        }
-      }
-    } catch (error) {
-      console.error("[BetButtons2] Error in updateButtonTextIfExists:", error);
-    }
-  }
 
   setupMockEvents() {
     (window as any).testBetButton = (state: string) => {
@@ -1978,17 +1886,22 @@ export class BetButtons2 {
         if (target.classList.contains("disabled")) {
           return;
         }
-        this.handleButtonClick();
+        this.handleButtonClick(target as HTMLElement);
         return;
       }
       target = target.parentNode;
     }
   }
 
-  handleButtonClick() {
-    const container = document.getElementById("bet2-buttons-wrapper");
-    if (!container) return;
-    const button = container.querySelector("[data-action]") as HTMLElement;
+  handleButtonClick(buttonElement?: HTMLElement) {
+    let button = buttonElement;
+    if (!button) {
+      const container = document.getElementById("bet2-buttons-wrapper");
+      if (container) {
+        button = container.querySelector("[data-action]") as HTMLElement;
+      }
+    }
+
     if (!button) return;
 
     const action = button.getAttribute("data-action");
@@ -2033,6 +1946,7 @@ export class BetButtons2 {
         break;
 
       case "stop_auto_bet":
+        const wasAutoBettingActive2 = this.isAutoBettingActive2;
         this.isAutoBetting2 = false;
         this.isAutoBettingActive2 = false;
         this.stopAutoBetFlag2 = false;
@@ -2041,7 +1955,7 @@ export class BetButtons2 {
           CRASH_GAME_IDS.includes(gameIdG) &&
           this.hasAutoRate &&
           this.currentAutoRate > 0 &&
-          this.isAutoBettingActive2 &&
+          wasAutoBettingActive2 &&
           this.currentMultiplier < this.currentAutoRate &&
           this.autoBetRoundId == this.currentRoundId &&
           this.currentRoundState == 2
@@ -2136,11 +2050,11 @@ export class BetButtons2 {
         this.cancelNextRound();
         break;
 
-      case "you_won":
-        break;
+      // case "you_won":
+      //   break;
 
-      case "you_lost":
-        break;
+      // case "you_lost":
+      //   break;
 
       default:
         //console.warn(`[BetButtons] Unknown action: ${action}`);
@@ -2200,7 +2114,7 @@ export class BetButtons2 {
       if (unfinishedBet && unfinishedBet.roundId === "") {
         //console.log("[BetButtons] Canceling unfinished bet, clearing state");
         this.clearPleaseWaitState();
-        this.loading = true;
+        // this.loading = true;
         this.statusBasedOnGameMode(this.gameStatus);
         this.crashService.cancelBet(
           this.unfinishedBet?._id,
@@ -2216,7 +2130,7 @@ export class BetButtons2 {
         this.clearPleaseWaitState();
         return;
       }
-      this.loading = true;
+      // this.loading = true;
       this.statusBasedOnGameMode(this.gameStatus);
       if (this.getBetResult(2)?.result == "on_hold") {
         try {
@@ -2276,6 +2190,7 @@ export class BetButtons2 {
   }
 
   cashout() {
+    if (this.loading) return;
     // window.dispatchEvent(
     //   new CustomEvent("enableOtherButtonsSecond", {
     //     detail: { betIndex: this.betIndex },
@@ -2314,7 +2229,7 @@ export class BetButtons2 {
         const unfinishedWinningAmount =
           unfinishedBetAmount * (this.currentMultiplier || 1);
         this.cashoutAmount = unfinishedWinningAmount;
-        this.updateButtonStateInStore("please_wait", 0, null, null);
+        //this.updateButtonStateInStore("please_wait", 0, null, null);
         try {
           if (this.crashService && this.crashService.cashOutBet) {
             this.crashService.cashOutBet(unfinishedBet._id, unfinishedBet.betIndex);
@@ -2326,6 +2241,7 @@ export class BetButtons2 {
         this.betResults = [];
         if (this.resetButtonTimeout) clearTimeout(this.resetButtonTimeout);
         this.resetButtonTimeout = setTimeout(() => {
+          this.loading = false;
           if ((this.currentRoundState == 1 || this.currentRoundState == 0) && this.buttonState2 !== "stop_auto_bet") {
             this.updateButtonStateInStore("place_bet", 0, null, null);
           } else if (this.currentRoundState == 2 && this.buttonState2 !== "stop_auto_bet") {
@@ -2339,7 +2255,7 @@ export class BetButtons2 {
           this.currentMultiplier = null;
           this.cashoutAmount = 0;
           this.statusBasedOnGameMode(this.gameStatus);
-        }, 1000);
+        }, 100);
         this.clearPleaseWaitState();
         return;
       }
@@ -2349,13 +2265,13 @@ export class BetButtons2 {
       this.statusBasedOnGameMode(this.gameStatus);
       if (this.resetButtonTimeout) clearTimeout(this.resetButtonTimeout);
       this.resetButtonTimeout = setTimeout(() => {
-        if (this.stopAutoBetFlag2 == true){
-          if (this.buttonState2 !== "stop_auto_bet") {
-            this.updateButtonStateInStore("stop_auto_bet");
-          }
-        }else if ((this.currentRoundState == 1 || this.currentRoundState == 0) && this.buttonState2 !== "place_bet") {
+        this.loading = false;
+        // if (this.stopAutoBetFlag2 == true) {
+        //   this.stopAutoBetFlag2 = false;
+        // }
+        if ((this.currentRoundState == 1 || this.currentRoundState == 0) && this.buttonState2 !== "place_bet") {
           this.updateButtonStateInStore("place_bet");
-        } else if (this.currentRoundState == 2 && this.buttonState2 !== "stop_auto_bet") {
+        } else if (this.currentRoundState == 2 && this.buttonState2 !== "place_bet_next_round") {
           this.updateButtonStateInStore("place_bet_next_round");
         }
         this.currentMultiplier = null;
@@ -2364,7 +2280,7 @@ export class BetButtons2 {
         manualCashout = null;
         autocashoutResult2 = null;
         this.statusBasedOnGameMode(this.gameStatus);
-      }, 2000);
+      }, 100);
       this.loading = true;
       this.statusBasedOnGameMode(this.gameStatus);
       if (this.getBetResult(2)?.result == "on_hold") {
@@ -2390,9 +2306,9 @@ export class BetButtons2 {
           } catch (error) {
             console.error("[BetButtons2] Error cashing out:", error);
           }
-          if (this.getBetResult(2)?.betIndex == 2) {
-            this.updateButtonStateInStore("please_wait", 0, null, null);
-          }
+          // if (this.getBetResult(2)?.betIndex == 2) {
+          //   this.updateButtonStateInStore("please_wait", 0, null, null);
+          // }
         }
       } else if (this.getBetResult(2)?.result == "pending") {
         if (this.currentRoundState == 1) {
@@ -2421,15 +2337,15 @@ export class BetButtons2 {
           } catch (error) {
             console.error("[BetButtons2] Error cashing out:", error);
           }
-          if (this.getBetResult(2)?.betIndex == 2) {
-            this.updateButtonStateInStore("please_wait", 0, null, null);
-          }
+          // if (this.getBetResult(2)?.betIndex == 2) {
+          //   this.updateButtonStateInStore("please_wait", 0, null, null);
+          // }
         }
       }
     } else if (gameSDKV2) {
       try {
         gameSDKV2.cashOutBet();
-        this.updateButtonStateInStore("please_wait", 0, null, null);
+        //this.updateButtonStateInStore("please_wait", 0, null, null);
         this.loading = true;
       } catch (error) {
         console.error("[BetButtons] Error cashing out:", error);
@@ -2440,6 +2356,7 @@ export class BetButtons2 {
   }
 
   private handleDelayedPlaceBet() {
+    SoundService.getInstance().playBetSound(); 
     if (this.pendingBetPlacement2) {
       clearTimeout(this.pendingBetPlacement2);
       this.pendingBetPlacement2 = null;
@@ -2468,11 +2385,7 @@ export class BetButtons2 {
     }
     this.loading = true;
     this.pendingBetPlacement2 = setTimeout(() => {
-      if (this.currentRoundState == 0) {
-        this.updateButtonStateInStore("place_bet", 0, null, null);
-      } else {
         this.executePendingBet();
-      }
     }, 1000);
   }
 
@@ -2676,7 +2589,7 @@ export class BetButtons2 {
 
   renderButtonByState() {
     const playerState = storeClass.getPlayer();
-    const isLoading = playerState.betStatus?.type === "pending";
+    const isLoading = playerState.betStatus?.type === "pending" || this.loading;
     const activeModeBet = storeClass
       .getBets()
       .find((b: any) => b.mode === this.mode);
@@ -3024,46 +2937,66 @@ export class BetButtons2 {
         buttonAmountClass2 = "bet-amountTwo";
         break;
 
-      case "you_lost":
-        lastChildClass2 = "you-lost-last-child-panel2";
-        buttonText2 = `${getTranslatedText("YOU LOST")!}`;
-        buttonTextClass2 = "you-lost-text";
-        buttonAmountClass2 = "you-lost-amount";
-        isDisabled = true;
-        break;
+      // case "you_lost":
+      //   lastChildClass2 = "you-lost-last-child-panel2";
+      //   buttonText2 = `${getTranslatedText("YOU LOST")!}`;
+      //   buttonTextClass2 = "you-lost-text";
+      //   buttonAmountClass2 = "you-lost-amount";
+      //   isDisabled = true;
+      //   break;
 
-      case "you_won":
-        lastChildClass2 = "you-won-last-child";
-        buttonText2 = `${getTranslatedText("YOU WON")!}`;
-        const winAmount = Number(this.cashoutAmount ?? 0);
-        const formattedWinAmount =
-          winAmount % 1 === 0 ? winAmount.toFixed(0) : winAmount.toFixed(2);
-        buttonAmount2 = `${formattedWinAmount} ${this.currencyCode || "USD"}`;
-        buttonTextClass2 = "you-won-text";
-        buttonAmountClass2 = "you-won-amount";
-        isDisabled = true;
-        break;
+      // case "you_won":
+      //   lastChildClass2 = "you-won-last-child";
+      //   buttonText2 = `${getTranslatedText("YOU WON")!}`;
+      //   const winAmount = Number(this.cashoutAmount ?? 0);
+      //   const formattedWinAmount =
+      //     winAmount % 1 === 0 ? winAmount.toFixed(0) : winAmount.toFixed(2);
+      //   buttonAmount2 = `${formattedWinAmount} ${this.currencyCode || "USD"}`;
+      //   buttonTextClass2 = "you-won-text";
+      //   buttonAmountClass2 = "you-won-amount";
+      //   isDisabled = true;
+      //   break;
 
-      case "please_wait":
-        lastChildClass2 = this.previousLastChildClass;
-       //console.log("lastChildClassl", lastChildClass2);
-        buttonText2 = "";
-        buttonTextClass2 = "";
-        buttonAmountClass2 = "loading-amount";
-        isDisabled = true;
-        break;
+      // case "please_wait":
+      //   lastChildClass2 = this.previousLastChildClass;
+      //  //console.log("lastChildClassl", lastChildClass2);
+      //   buttonText2 = "";
+      //   buttonTextClass2 = "";
+      //   buttonAmountClass2 = "loading-amount";
+      //   isDisabled = true;
+      //   break;
 
-      case "none":
-        lastChildClass2 = "crashed-bet-last-child";
-        buttonText2 = `${getTranslatedText("CRASHED")}`;
-        buttonAmountClass2 = "loading-amount";
-        // isDisabled = true;
+      // case "none":
+      //   lastChildClass2 = "crashed-bet-last-child";
+      //   buttonText2 = `${getTranslatedText("CRASHED")}`;
+      //   buttonAmountClass2 = "loading-amount";
+      //   // isDisabled = true;
+      //   break;
+
+      case "place_bet_disabled":
+        lastChildClass2 = "place-bet-last-child";
+        buttonText2 = `${getTranslatedText("PLACE BET")}`;
+        const formattedAmountDisabled =
+          displayBetAmount % 1 === 0
+            ? displayBetAmount.toFixed(0)
+            : displayBetAmount.toFixed(2);
+        buttonAmount2 = `${formattedAmountDisabled} ${
+          this.currencyCode || "USD"
+        }`;
+        isDisabled = true;
         break;
 
       case "bets_closed":
-        lastChildClass2 = "bets-closed-last-child";
-        buttonText2 = `${getTranslatedText("BETS CLOSED")}`;
-        // isDisabled = true;
+        lastChildClass2 = "place-bet-last-child";
+        buttonText2 = `${getTranslatedText("PLACE BET")}`;
+        const formattedAmountClosed =
+          displayBetAmount % 1 === 0
+            ? displayBetAmount.toFixed(0)
+            : displayBetAmount.toFixed(2);
+        buttonAmount2 = `${formattedAmountClosed} ${
+          this.currencyCode || "USD"
+        }`;
+        isDisabled = true;
         break;
 
       default:
@@ -3092,8 +3025,11 @@ export class BetButtons2 {
     }" data-action="${this.buttonState2}" style="cursor: ${
       isDisabled ? "not-allowed" : "pointer"
     }; user-select: none; opacity: ${
-      this.buttonState2 === "stop_auto_bet"
-        ? "0.8"
+       isLoading
+        ? "0.9"
+        : this.buttonState2 === "bets_closed" ||
+          this.buttonState2 === "place_bet_disabled"
+        ? "0.5"
         : "1"
     };">
                 <div class="place-bet-container" style="cursor: ${

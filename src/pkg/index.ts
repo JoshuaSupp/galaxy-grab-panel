@@ -8,6 +8,8 @@ import {
 import { gameSDKV2, gameSDKOLD } from "../websocket";
 import { showServiceErrorToast } from '../components/Toast';
 import { gamePlayComponent } from "../components/Body";
+import { showInsufficientBalancePopup } from "../components/Modals/components/Popup/insufficentBalancePopup";
+
 
 let updateDebounceTimer: NodeJS.Timeout | null = null;
 let cashoutText = "Cashout";
@@ -201,10 +203,16 @@ const sendServiceErrorToIframe = (error: any): void => {
       const errorData = {
         type: 'SERVICE_ERROR',
         error: error,
-        severity: error?.severity || 'error'
+        severity: error?.severity || 'error',
+        reason: error?.reason || 'Unknown error',
+        description: error?.description || 'No description available'
       };
       (currentAdapter as any).sendToIframe('SERVICE_ERROR', errorData);
       // console.log('[PackageHandler] Service error sent to iframe:', errorData);
+      if(errorData.reason == "Insufficient balance to complete operation" || errorData.description == "Insufficient balance to complete operation"){
+        showInsufficientBalancePopup({
+        });
+      }
     } else {
       console.warn('[PackageHandler] No current game adapter available or sendToIframe method not found');
     }

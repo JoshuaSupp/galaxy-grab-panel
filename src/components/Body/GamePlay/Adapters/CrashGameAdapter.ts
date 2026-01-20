@@ -116,7 +116,7 @@ export class CrashGameAdapter {
       this.crashService.onCrashBetPlaced().subscribe((data: any) => {
         const enhancedData = {
           ...data,
-          isAutoCashout: true, 
+          isAutoCashout: data.isAuto, 
         };
         this.sendToIframe("CRASH_BET_PLACED", enhancedData);
         window.postMessage(

@@ -9,6 +9,7 @@ import {
   getCurrentBetAmount2,
 } from "../../../helpers/helper";
 import { gameIdG } from "../../../index";
+import { SoundService } from "../../../services/soundService";
 
 export class PreFixedButtons2 {
   presetValues: AmountPreset[] = [];
@@ -295,7 +296,7 @@ export class PreFixedButtons2 {
       if (!button) return;
       
       if (button.classList.contains("disabled")) return;
-      
+      SoundService.getInstance().playTabSwitchSound();
       const value = button.getAttribute("data-value-2");
       if (value) {
         const bets = storeClass.getLocalBets();
@@ -313,6 +314,7 @@ export class PreFixedButtons2 {
     );
     presetOptions.forEach((option: HTMLElement) => {
       option.addEventListener("click", () => {
+        SoundService.getInstance().playTabSwitchSound();
         const value = option.getAttribute("data-value");
         if (value) {
           // Use updateBetByValue instead of gameSDKOLD method

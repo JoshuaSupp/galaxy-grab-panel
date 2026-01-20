@@ -11,11 +11,45 @@ class MultiplierStripComponent {
   private container: HTMLElement | null = null;
   private strip: HTMLElement | null = null;
   private roundMultipliers: number[] = [];
+  private isDragging: boolean = false;
+  private startX: number = 0;
+  private scrollLeft: number = 0;
 
   init() {
     this.container = document.querySelector(".multiplier-strip-container") as HTMLElement | null;
     this.strip = document.querySelector(".multiplier-strip") as HTMLElement | null;
+    this.attachScrollListeners();
     this.render();
+  }
+
+   private attachScrollListeners() {
+    if (!this.container) return;
+    this.container.style.cursor = 'grab';
+
+    this.container.addEventListener('mousedown', (e) => {
+      this.isDragging = true;
+      this.startX = e.pageX - this.container!.offsetLeft;
+      this.scrollLeft = this.container!.scrollLeft;
+      this.container!.style.cursor = 'grabbing';
+    });
+
+    this.container.addEventListener('mouseleave', () => {
+      this.isDragging = false;
+      this.container!.style.cursor = 'grab';
+    });
+
+    this.container.addEventListener('mouseup', () => {
+      this.isDragging = false;
+      this.container!.style.cursor = 'grab';
+    });
+
+    this.container.addEventListener('mousemove', (e) => {
+      if (!this.isDragging) return;
+      e.preventDefault();
+      const x = e.pageX - this.container!.offsetLeft;
+      const walk = (x - this.startX) * 2;
+      this.container!.scrollLeft = this.scrollLeft - walk;
+    });
   }
 
   addMultiplier(multiplier: number) {

@@ -4,6 +4,7 @@ import { CRASH_GAME_IDS } from "../../../utils/constants";
 import { gameIdG } from "../../../index";
 import { storeClass } from "../../../classes/GamePlay";
 import {getTranslatedText, initializeTranslation} from "../../../helpers/translationHelper";
+import { SoundService } from "../../../services/soundService";
 
 export interface BetData {
     player: string;
@@ -72,6 +73,14 @@ export class PanelTable {
         this.setupCrashServiceIntegration();
         this.currencyCode;
         this.setTimeout(() => this.updateContainerBackground(), 100);
+
+        let lastAvatar = storeClass.getPlayer()?.avatar;
+        storeClass.onPlayerChange((player) => {
+            if (player && player.avatar !== lastAvatar) {
+                lastAvatar = player.avatar;
+                this.refreshTable();
+            }
+        });
     }
 
     private get currencyCode(): string {
@@ -189,7 +198,15 @@ export class PanelTable {
             if (!key) continue;
             if (seen.has(key)) continue;
             seen.add(key);
-            result.push(bet.avatar ? String(bet.avatar) : "0");
+            let avatar = bet.avatar;
+            if (this.isCurrentUserBet(bet)) {
+                const player = storeClass.getPlayer();
+                if (player && player.avatar) {
+                    avatar = player.avatar;
+                }
+            }
+
+            result.push(avatar ? String(avatar) : "0");
             if (result.length === 3) break;
         }
         return result;
@@ -219,6 +236,13 @@ export class PanelTable {
             const isTopTab = this.currentTab === 'top';
             const isMyBetsTab = this.currentTab === 'previous';
             const avatarBorderStyle = isCurrentUser && isTopTab ? 'border: 2px solid #ff8c00;' : '';
+            let avatarSrc = this.getAvatarSrc(bet.avatar);
+            if (isCurrentUser) {
+                const player = storeClass.getPlayer();
+                if (player && player.avatar) {
+                    avatarSrc = this.getAvatarSrc(player.avatar);
+                }
+            }
             
             return `
             <div class="table-row-container">
@@ -226,7 +250,7 @@ export class PanelTable {
                     <div class="row-item player-cell" style=" display: flex; align-items: center; gap: 3px;">
                         <img
                         class="player-avatar"
-                        src="${this.getAvatarSrc(bet.avatar)}"
+                        src="${avatarSrc}"
                         alt="player-avatar"
                         style="width: 25px; height: 25px; border-radius: 50%; padding: 1px; ${avatarBorderStyle}"
                         />
@@ -309,6 +333,7 @@ export class PanelTable {
                 const target = e.target as HTMLButtonElement;
                 const tab = target.getAttribute('data-tab') as 'all' | 'previous' | 'top';
                 if (tab) {
+                    SoundService.getInstance().playTabSwitchSound();
                     this.switchTab(tab);
                 }
             });
@@ -396,7 +421,8 @@ export class PanelTable {
                     //console.log("CRASH_ROUND_STATE_UPDATED", data);
                     if (data.roundState == "0") {
                         this.crashRate = data.crashRate;
-                        if (this.currentTab === 'previous') {
+                        this.betData = [];
+                        if (this.currentTab === 'previous' || this.currentTab === 'all') {
                             this.refreshTable();
                         }
                     }
@@ -468,16 +494,16 @@ export class PanelTable {
             } else {
                 this.betData.unshift(mappedBet);
             }
-            const isFinished = bet.result === 'won' || bet.result === 'lost' || bet.result === 'cancelled';
-            const shouldRemove = (wasExistingBet && previousStatus === 'active' && isFinished) || 
-                               (!wasExistingBet && isFinished);
+            // const isFinished = bet.result === 'won' || bet.result === 'lost' || bet.result === 'cancelled';
+            // const shouldRemove = (wasExistingBet && previousStatus === 'active' && isFinished) || 
+            //                    (!wasExistingBet && isFinished);
 
-            if (shouldRemove) {
-                const timeout = (bet.result === 'cancelled') ? 5000 : 6000;
-                this.setTimeout(() => {
-                    this.removeBetById(bet.betId);
-                }, timeout);
-            }
+            // if (shouldRemove) {
+            //     const timeout = (bet.result === 'cancelled') ? 5000 : 6000;
+            //     this.setTimeout(() => {
+            //         this.removeBetById(bet.betId);
+            //     }, timeout);
+            // }
         });
         if (this.betData.length > 500) {
             this.betData = this.betData.slice(0, 500);
@@ -538,15 +564,7 @@ export class PanelTable {
         if (this.currentTab === 'all') {
             this.refreshTable();
         }
-    }
-
-    private removeBetById(betId: string): void {
-        const initialLength = this.betData.length;
-        this.betData = this.betData.filter(bet => bet.betId !== betId);
-        if (this.betData.length < initialLength && this.currentTab === 'all') {
-            this.refreshTable();
-        }
-    }
+    } 
 
     // Render the Round Result card only when we have a crashRate
     private getRoundResultHtml(): string {
@@ -610,7 +628,7 @@ export class PanelTable {
                         </div>
                     </div>
                     <div class="progress-bar">
-                        <div class="progress-fill" style="width: ${(totalBets / 100) * 100}%"></div>
+                        <div class="progress-fill" style="width: ${Math.min((totalBets / connectedUserCount) * 100, 99)}%"></div>
                     </div>
                 </div>
                 ` : ''}

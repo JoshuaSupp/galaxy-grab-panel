@@ -5,7 +5,7 @@ import { betButtonsStatus, IBetStateStatus } from "../../../types";
 import { gameSDKV2 , gameSDKOLD } from "../../../websocket";
 import * as currencyCodes from 'currency-codes';
 import { unfinishedBetAmount, betResult, manualCashout, autocashoutResult} from "./BetButtons";
-
+import { SoundService } from "../../../services/soundService";  
 
 export let insufficientFunds: boolean = false;
 export let isMinAmount: boolean = false;
@@ -438,12 +438,14 @@ export class InputComponent {
     // Add event listeners for the new plus/minus icons
     if (betDecrease) {
       betDecrease.addEventListener("click", () => {
+        SoundService.getInstance().playTabSwitchSound();
         this.decreaseBetAmount();
       });
     }
 
     if (betIncrease) {
       betIncrease.addEventListener("click", () => {
+        SoundService.getInstance().playTabSwitchSound();
         this.increaseBetAmount();
       });
     }

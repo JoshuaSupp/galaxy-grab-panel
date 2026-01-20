@@ -2,7 +2,7 @@ import { storeClass } from "../../../classes/GamePlay";
 import { getTranslation } from "../../../helpers/helper";
 import { gameIdG } from "../../../index";
 import { initializeTranslation, getTranslatedText } from "../../../helpers/translationHelper";
-
+import { SoundService } from "../../../services/soundService";
 
 
 export class ModeSelector {
@@ -261,12 +261,14 @@ private setupCancelBetButtonObserver() {
 
     betButton?.addEventListener("click", () => {
       if (!this.isAutoBettingActive) {
+        SoundService.getInstance().playTabSwitchSound();
         this.setMode("bet");
       }
     });
 
     autoButton?.addEventListener("click", () => {
       if (!this.isAutoBettingActive) {
+        SoundService.getInstance().playTabSwitchSound();
         this.setMode("auto");
       }
     });

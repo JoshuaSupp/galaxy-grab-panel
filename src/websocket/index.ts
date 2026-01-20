@@ -1,12 +1,12 @@
 import { DEFAULT_GAME_ID, ExaGamingSDK } from "exagaming-integration-sdk";
 import { hideLoader } from "../components/Modals/components/Loading";
-import { Body } from "../components/Body";
+import { Body, hideLoadingScreen } from "../components/Body";
 import { gameIdG } from "../index";
 import { Tradeblazer } from "../mocks/tradeblazer-sdk";
 import { PackageHandler } from "../pkg/index";
 import { AuthService } from "../services/AuthService";
 import { storeClass } from "../classes/GamePlay"; 
-import { TourService } from "../services/TourService";
+
 
 export let gameSDKV2: any;
 export let gameSDKOLD: Tradeblazer;
@@ -128,15 +128,15 @@ export class Websocket {
     if (iframe && iframe.contentWindow) {
       iframe.contentWindow.postMessage({ type, ...data }, '*');
       //console.log(`[Websocket] Successfully sent message to gameplay iframe: ${type}`, data);
-
-      // Schedule audio unlock on next user click
       if (type === 'GAME_STARTED') {
         const isAnimationOn = localStorage.getItem("animation") !== "false";
         iframe.contentWindow.postMessage({ 
           type: 'STOP_BACKGROUND', 
           data: !isAnimationOn 
         }, '*');
-        this.unlockAudioOnFirstClick();
+        // Mute audio initially - will be enabled when user clicks Start Button
+        iframe.contentWindow.postMessage({ type: 'SOUND_TOGGLE', data: { setting: 'sound', enabled: false } }, '*');
+        iframe.contentWindow.postMessage({ type: 'MUSIC_TOGGLE', data: { setting: 'music', enabled: false } }, '*');
       }
     } else {
       //console.warn(`[Websocket] Could not send message to iframe: ${type} - iframe not found or not loaded`);
@@ -148,37 +148,20 @@ export class Websocket {
     }
   }
 
-  private unlockAudioOnFirstClick(): void {
-    const iframe = document.getElementById('gameplayIframe') as HTMLIFrameElement;
-    if (!iframe || !iframe.contentWindow) return;
-    let done = false;
-    const sendUnlock = () => {
-      if (done) return; 
-      done = true;
-      const isSoundOn = localStorage.getItem("sound") !== "false";
-      const isMusicOn = localStorage.getItem("music") !== "false";
-      iframe.contentWindow.postMessage({ type: 'SOUND_TOGGLE', data: { setting: 'sound', enabled: isSoundOn } }, '*');
-      iframe.contentWindow.postMessage({ type: 'MUSIC_TOGGLE', data: { setting: 'music', enabled: isMusicOn } }, '*');
-      window.removeEventListener('click', sendUnlock, true);
-      window.removeEventListener('pointerdown', sendUnlock, true);
-    };
-    window.addEventListener('click', sendUnlock, { once: true, capture: true });
-    window.addEventListener('pointerdown', sendUnlock, { once: true, capture: true });
-  }
 
   private setupGameCanStartListener(): void {
     const queryParams = new URLSearchParams(window.location.search);
     const lang = queryParams.get('lang') || queryParams.get('Lang') || queryParams.get('language') || 'en';
 
     window.addEventListener('message', (event) => {
-      console.log("[Websocket] Received message from iframe:", event.data);
+      //console.log("[Websocket] Received message from iframe:", event.data);
       if (event.data.type == 'GAME_CAN_START'){
           console.log("[Websocket] GAME_CAN_START received from iframe - processing...");
           this.gameCanStart = true;
           this.checkAndHideSpinner();
           this.sendMessageToIframe('GAME_STARTED', { timestamp: Date.now(), lang });
-          const tourService = TourService.getInstance();
-          tourService.checkAndStart();
+          // const tourService = TourService.getInstance();
+          // tourService.checkAndStart();
       }
     });
 
@@ -186,10 +169,10 @@ export class Websocket {
       gameSDKV2.on('GAME_CAN_START', () => {
         //console.log("[Websocket] GAME_CAN_START event received from SDK");
         this.gameCanStart = true;
-        this.checkAndHideSpinner();;
+        this.checkAndHideSpinner();
         this.sendMessageToIframe('GAME_STARTED', { timestamp: Date.now(), lang });
-        const tourService = TourService.getInstance();
-        tourService.checkAndStart();
+        // const tourService = TourService.getInstance();
+        // tourService.checkAndStart();
       });
     }
 
@@ -231,18 +214,7 @@ export class Websocket {
 
 
   hideGameLoadingOverlay() {
-    const loadingContainer = document.getElementById("loadingContainer");
-    const mainContent = document.querySelector(".main");
-    if (loadingContainer) {
-      loadingContainer.style.transition = 'opacity 0.5s ease-out';
-      loadingContainer.style.opacity = '0';
-      setTimeout(() => {
-        loadingContainer.classList.add("hide");
-      }, 500);
-    }
-    if (mainContent) {
-      mainContent.classList.remove("hide");
-    }
+    hideLoadingScreen();
     this.showSpinner = false;
   }
 
@@ -282,8 +254,10 @@ export class Websocket {
       });
       console.log('[Websocket] Successfully obtained accessToken');
 
+      const serverUrl = AuthService.getServerUrl();
+
       gameSDKV2 = exaSDK.init(
-        process.env.SERVER_URL,
+        serverUrl,
         accessToken,
         +gameId,
       );

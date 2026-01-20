@@ -7,6 +7,7 @@ import { HowToPlayPopup } from "./howtoPlayPopup";
 import { GameRulesPopup } from "./gameRulesPopup";
 import { GameLimitsPopup } from "./gameLimitsPopup";
 import { initializeTranslation, getTranslatedText } from "../../../helpers/translationHelper";
+import { SoundService } from "../../../services/soundService";
 
 export class HamburgerMenu {
   private backdropEl: HTMLElement | null = null;
@@ -151,6 +152,7 @@ export class HamburgerMenu {
 
     const changeAvatarBtn = document.getElementById("hamburger-change-avatar");
     changeAvatarBtn?.addEventListener("click", () => {
+      SoundService.getInstance().playTabSwitchSound();
       this.avatarPopup?.show();
       this.close();
     });
@@ -195,6 +197,7 @@ export class HamburgerMenu {
     const toggleSwitches = document.querySelectorAll(".menu-item-toggle .toggle-switch");
     toggleSwitches.forEach((toggle) => {
       toggle.addEventListener("click", (e) => {
+        SoundService.getInstance().playTabSwitchSound();
         e.preventDefault();
         const checkbox = toggle.querySelector('input[type="checkbox"]') as HTMLInputElement;
         if (checkbox) {

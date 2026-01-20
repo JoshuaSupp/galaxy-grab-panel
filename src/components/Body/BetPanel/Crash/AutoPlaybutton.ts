@@ -1,4 +1,5 @@
 import { getTranslatedText, initializeTranslation } from "../../../../helpers/translationHelper";
+import { SoundService } from "../../../../services/soundService";
 export class AutoPlayButton {
   private isEnabled: boolean = false;
   private checkboxElement: HTMLInputElement | null = null;
@@ -105,6 +106,7 @@ export class AutoPlayButton {
 
   private handleCheckboxChange = (): void => {
     if (this.checkboxElement && this.isAutoCashoutEnabled) {
+      SoundService.getInstance().playTabSwitchSound();
       this.isEnabled = this.checkboxElement.checked;
       if (this.onStateChangeCallback) {
         this.onStateChangeCallback(this.isEnabled, this.betIndex);
