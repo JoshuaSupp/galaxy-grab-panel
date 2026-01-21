@@ -1748,12 +1748,13 @@ font-size: 18.436px !important;
 }
 
 .cashout-amount, .you-won-amount, .you-lost-amount, .cashout-currency {
-font-size: 11.345px !important;
+font-size: 21px !important;
 }
 
 .bet-amount, .bet-amountTwo {
 font-family: Poppins;
-font-size: 11.345px !important;
+font-size: 21px !important;
+margin-top: 6px !important;
 color: var(--color-black);
 }
 
@@ -3376,11 +3377,11 @@ input:-moz-autofill-preview {
   /* color: var(--color-white); */
   text-align: center;
   font-family: Poppins;
-  font-size: 16.395px;
+  font-size: 24px;
   font-weight: 400;
   font-style: normal;
   line-height: 10px;
-  margin-top: 3px;
+  margin-top: 9px;
 }
 
 /* @media (min-width: 1024px) and (max-width: 1450px) {
@@ -3461,7 +3462,7 @@ input:-moz-autofill-preview {
   font-family: Arial;
   font-size: 16px;
   font-weight: 900;
-  line-height: 19px;
+  line-height: 20px;
   /* 155.556% */
 }
 
@@ -3470,11 +3471,11 @@ input:-moz-autofill-preview {
   text-align: center;
   /* Poppin/regular/caption */
   font-family: Poppins;
-  font-size: 16.395px;;
+  font-size: 24px;
   font-weight: 400;
   font-style: normal;
   line-height: 10px;
-  margin-top: 3px;
+  margin-top: 9px;
 }
 
 .cancel-bet-text {
@@ -3604,7 +3605,7 @@ input:-moz-autofill-preview {
 .cashout-amount,
 .cashout-currency {
   pointer-events: auto !important;
-  font-size: 18px;
+  font-size: 24px;
   font-weight: 300;
 }
 
