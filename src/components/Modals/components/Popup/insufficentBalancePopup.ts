@@ -1,4 +1,5 @@
 import Swal from 'sweetalert2';
+import { getTranslatedText, initializeTranslation } from '../../../../helpers/translationHelper';
 
 export interface InsufficientBalanceOptions {
   title?: string;
@@ -10,7 +11,9 @@ export interface InsufficientBalanceOptions {
 export class InsufficientBalancePopup {
   private static instance: InsufficientBalancePopup;
 
-  private constructor() {}
+  private constructor() {
+    initializeTranslation();
+  }
 
   public static getInstance(): InsufficientBalancePopup {
     if (!InsufficientBalancePopup.instance) {
@@ -21,9 +24,9 @@ export class InsufficientBalancePopup {
 
   public show(options: InsufficientBalanceOptions = {}): void {
     const {
-      title = 'INSUFFICIENT BALANCE',
-      message = 'Add money to your account',
-      buttonText = 'ADD',
+      title = getTranslatedText('INSUFFICIENT BALANCE'),
+      message = getTranslatedText('Add money to your account'),
+      buttonText = getTranslatedText('ADD'),
       onAddMoney = () => window.location.reload()
     } = options;
 

@@ -51,7 +51,7 @@ export class SoundService {
     private loadSettings() {
         const soundSetting = localStorage.getItem('sound');
         this.isSoundEnabled = soundSetting !== 'false';
-        console.log('[SoundService] Sound enabled:', this.isSoundEnabled);
+       // console.log('[SoundService] Sound enabled:', this.isSoundEnabled);
     }
 
     public play(soundName: string) {
@@ -59,10 +59,10 @@ export class SoundService {
         this.loadSettings();
 
         if (this.isSoundEnabled && this.sounds[soundName]) {
-            console.log(`[SoundService] Playing ${soundName}`);
+            //console.log(`[SoundService] Playing ${soundName}`);
             this.sounds[soundName].play();
         } else {
-            console.log(`[SoundService] Not playing ${soundName}. Enabled: ${this.isSoundEnabled}, Sound exists: ${!!this.sounds[soundName]}`);
+            //console.log(`[SoundService] Not playing ${soundName}. Enabled: ${this.isSoundEnabled}, Sound exists: ${!!this.sounds[soundName]}`);
         }
     }
 

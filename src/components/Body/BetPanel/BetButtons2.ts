@@ -26,7 +26,6 @@ import { AutoPlayButton2 } from "./Crash/AutoPlayButton2";
 import { showYouWonToast } from "../../Toast/youWonToast";
 import { SoundService } from "../../../services/soundService";
 
-
 // Exported variable for unfinished bet amount
 export let unfinishedBetAmount: number = 0;
 export let betResult: any = {};
@@ -962,7 +961,14 @@ export class BetButtons2 {
           this.currentRoundState == 1 &&
           this.buttonState2 == "cancel_next_round"
         ) {
-          this.updateButtonStateInStore("cancel_bet");
+          if (
+            this.crashbetplacedData2 &&
+            this.crashbetplacedData2.roundId == this.currentRoundId
+          ) {
+            this.updateButtonStateInStore("cashout");
+          } else {
+            this.updateButtonStateInStore("cancel_bet");
+          }
         } else if (
           this.currentRoundState == 2 &&
           this.buttonState2 != "cancel_bet" &&
@@ -2356,7 +2362,7 @@ export class BetButtons2 {
   }
 
   private handleDelayedPlaceBet() {
-    SoundService.getInstance().playBetSound(); 
+    SoundService.getInstance().playBetSound();
     if (this.pendingBetPlacement2) {
       clearTimeout(this.pendingBetPlacement2);
       this.pendingBetPlacement2 = null;
@@ -2634,7 +2640,7 @@ export class BetButtons2 {
           this.buttonState2 = "stop_auto_bet";
           // buttonClass += " stop-mode";
         } else {
-          buttonText2 = `${getTranslatedText("PLACE BET")}`;
+          buttonText2 = `${getTranslatedText("BET")}`;
           const formattedAmount =
             displayBetAmount % 1 === 0
               ? displayBetAmount.toFixed(0)
@@ -2662,7 +2668,7 @@ export class BetButtons2 {
           // buttonClass += " stop-mode";
           break;
         } else if ((this.currentRoundState == 1) && this.crashbetplacedData2 === null) {
-          buttonText2 = `${getTranslatedText("PLACE BET")}`;
+          buttonText2 = `${getTranslatedText("BET")}`;
           lastChildClass2 = "place-bet-last-child";
           this.previousLastChildClass = lastChildClass2;
           buttonAmount2 = "";
@@ -2796,7 +2802,7 @@ export class BetButtons2 {
           isDisabled = true;
           if (this.crashbetplacedData2 === null || this.crashbetplacedData2 == undefined){
           //console.log("HIT1112", this.roundCountDown, this.currentRoundState, this.crashbetplacedData)
-          buttonText2 = `${getTranslatedText("PLACE BET")}`;
+          buttonText2 = `${getTranslatedText("BET")}`;
           lastChildClass2 = "place-bet-last-child";
           this.previousLastChildClass = lastChildClass2;
           buttonAmount2 = "";
@@ -2927,7 +2933,7 @@ export class BetButtons2 {
         gamePlayComponent?.updateToolbarState()
         lastChildClass2 = "place-bet-last-child";
         this.previousLastChildClass = lastChildClass2;
-        buttonText2 = `${getTranslatedText("PLACE BET")}`;
+        buttonText2 = `${getTranslatedText("BET")}`;
         const formattedAmountNextRound =
           displayBetAmount % 1 === 0
             ? displayBetAmount.toFixed(0)
@@ -2975,7 +2981,7 @@ export class BetButtons2 {
 
       case "place_bet_disabled":
         lastChildClass2 = "place-bet-last-child";
-        buttonText2 = `${getTranslatedText("PLACE BET")}`;
+        buttonText2 = `${getTranslatedText("BET")}`;
         const formattedAmountDisabled =
           displayBetAmount % 1 === 0
             ? displayBetAmount.toFixed(0)
@@ -2988,7 +2994,7 @@ export class BetButtons2 {
 
       case "bets_closed":
         lastChildClass2 = "place-bet-last-child";
-        buttonText2 = `${getTranslatedText("PLACE BET")}`;
+        buttonText2 = `${getTranslatedText("BET")}`;
         const formattedAmountClosed =
           displayBetAmount % 1 === 0
             ? displayBetAmount.toFixed(0)
@@ -3008,7 +3014,7 @@ export class BetButtons2 {
             </div>`;
           buttonClass2 += " stop-mode";
         } else {
-          buttonText2 = `${getTranslatedText("PLACE BET")}`;
+          buttonText2 = `${getTranslatedText("BET")}`;
         }
         const formattedAmountDefault =
           displayBetAmount % 1 === 0

@@ -10,7 +10,6 @@ import { showServiceErrorToast } from '../components/Toast';
 import { gamePlayComponent } from "../components/Body";
 import { showInsufficientBalancePopup } from "../components/Modals/components/Popup/insufficentBalancePopup";
 
-
 let updateDebounceTimer: NodeJS.Timeout | null = null;
 let cashoutText = "Cashout";
 export let statusColor: any = "0x1570EF";
@@ -93,6 +92,7 @@ export const PackageHandler = async () => {
 
   // New preset changes listener
   gameSDKV2.onPresetChanges().subscribe((data: any) => {
+    //console.log("[PackageHandler] Received preset changes: pkg", data);
     const presets = data.presets || [];
     const config = storeClass.getConfig();
     storeClass.setConfig({
@@ -205,11 +205,12 @@ const sendServiceErrorToIframe = (error: any): void => {
         error: error,
         severity: error?.severity || 'error',
         reason: error?.reason || 'Unknown error',
-        description: error?.description || 'No description available'
+        description: error?.description || 'No description available',
+        code: error.code
       };
       (currentAdapter as any).sendToIframe('SERVICE_ERROR', errorData);
-      // console.log('[PackageHandler] Service error sent to iframe:', errorData);
-      if(errorData.reason == "Insufficient balance to complete operation" || errorData.description == "Insufficient balance to complete operation"){
+      console.log('[PackageHandler] Service error sent to iframe:', errorData);
+      if(errorData.code == "NOT_ENOUGH_BALANCE"){
         showInsufficientBalancePopup({
         });
       }
