@@ -260,7 +260,7 @@ export class PanelTable {
                         ${this.getCurrencySymbol()}${bet.betAmount.toFixed(2)}
                     </div>
                     <div class="row-item multiplier" style="width: 20%;">
-                        ${bet.status === 'active' ? '' : bet.multiplier > 0 ?  bet.multiplier.toFixed(2) + 'x' : ''}
+                        ${bet.status === 'active' ? '' : bet.multiplier >= 0 ?  bet.multiplier.toFixed(2) + 'x' : ''}
                     </div>
                     <div class="row-item win-amount ${bet.status}" style="width: 25%;">
                         ${bet.status === 'win'
