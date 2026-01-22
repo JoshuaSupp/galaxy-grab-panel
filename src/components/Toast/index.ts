@@ -1,4 +1,5 @@
 import { showErrorReloadPopup } from "../Modals/components/Popup/errorPopup";
+import { getTranslatedText, initializeTranslation } from "../../helpers/translationHelper";
 export interface ToastOptions {
   message: string;
   type?: 'error' | 'success' | 'warning' | 'info';
@@ -15,6 +16,7 @@ export class ToastNotification {
 
   private constructor() {
     this.createToastContainer();
+    initializeTranslation();
   }
 
   public static getInstance(): ToastNotification {
@@ -120,38 +122,46 @@ export class ToastNotification {
   }
 
   public showServiceError(originalError?: string | any, duration?: number): void {
-    let errorMessage = 'Connection Error! Please try again.';
+    //todo
+    console.log('originalError', originalError);
+    let errorMessage = getTranslatedText('Connection Error! Please try again.');
     if (originalError && typeof originalError === 'object') {
       if (originalError.message === 'Token validation failed') {
-        errorMessage = 'Authentication failed';
-      } 
-      else if (originalError.message === 'INVALID_GAME_ID') {
-        errorMessage = 'Invalid bet! Game session expired. Please refresh and try again.';
+        errorMessage = getTranslatedText('Authentication failed');
+      } else if (originalError.code == "BET_AMOUNT_NOT_IN_LIMIT"){
+        errorMessage = getTranslatedText('Bet amount not in limit!');
+      } else if (originalError.message === 'INVALID_GAME_ID') {
+        errorMessage = getTranslatedText('Invalid bet! Game session expired. Please refresh and try again.');
       } else if (originalError.message === 'User already connected') {
-        errorMessage = 'Connection Error! Please try again.';
-      } else if (originalError.message === 'User already connected') {
-        errorMessage = 'User Already Connected! Please try again.';
+        errorMessage = getTranslatedText('User Already Connected! Please try again.');
       } else if (originalError.message === "Roulette transaction failed"){
-        errorMessage = 'Bet is already placed!';
+        errorMessage = getTranslatedText('Bet is already placed!');
       } else if (originalError.message == "Crash transaction failed"){
-          errorMessage = 'Bet failed!';
+          errorMessage = getTranslatedText('Bet failed!');
       } else if (originalError.message == "Crash cashout bet failed"){
-          errorMessage = 'Cashout failed!';
+          errorMessage = getTranslatedText('Cashout failed!');
       } else if (originalError.message == "Crash cancel bet failed"){
-          errorMessage = 'Bet cancel failed!';
+          errorMessage = getTranslatedText('Bet cancel failed!');
       } else if (originalError.code == "OPERATION_FAILED"){
-        errorMessage = 'Bet failed!';
+        errorMessage = getTranslatedText('Bet failed!');
+      } else if(originalError.message == "ANOTHER_ACTIVE_SESSION_FOUND"){
+        this.showReloadPopup(getTranslatedText('Session Expired!'), getTranslatedText('Your session has expired due to inactivity. Please reload the page to continue.'), getTranslatedText('Reload'));
+        return;
+      } else if (originalError.code == "INTERNAL_SERVER_ERROR"){
+        errorMessage = getTranslatedText('Server Error! Please try again.');
       } else if (originalError.message) {
         errorMessage = originalError.message;
-      } else if (originalError.status == false || originalError.message === 'User already connected'){
-        this.showReloadPopup('Session Expired!', 'Your session has expired due to inactivity. Please reload the page to continue.', 'Reload');
+      } else if (originalError.status == false ){
+        this.showReloadPopup(getTranslatedText('Session Expired!'), getTranslatedText('Your session has expired due to inactivity. Please reload the page to continue.'), getTranslatedText('Reload'));
+        return;
       }
     } else if (typeof originalError === 'string') {
       if (originalError === 'INVALID_GAME_ID') {
-        errorMessage = 'Invalid bet! Game session expired. Please refresh and try again.';
+        errorMessage = getTranslatedText('Invalid bet! Game session expired. Please refresh and try again.');
       } else {
         errorMessage = originalError;
-        this.showReloadPopup('Session Expired!', 'Your session has expired. Please reload the page to continue.', 'Reload');
+        this.showReloadPopup(getTranslatedText('Session Expired!'), getTranslatedText('Your session has expired. Please reload the page to continue.'), getTranslatedText('Reload'));
+        return;
       }
     }
     const messageKey = errorMessage;

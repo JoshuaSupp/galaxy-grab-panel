@@ -26,7 +26,6 @@ import { AutoPlayButton2 } from "./Crash/AutoPlayButton2";
 import { showYouWonToast } from "../../Toast/youWonToast";
 import { SoundService } from "../../../services/soundService";
 
-
 // Exported variable for unfinished bet amount
 export let unfinishedBetAmount: number = 0;
 export let betResult: any = {};
@@ -962,7 +961,14 @@ export class BetButtons2 {
           this.currentRoundState == 1 &&
           this.buttonState2 == "cancel_next_round"
         ) {
-          this.updateButtonStateInStore("cancel_bet");
+          if (
+            this.crashbetplacedData2 &&
+            this.crashbetplacedData2.roundId == this.currentRoundId
+          ) {
+            this.updateButtonStateInStore("cashout");
+          } else {
+            this.updateButtonStateInStore("cancel_bet");
+          }
         } else if (
           this.currentRoundState == 2 &&
           this.buttonState2 != "cancel_bet" &&
@@ -2356,7 +2362,7 @@ export class BetButtons2 {
   }
 
   private handleDelayedPlaceBet() {
-    SoundService.getInstance().playBetSound(); 
+    SoundService.getInstance().playBetSound();
     if (this.pendingBetPlacement2) {
       clearTimeout(this.pendingBetPlacement2);
       this.pendingBetPlacement2 = null;

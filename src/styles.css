@@ -12432,7 +12432,7 @@ input.buyInInput::placeholder {
 
 /* Error Popup Styles (SweetAlert2 Customization) */
 .custom-error-popup {
-  border: 1px solid #FD6302 !important;
+  border: 1px solid #FFFFFF !important;
   border-radius: 16px !important;
   padding: 24px !important;
   box-shadow: 0 4px 24px rgba(0, 0, 0, 0.5) !important;
@@ -12610,6 +12610,12 @@ div:where(.swal2-container).swal2-backdrop-show, div:where(.swal2-container).swa
   opacity: 1 !important;
   margin-top: -26px !important;
   margin-right: -26px !important;
+}
+
+.swal2-popup {
+  background: linear-gradient(180deg, rgb(0 0 0 / 80%) 64.67%, rgb(47 44 44 / 87%) 100%) !important;
+  max-width: 408px !important;
+  width: 90% !important;
 }
 
 div:where(.swal2-container) div:where(.swal2-popup) {

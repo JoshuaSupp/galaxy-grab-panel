@@ -25,8 +25,6 @@ import { CRASH_GAME_IDS } from "../../../utils/constants";
 import { AutoPlayButton } from "./Crash/AutoPlaybutton";
 import { showYouWonToast } from "../../Toast/youWonToast";
 import { SoundService } from "../../../services/soundService";
-  
-
 // Exported variable for unfinished bet amount
 export let unfinishedBetAmount: number = 0;
 export let betResult: any = {};
@@ -964,7 +962,14 @@ export class BetButtons {
           this.buttonState == "cancel_next_round"
         ) {
           //console.log("cancel1", this.buttonState, this.roundCountDown)
-          this.updateButtonStateInStore("cancel_bet");
+          if (
+            this.crashbetplacedData &&
+            this.crashbetplacedData.roundId == this.currentRoundId
+          ) {
+            this.updateButtonStateInStore("cashout");
+          } else {
+            this.updateButtonStateInStore("cancel_bet");
+          }
         } else if (
           this.currentRoundState == 2 &&
           this.buttonState != "cancel_bet" &&
