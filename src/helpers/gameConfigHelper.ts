@@ -200,7 +200,7 @@ export function getGameConfig(gameId: string): GameConfig | null {
   if (gameId == "3") {
     const gameConfigHelper = new GameConfigHelper();
     const dynamicLaunchUrl = gameConfigHelper.getLaunchUrl(gameId);
-    if (dynamicLaunchUrl) {
+  if (dynamicLaunchUrl) {
       return {
         ...baseConfig,
         iframeUrl: String(dynamicLaunchUrl),

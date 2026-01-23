@@ -1,4 +1,5 @@
-import { showErrorReloadPopup } from "../Modals/components/Popup/errorPopup";
+import { showErrorReloadPopup } from "../Modals/components/Popup/sesionExpirederrorPopup";
+import { showErrorReloadPopup as showNetworkLostPopup } from "../Modals/components/Popup/networkLostPopup";
 import { getTranslatedText, initializeTranslation } from "../../helpers/translationHelper";
 export interface ToastOptions {
   message: string;
@@ -130,6 +131,10 @@ export class ToastNotification {
         errorMessage = getTranslatedText('Authentication failed');
       } else if (originalError.code == "BET_AMOUNT_NOT_IN_LIMIT"){
         errorMessage = getTranslatedText('Bet amount not in limit!');
+      } else if (originalError.code == "PREVIOUS_BET_NOT_COMPLETED"){
+        errorMessage = getTranslatedText('Previous bet not completed!');
+      } else if (originalError == "NO_PLACED_BET_FOUND"){
+        errorMessage = getTranslatedText('No placed bet found!');
       } else if (originalError.message === 'INVALID_GAME_ID') {
         errorMessage = getTranslatedText('Invalid bet! Game session expired. Please refresh and try again.');
       } else if (originalError.message === 'User already connected') {
@@ -145,9 +150,10 @@ export class ToastNotification {
       } else if (originalError.code == "OPERATION_FAILED"){
         errorMessage = getTranslatedText('Bet failed!');
       } else if(originalError.message == "ANOTHER_ACTIVE_SESSION_FOUND"){
-        this.showReloadPopup(getTranslatedText('Session Expired!'), getTranslatedText('Your session has expired due to inactivity. Please reload the page to continue.'), getTranslatedText('Reload'));
+        //this.showReloadPopup(getTranslatedText('Session Expired!'), getTranslatedText('Your session has expired due to inactivity. Please reload the page to continue.'), getTranslatedText('Reload'));
         return;
-      } else if (originalError.code == "INTERNAL_SERVER_ERROR"){
+      } 
+      else if (originalError.code == "INTERNAL_SERVER_ERROR"){
         errorMessage = getTranslatedText('Server Error! Please try again.');
       } else if (originalError.message) {
         errorMessage = originalError.message;
@@ -203,6 +209,23 @@ export class ToastNotification {
     });
   }
 
+  /**
+   * Shows a network lost toast message
+   */
+  public showNetworkLost(message: string | any, duration?: number): void {
+    let displayMessage = message;
+    
+    if (typeof message === 'object' && message !== null) {
+      displayMessage = message.message || message.reason || getTranslatedText('The Network Connection Lost');
+    }
+
+    showNetworkLostPopup({
+      message: displayMessage,
+      title: getTranslatedText('ERROR'),
+      buttonText: getTranslatedText('Reload')
+    });
+  }
+
   public clearAll(): void {
     this.activeToasts.forEach(toast => {
       this.dismiss(toast);
@@ -233,4 +256,8 @@ export const showInfoToast = (message: string, duration?: number) => {
 
 export const showServiceErrorToast = (originalError?: string, duration?: number) => {
   ToastNotification.getInstance().showServiceError(originalError, duration);
+};
+
+export const showNetworkLostToast = (message: string | any, time?: number) => {
+  ToastNotification.getInstance().showNetworkLost(message, time);
 };

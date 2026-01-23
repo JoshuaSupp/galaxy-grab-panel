@@ -171,7 +171,7 @@ export class GamePlayComponent {
         const crashAdapter = this.gameTypeManager.getCrashGameAdapter();
         if (crashAdapter) {
           crashAdapter.setOnRoundProgressCallback((data: any) => {
-            if (data && data.isCrash === true && data.currentMultiplier) {
+            if (data && data.isCrash === true && (data.currentMultiplier !== undefined && data.currentMultiplier !== null)) {
               this.multiplierStrip.addMultiplier(data.currentMultiplier);
             }
           });
