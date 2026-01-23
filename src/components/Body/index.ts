@@ -171,14 +171,14 @@ export class Body {
     const body = `
             <div id="loadingContainer" class="loading-overlay">
                     <div class="loading-image-container">
-                        <img src="./assets/icons/loading-screen/loading_screenbg.png" alt="Loading" class="loading-image desktop-loading-image" />
-                        <img src="./assets/icons/loading-screen/loading_screenbgmobile.png" alt="Loading" class="loading-image mobile-loading-image" />
+                        <img src="./assets/icons/loading-screen/loading_screenbg.webp" alt="Loading" class="loading-image desktop-loading-image" />
+                        <img src="./assets/icons/loading-screen/loading_screenbgmobile.webp" alt="Loading" class="loading-image mobile-loading-image" />
                     </div>
                     <div class="loading-progress-bar-container">
                         <div id="loadingProgressBar" class="loading-progress-bar"></div>
                     </div>
                     <div id="loadingStartButton" class="loading-start-button hide">
-                        <img src="./assets/icons/loading-screen/loading_startbutton.png" alt="Start Game" />
+                        <img src="./assets/icons/loading-screen/loading_startbutton.webp" alt="Start Game" />
                     </div>
              </div>
             <div class="top-container">

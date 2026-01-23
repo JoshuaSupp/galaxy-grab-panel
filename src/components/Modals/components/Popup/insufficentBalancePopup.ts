@@ -41,6 +41,7 @@ export class InsufficientBalancePopup {
         <div class="insufficient-message">${message}</div>
       `,
       confirmButtonText: buttonText,
+      showConfirmButton: false,
       showCloseButton: true,
       showCancelButton: false,
       showDenyButton: false,

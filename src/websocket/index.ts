@@ -6,6 +6,7 @@ import { Tradeblazer } from "../mocks/tradeblazer-sdk";
 import { PackageHandler } from "../pkg/index";
 import { AuthService } from "../services/AuthService";
 import { storeClass } from "../classes/GamePlay"; 
+import { showNetworkLostToast } from "../components/Toast";
 
 
 export let gameSDKV2: any;
@@ -27,6 +28,13 @@ export class Websocket {
   constructor() {
     // Simplified constructor - only ExaGamingSDK will be used
     this.setupVisibilityChangeHandler();
+    this.setupNetworkStatusHandler();
+  }
+
+  setupNetworkStatusHandler() {
+    window.addEventListener('offline', () => {
+      this.disconnect("The Network Connection Lost");
+    });
   }
 
   async init() {
@@ -328,8 +336,24 @@ export class Websocket {
     const evaluateVisibility = () => {
       if (document.hidden || document.visibilityState === 'hidden') {
         startHiddenTimer();
+        this.sendMessageToIframe('SOUND_TOGGLE', { setting: 'sound', enabled: false });
+        this.sendMessageToIframe('MUSIC_TOGGLE', { setting: 'music', enabled: false });
+        const iframe = document.getElementById('gameplayIframe') as HTMLIFrameElement;
+        if (iframe && iframe.contentWindow) {
+             iframe.contentWindow.postMessage({ type: 'SOUND_TOGGLE', data: { setting: 'sound', enabled: false } }, '*');
+             iframe.contentWindow.postMessage({ type: 'MUSIC_TOGGLE', data: { setting: 'music', enabled: false } }, '*');
+        }
       } else {
         cancelHiddenTimer();
+        const isSoundOn = localStorage.getItem("sound") !== "false";
+        const isMusicOn = localStorage.getItem("music") !== "false";
+        this.sendMessageToIframe('SOUND_TOGGLE', { setting: 'sound', enabled: isSoundOn });
+        this.sendMessageToIframe('MUSIC_TOGGLE', { setting: 'music', enabled: isMusicOn });
+        const iframe = document.getElementById('gameplayIframe') as HTMLIFrameElement;
+        if (iframe && iframe.contentWindow) {
+             iframe.contentWindow.postMessage({ type: 'SOUND_TOGGLE', data: { setting: 'sound', enabled: isSoundOn } }, '*');
+             iframe.contentWindow.postMessage({ type: 'MUSIC_TOGGLE', data: { setting: 'music', enabled: isMusicOn } }, '*');
+        }
       }
     };
     document.addEventListener('visibilitychange', evaluateVisibility);
@@ -338,7 +362,7 @@ export class Websocket {
     evaluateVisibility();
   }
 
-  private disconnect(): void {
+  private disconnect(reason: string = "Disconnected due to inactivity"): void {
     if (this.hiddenDisconnectTimer) {
       clearTimeout(this.hiddenDisconnectTimer);
       this.hiddenDisconnectTimer = null;
@@ -351,6 +375,7 @@ export class Websocket {
     try {
       if (typeof (gameSDKV2 as any)?.disconnect === 'function') {
         (gameSDKV2 as any).disconnect();
+         showNetworkLostToast(reason, 7000);
       } 
     } catch (e) {
       //console.warn('[Websocket] SDK disconnect error:', e);

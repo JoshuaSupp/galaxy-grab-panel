@@ -22,7 +22,7 @@ export const showYouWonToast = (winAmount: number, currency: string, multiplier?
 
     Toastify({
         text: htmlContent,
-        duration: 1800,
+        duration: 2500,
         close: true,
         gravity: "top", 
         position: "center", 

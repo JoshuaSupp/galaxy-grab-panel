@@ -571,7 +571,7 @@ export class BetButtons2 {
               //this.updateButtonStateInStore("please_wait");
               if (this.roundProgressTimeout) clearTimeout(this.roundProgressTimeout);
               this.roundProgressTimeout = setTimeout(() => {
-                if(this.buttonState2 != "stop_auto_bet"){
+                if(this.buttonState2 != "stop_auto_bet" && this.stopAutoBetFlag2){
                   //console.log("STOP-BET2-onRoundProgress", this.buttonState2)
                   this.updateButtonStateInStore("stop_auto_bet");
                 }
@@ -695,7 +695,7 @@ export class BetButtons2 {
                         null
                       );
                     }
-                  }, 2000);
+                  }, 100);
                 } else {
                  //console.log("you won 11")
                   //this.updateButtonStateInStore("you_won", winningAmount);
@@ -723,7 +723,7 @@ export class BetButtons2 {
                         null
                       );
                     }
-                  }, 2000);
+                  }, 100);
                 }
               } else {
                 //console.log("you won 22")
@@ -750,7 +750,7 @@ export class BetButtons2 {
                       null
                     );
                   }
-                }, 2000);
+                }, 100);
               }
             }
           }
@@ -863,8 +863,8 @@ export class BetButtons2 {
                       null
                     );
                   }
-                }, 2000);
-              }, 1000);
+                }, 100);
+              }, 100);
             }
           }
         });
@@ -1103,19 +1103,18 @@ export class BetButtons2 {
       btn.innerHTML = `
         <div class="stop-auto-bet-content" style="display: flex; flex-direction: column; align-items: center; line-height: 1.1;">
           <span style="font-size: 0.9em;">${getTranslatedText("STOP AUTOPLAY")}</span>
-          <span class="stop-auto-bet-count" style="font-size: 0.8em;">(∞)</span>
         </div>
       `;
     }
     
     const countElement = btn.querySelector('.stop-auto-bet-count') as HTMLElement;
     if (countElement) {
-      let countText = "(∞)";
+      // let countText = "(∞)";
       if (this.totalNumberOfBets > 0) {
         const remainingBets = this.totalNumberOfBets - this.currentAutoBetRound;
-        countText = `(${remainingBets})`;
+        // countText = `(${remainingBets})`;
       }
-      countElement.textContent = countText;
+      // countElement.textContent = countText;
     }
   }
 
@@ -2632,7 +2631,6 @@ export class BetButtons2 {
           gamePlayComponent?.updateToolbarState();
           buttonText2 = `<div style="display: flex; flex-direction: column; align-items: center; line-height: 1.1;">
             <span style="font-size: 0.9em;">${getTranslatedText("STOP AUTOPLAY")}</span>
-            <span style="font-size: 0.8em;">(∞)</span>
           </div>`;
           lastChildClass2 = "stop-auto-bet-last-child";
           buttonAmount2 = "";
@@ -2659,7 +2657,6 @@ export class BetButtons2 {
         if ((this.currentRoundState == 2 || this.currentRoundState == 0) && this.stopAutoBetFlag2 == true) {
           buttonText2 = `<div style="display: flex; flex-direction: column; align-items: center; line-height: 1.1;">
               <span style="font-size: 0.9em;">${getTranslatedText("STOP AUTOPLAY")}</span>
-              <span style="font-size: 0.8em;">(∞)</span>
             </div>`;
           lastChildClass2 = "stop-auto-bet-last-child";
           buttonAmount2 = "";
@@ -2684,7 +2681,6 @@ export class BetButtons2 {
             if (this.totalNumberOfBets == 0) {
               buttonText2 = `<div style="display: flex; flex-direction: column; align-items: center; line-height: 1.1;">
                 <span style="font-size: 0.9em;">${getTranslatedText("STOP AUTOPLAY")}</span>
-                <span style="font-size: 0.8em;">(∞)</span>
               </div>`;
             } else {
               const remainingBets =
@@ -2737,7 +2733,6 @@ export class BetButtons2 {
               if (this.totalNumberOfBets == 0) {
                 buttonText2 = `<div style="display: flex; flex-direction: column; align-items: center; line-height: 1.1;">
                   <span style="font-size: 0.9em;">${getTranslatedText("STOP AUTOPLAY")}</span>
-                  <span style="font-size: 0.8em;">(∞)</span>
                 </div>`;
               } else {
                 const remainingBets =
@@ -2754,7 +2749,6 @@ export class BetButtons2 {
           if (this.totalNumberOfBets == 0 && this.stopAutoBetFlag2) {
             buttonText2 = `<div style="display: flex; flex-direction: column; align-items: center; line-height: 1.1;">
               <span style="font-size: 0.9em;">${getTranslatedText("STOP AUTOPLAY")}</span>
-              <span style="font-size: 0.8em;">(∞)</span>
             </div>`;
           } else if (this.stopAutoBetFlag2 && this.crashbetplacedData2) {
             const remainingBets =
@@ -2767,7 +2761,6 @@ export class BetButtons2 {
             } else {
               buttonText2 = `<div style="display: flex; flex-direction: column; align-items: center; line-height: 1.1;">
                   <span style="font-size: 0.9em;">${getTranslatedText("STOP AUTOPLAY")}</span>
-                  <span style="font-size: 0.8em;">(∞)</span>
                 </div>`;
             }
           }
@@ -2872,7 +2865,6 @@ export class BetButtons2 {
               if (this.totalNumberOfBets == 0) {
                 buttonText2 = `<div style="display: flex; flex-direction: column; align-items: center; line-height: 1.1;">
                 <span style="font-size: 0.9em;">${getTranslatedText("STOP AUTOPLAY")}</span>
-                <span style="font-size: 0.8em;">(∞)</span>
               </div>`;
               } else {
                 const remainingBets =
@@ -3010,7 +3002,6 @@ export class BetButtons2 {
         if (this.isAutoBetting2) {
           buttonText2 = `<div style="display: flex; flex-direction: column; align-items: center; line-height: 1.1;">
                 <span style="font-size: 0.9em;">${getTranslatedText("STOP AUTOPLAY")}</span>
-                <span style="font-size: 0.8em;">(∞)</span>
             </div>`;
           buttonClass2 += " stop-mode";
         } else {
@@ -3150,7 +3141,7 @@ export class BetButtons2 {
        if (autoCashoutBet2Container) {
         autoCashoutBet2Container.classList.add("disabled");
         autoCashoutBet2Container.style.pointerEvents = "none";
-        autoCashoutBet2Container.style.opacity = "0.5";
+        autoCashoutBet2Container.style.opacity = "0.9";
       }
       if (autoCashoutBet2Input) {
         autoCashoutBet2Input.disabled = true;
@@ -3192,7 +3183,7 @@ export class BetButtons2 {
       if (autoCashoutBet2Container) {
         autoCashoutBet2Container.classList.add("disabled");
         autoCashoutBet2Container.style.pointerEvents = "none";
-        autoCashoutBet2Container.style.opacity = "0.5";
+        autoCashoutBet2Container.style.opacity = "0.9";
       }
       if (autoCashoutBet2Input) {
         autoCashoutBet2Input.disabled = true;
@@ -3249,7 +3240,7 @@ export class BetButtons2 {
       if (autoCashoutBet2Container) {
         autoCashoutBet2Container.classList.add("disabled");
         autoCashoutBet2Container.style.pointerEvents = "none";
-        autoCashoutBet2Container.style.opacity = "0.5";
+        autoCashoutBet2Container.style.opacity = "0.9";
       }
       if (autoCashoutBet2Input) {
         autoCashoutBet2Input.disabled = true;
@@ -3299,7 +3290,7 @@ export class BetButtons2 {
       if (autoCashoutBet2Container) {
         autoCashoutBet2Container.classList.add("disabled");
         autoCashoutBet2Container.style.pointerEvents = "none";
-        autoCashoutBet2Container.style.opacity = "0.5";
+        autoCashoutBet2Container.style.opacity = "0.9";
       }
       if (autoCashoutBet2Input) {
         autoCashoutBet2Input.disabled = true;
