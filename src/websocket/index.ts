@@ -7,6 +7,7 @@ import { PackageHandler } from "../pkg/index";
 import { AuthService } from "../services/AuthService";
 import { storeClass } from "../classes/GamePlay"; 
 import { showNetworkLostToast } from "../components/Toast";
+import { getTranslatedText, initializeTranslation } from "../helpers/translationHelper";
 
 
 export let gameSDKV2: any;
@@ -29,11 +30,12 @@ export class Websocket {
     // Simplified constructor - only ExaGamingSDK will be used
     this.setupVisibilityChangeHandler();
     this.setupNetworkStatusHandler();
+    initializeTranslation();
   }
 
   setupNetworkStatusHandler() {
     window.addEventListener('offline', () => {
-      this.disconnect("The Network Connection Lost");
+      this.disconnect(getTranslatedText("The Network Connection Lost"));
     });
   }
 

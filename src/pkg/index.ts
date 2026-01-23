@@ -10,11 +10,14 @@ import { showNetworkLostToast, showServiceErrorToast } from '../components/Toast
 import { gamePlayComponent } from "../components/Body";
 import { showInsufficientBalancePopup } from "../components/Modals/components/Popup/insufficentBalancePopup";
 import { showAnotherActiveSessionPopup } from "../components/Modals/components/Popup/anotherActiveSessionfound";
+import { getTranslatedText, initializeTranslation } from "../helpers/translationHelper";
 
 let updateDebounceTimer: NodeJS.Timeout | null = null;
 let cashoutText = "Cashout";
 export let statusColor: any = "0x1570EF";
 export let playerAvatar: string = "";
+
+initializeTranslation();
 
 export const updatePositionInfo = (value: any) => {
   const currentShareValue = document.getElementById("currentShareValue");
@@ -179,7 +182,7 @@ export const PackageHandler = async () => {
   gameSDKV2.onServiceError().subscribe((error: any) => {
     //console.log("Service error1:", error);
     if (error?.message == "ANOTHER_ACTIVE_SESSION_FOUND") {
-      showNetworkLostToast("Another Active Session Found", 7000);
+      showNetworkLostToast(getTranslatedText("Another Active Session Found"), 7000);
     }else {
       showServiceErrorToast(error, 7000);
     }
@@ -188,7 +191,7 @@ export const PackageHandler = async () => {
 
   gameSDKV2.onDisconnect().subscribe((error: any) => {
     if (error?.code == "INACTIVITY_TIMEOUT") {
-      showNetworkLostToast("Disconnected due to inactivity", 7000);
+      showNetworkLostToast(getTranslatedText("Disconnected due to inactivity"), 7000);
     }
      //console.log("Service error2:", error);
     sendServiceErrorToIframe({
