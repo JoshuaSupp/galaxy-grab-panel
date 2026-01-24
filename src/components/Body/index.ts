@@ -169,16 +169,30 @@ export class Body {
     const panelBodyTableContent = this.panelTable.render();
 
     const body = `
-            <div id="loadingContainer" class="loading-overlay">
-                    <div class="loading-image-container">
-                        <img src="./assets/icons/loading-screen/loading_screenbg.webp" alt="Loading" class="loading-image desktop-loading-image" />
+              <div id="loadingContainer" class="loading-overlay" style="
+                          background-image: url(./assets/icons/loading-screen/loading_screenbg.webp) !important;
+                          background-size: cover !important;
+                          background-repeat: no-repeat !important;
+                          background-position: center !important;
+                    ">
+                    <div class="loading-image-container" style="
+                          background-image: url(./assets/icons/loading-screen/loading_screenbgmobile.webp) !important;
+                          background-size: cover !important;
+                          background-repeat: no-repeat !important;
+                          background-position: center !important;>
                         <img src="./assets/icons/loading-screen/loading_screenbgmobile.webp" alt="Loading" class="loading-image mobile-loading-image" />
+                    </div>
+                    <div class="loading-logo-container">
+                        <img src="./assets/icons/loading-screen/galaxy_grab_title.webp" alt="Galaxy Grab" class="loading-logo" />
                     </div>
                     <div class="loading-progress-bar-container">
                         <div id="loadingProgressBar" class="loading-progress-bar"></div>
                     </div>
                     <div id="loadingStartButton" class="loading-start-button hide">
                         <img src="./assets/icons/loading-screen/loading_startbutton.webp" alt="Start Game" />
+                    </div>
+                    <div class="loading-exa-logo-container">
+                        <img src="./assets/icons/loading-screen/exalogo.webp" alt="ExaGaming" class="loading-exa-logo" />
                     </div>
              </div>
             <div class="top-container">
