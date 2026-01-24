@@ -252,7 +252,7 @@ export class PanelTable {
                         class="player-avatar"
                         src="${avatarSrc}"
                         alt="player-avatar"
-                        style="width: 25px; height: 25px; border-radius: 50%; padding: 1px; ${avatarBorderStyle}"
+                        style="width: 25px; height: 25px; border-radius: 50%; padding: 1px;min-width: 25px ${avatarBorderStyle}"
                         />
                         <span class="player-name">${this.formatUsername(bet.player)}</span>
                     </div>
@@ -419,8 +419,13 @@ export class PanelTable {
             if (typeof this.crashService.onRoundStateUpdated === "function") {
                 this.crashService.onRoundStateUpdated().subscribe((data: any) => {
                     //console.log("CRASH_ROUND_STATE_UPDATED", data);
-                    if (data.roundState == "0") {
+                    if (data.roundState == "0"){
+                        //console.log("CRASH_ROUND_STATE_UPDATED", data);
                         this.crashRate = data.crashRate;
+                        
+                    }
+                    if (data.roundState == "1") {
+                        //this.crashRate = data.crashRate;
                         this.betData = [];
                         if (this.currentTab === 'previous' || this.currentTab === 'all') {
                             this.refreshTable();

@@ -364,7 +364,7 @@ export class Websocket {
     evaluateVisibility();
   }
 
-  private disconnect(reason: string = "Disconnected due to inactivity"): void {
+  private disconnect(reason: string = getTranslatedText("Disconnected due to inactivity")): void {
     if (this.hiddenDisconnectTimer) {
       clearTimeout(this.hiddenDisconnectTimer);
       this.hiddenDisconnectTimer = null;

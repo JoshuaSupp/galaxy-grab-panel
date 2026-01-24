@@ -181,6 +181,9 @@ export const PackageHandler = async () => {
 
   gameSDKV2.onServiceError().subscribe((error: any) => {
     //console.log("Service error1:", error);
+    if (error?.code == "INACTIVITY_TIMEOUT") {
+      showNetworkLostToast(getTranslatedText("Disconnected due to inactivity"), 7000);
+    }
     if (error?.message == "ANOTHER_ACTIVE_SESSION_FOUND") {
       showNetworkLostToast(getTranslatedText("Another Active Session Found"), 7000);
     }else {
@@ -190,9 +193,6 @@ export const PackageHandler = async () => {
   });
 
   gameSDKV2.onDisconnect().subscribe((error: any) => {
-    if (error?.code == "INACTIVITY_TIMEOUT") {
-      showNetworkLostToast(getTranslatedText("Disconnected due to inactivity"), 7000);
-    }
      //console.log("Service error2:", error);
     sendServiceErrorToIframe({
       ...error,
