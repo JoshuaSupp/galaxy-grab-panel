@@ -199,7 +199,7 @@ export class GameRulesPopup {
                 <div class="game-rules-step-card">
                   <div class="game-rules-step-number">01</div>
                   <div class="game-rules-step-image">
-                    <img class="game-rules-step-image-placeholder" src="./assets/icons/bet01.png" alt="IMAGE 1">
+                    <img class="game-rules-step-image-placeholder" src="./assets/icons/bet01.webp" alt="IMAGE 1">
                   </div>
                   <div class="game-rules-step-caption">
                     <span class="game-rules-step-caption-strong">${getTranslatedText("BET")}</span> ${getTranslatedText("before the spaceship takes-off.")}
@@ -209,7 +209,7 @@ export class GameRulesPopup {
                 <div class="game-rules-step-card">
                   <div class="game-rules-step-number">02</div>
                   <div class="game-rules-step-image">
-                    <img class="game-rules-step-image-placeholder" src="./assets/icons/mult021.png" alt="IMAGE 2">
+                    <img class="game-rules-step-image-placeholder" src="./assets/icons/mult021.webp" alt="IMAGE 2">
                   </div>
                   <div class="game-rules-step-caption">
                     <span class="game-rules-step-caption-strong">${getTranslatedText("WATCH")}</span> ${getTranslatedText("as your lucky space-ship takes off and your winnings increase.")}
@@ -219,7 +219,7 @@ export class GameRulesPopup {
                 <div class="game-rules-step-card">
                   <div class="game-rules-step-number">03</div>
                   <div class="game-rules-step-image">
-                    <img class="game-rules-step-image-placeholder" src="./assets/icons/cashout03.png" alt="IMAGE 3">
+                    <img class="game-rules-step-image-placeholder" src="./assets/icons/cashout03.webp" alt="IMAGE 3">
                   </div>
                   <div class="game-rules-step-caption">
                     <span class="game-rules-step-caption-strong">${getTranslatedText("CASH OUT")}</span> ${getTranslatedText("before the space-ship crashes and win X times more.")}

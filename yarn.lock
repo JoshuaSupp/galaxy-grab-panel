@@ -48,6 +48,23 @@
     protobufjs "^7.5.3"
     yargs "^17.7.2"
 
+"@img/colour@^1.0.0":
+  version "1.0.0"
+  resolved "https://pkgs.dev.azure.com/exagaming/Backend/_packaging/exagaming-packages/npm/registry/@img/colour/-/colour-1.0.0.tgz"
+  integrity sha1-0vq7IjRVp5O/O/nHDePShSaqgxE=
+
+"@img/sharp-darwin-arm64@0.34.5":
+  version "0.34.5"
+  resolved "https://pkgs.dev.azure.com/exagaming/Backend/_packaging/exagaming-packages/npm/registry/@img/sharp-darwin-arm64/-/sharp-darwin-arm64-0.34.5.tgz"
+  integrity sha1-bgcy3K3hJrZnCveqFwYLkmg16oY=
+  optionalDependencies:
+    "@img/sharp-libvips-darwin-arm64" "1.2.4"
+
+"@img/sharp-libvips-darwin-arm64@1.2.4":
+  version "1.2.4"
+  resolved "https://pkgs.dev.azure.com/exagaming/Backend/_packaging/exagaming-packages/npm/registry/@img/sharp-libvips-darwin-arm64/-/sharp-libvips-darwin-arm64-1.2.4.tgz"
+  integrity sha1-KJTAy4fUInbDiJlC6OLbUXpJLEM=
+
 "@isaacs/cliui@^8.0.2":
   version "8.0.2"
   resolved "https://pkgs.dev.azure.com/exagaming/Backend/_packaging/exagaming-packages/npm/registry/@isaacs/cliui/-/cliui-8.0.2.tgz"
@@ -1776,6 +1793,11 @@ destroy@~1.2.0, destroy@1.2.0:
   resolved "https://pkgs.dev.azure.com/exagaming/Backend/_packaging/exagaming-packages/npm/registry/destroy/-/destroy-1.2.0.tgz"
   integrity sha1-SANzVQmti+VSk0xn32FPlOZvoBU=
 
+detect-libc@^2.1.2:
+  version "2.1.2"
+  resolved "https://pkgs.dev.azure.com/exagaming/Backend/_packaging/exagaming-packages/npm/registry/detect-libc/-/detect-libc-2.1.2.tgz"
+  integrity sha1-aJxdzcGQDvVYOky59te0c3QgdK0=
+
 detect-node@^2.0.4:
   version "2.1.0"
   resolved "https://pkgs.dev.azure.com/exagaming/Backend/_packaging/exagaming-packages/npm/registry/detect-node/-/detect-node-2.1.0.tgz"
@@ -2100,10 +2122,10 @@ exagaming-integration-sdk@^1.0.10:
     rxjs "^7.8.2"
     socket.io-client "^4.8.1"
 
-exagaming-translations-package@^1.0.64:
-  version "1.0.64"
-  resolved "https://pkgs.dev.azure.com/exagaming/Backend/_packaging/exagaming-packages/npm/registry/exagaming-translations-package/-/exagaming-translations-package-1.0.64.tgz"
-  integrity sha1-9+EIAcaKPvK9XB3bFR8IUjGGOII=
+exagaming-translations-package@^1.0.65:
+  version "1.0.65"
+  resolved "https://pkgs.dev.azure.com/exagaming/Backend/_packaging/exagaming-packages/npm/registry/exagaming-translations-package/-/exagaming-translations-package-1.0.65.tgz"
+  integrity sha1-ODkaQsU160s1nedJjmrGgvLWRVg=
 
 execa@^1.0.0:
   version "1.0.0"
@@ -4659,7 +4681,7 @@ semver@^6.3.0:
   resolved "https://pkgs.dev.azure.com/exagaming/Backend/_packaging/exagaming-packages/npm/registry/semver/-/semver-6.3.1.tgz"
   integrity sha1-VW0u+GiRRuRtzqS/3QlfNDTf/LQ=
 
-semver@^7.3.4, semver@^7.3.5, semver@^7.5.2, semver@^7.5.4:
+semver@^7.3.4, semver@^7.3.5, semver@^7.5.2, semver@^7.5.4, semver@^7.7.3:
   version "7.7.3"
   resolved "https://pkgs.dev.azure.com/exagaming/Backend/_packaging/exagaming-packages/npm/registry/semver/-/semver-7.7.3.tgz"
   integrity sha1-S19BQ9AHYzqNxnHNCm75FHuLuUY=
@@ -4799,6 +4821,40 @@ shallow-clone@^3.0.0:
   integrity sha1-jymBrZJTH1UDWwH7IwdppA4C76M=
   dependencies:
     kind-of "^6.0.2"
+
+sharp@^0.34.5:
+  version "0.34.5"
+  resolved "https://pkgs.dev.azure.com/exagaming/Backend/_packaging/exagaming-packages/npm/registry/sharp/-/sharp-0.34.5.tgz"
+  integrity sha1-tvFI5LjGHxeXveEanRz+u64sV7A=
+  dependencies:
+    "@img/colour" "^1.0.0"
+    detect-libc "^2.1.2"
+    semver "^7.7.3"
+  optionalDependencies:
+    "@img/sharp-darwin-arm64" "0.34.5"
+    "@img/sharp-darwin-x64" "0.34.5"
+    "@img/sharp-libvips-darwin-arm64" "1.2.4"
+    "@img/sharp-libvips-darwin-x64" "1.2.4"
+    "@img/sharp-libvips-linux-arm" "1.2.4"
+    "@img/sharp-libvips-linux-arm64" "1.2.4"
+    "@img/sharp-libvips-linux-ppc64" "1.2.4"
+    "@img/sharp-libvips-linux-riscv64" "1.2.4"
+    "@img/sharp-libvips-linux-s390x" "1.2.4"
+    "@img/sharp-libvips-linux-x64" "1.2.4"
+    "@img/sharp-libvips-linuxmusl-arm64" "1.2.4"
+    "@img/sharp-libvips-linuxmusl-x64" "1.2.4"
+    "@img/sharp-linux-arm" "0.34.5"
+    "@img/sharp-linux-arm64" "0.34.5"
+    "@img/sharp-linux-ppc64" "0.34.5"
+    "@img/sharp-linux-riscv64" "0.34.5"
+    "@img/sharp-linux-s390x" "0.34.5"
+    "@img/sharp-linux-x64" "0.34.5"
+    "@img/sharp-linuxmusl-arm64" "0.34.5"
+    "@img/sharp-linuxmusl-x64" "0.34.5"
+    "@img/sharp-wasm32" "0.34.5"
+    "@img/sharp-win32-arm64" "0.34.5"
+    "@img/sharp-win32-ia32" "0.34.5"
+    "@img/sharp-win32-x64" "0.34.5"
 
 shebang-command@^1.2.0:
   version "1.2.0"

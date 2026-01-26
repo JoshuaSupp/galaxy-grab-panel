@@ -167,9 +167,9 @@ export class PanelTable {
         const s = String(id ?? "0").trim();
         const n = Number(s);
         if (Number.isInteger(n) && n >= 0 && n <= 10) {
-            return `./assets/icons/avatars/${n}.jpg`;
+            return `./assets/icons/avatars/${n}.webp`;
         }else if( n == null || s == "") {
-            return `./assets/icons/avatars/0.jpg`;
+            return `./assets/icons/avatars/0.webp`;
         }
     }
 

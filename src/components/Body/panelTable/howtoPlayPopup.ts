@@ -111,7 +111,7 @@ export class HowToPlayPopup {
                 <div class="howto-play-step-icon">
                   <span class="howto-play-step-number">01</span>
                   <img
-                    src="./assets/icons/cash-money.png"
+                    src="./assets/icons/cash-money.webp"
                     alt="Step 1"
                   />
                 </div>
@@ -124,7 +124,7 @@ export class HowToPlayPopup {
                 <div class="howto-play-step-icon" style="gap: 3px;">
                   <span class="howto-play-step-number">02</span>
                   <img  style="width: 30px; height: 30px;"
-                    src="./assets/icons/galaxygrabicon.png"
+                    src="./assets/icons/galaxygrabicon.webp"
                     alt="Step 2"
                   />
                 </div>
@@ -137,7 +137,7 @@ export class HowToPlayPopup {
                 <div class="howto-play-step-icon">
                   <span class="howto-play-step-number">03</span>
                   <img
-                    src="./assets/icons/cashoutbags.png"
+                    src="./assets/icons/cashoutbags.webp"
                     alt="Step 3"
                   />
                 </div>

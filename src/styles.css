@@ -562,6 +562,9 @@ body {
   .panel-wrapper{
     width: 100% !important;
   }
+  .bet-left-wrapper{
+    min-width: 0!important;
+  }
 }
 
 /* Phone-only landscape layout: split viewport between gameplay and panel */
@@ -901,11 +904,11 @@ body {
       padding-left: env(safe-area-inset-left, 0px);
     }
 
-    .top-container{
+    /* .top-container{
       margin-left: env(safe-area-inset-left, --Neutral-1);
       padding-right: env(safe-area-inset-right, 0px);
       width: 100%;
-    }
+    } */
 
     #gamePlayBodyMain{
       overflow-x: hidden !important;
@@ -1414,6 +1417,9 @@ font-size: 13px; /* Slightly smaller text for mobile */
 /* Media screen max-width 480px */
 
 @media (max-width: 480px) {
+  .bet-left-wrapper{
+    min-width: 0 !important;
+  }
 /* .bet-module-aviator #bet1-buttons-wrapper, .bet-module-aviator #bet2-buttons-wrapper{
 min-width: 190px;
 max-width: fit-content;
@@ -2392,7 +2398,7 @@ font-size: 10px;
   gap: 4px;
   align-self: stretch; */
   box-sizing: border-box;
-  padding-left: 5px;
+  /* padding-left: 5px; */
 }
 
 
@@ -3358,6 +3364,7 @@ input:-moz-autofill-preview {
   /* font-weight: 900; */
   font-family: Poppins;
   line-height: 10px;
+  /* color: var(--Teal-950, var(--light-Brown-14, var(--color-281e18))); */
 }
 
 .bet-amount{
@@ -4861,7 +4868,7 @@ input[type="number"]::-webkit-outer-spin-button {
   display: flex;
   flex-direction: column;
   flex: 1 1 0;
-  min-width: 0;
+  /* min-width: 0; */
   padding-left: 10px
 }
 
@@ -11062,7 +11069,7 @@ input.buyInInput::placeholder {
   }
 
   .place-bet-child, .cashout-last-child-panel1, .cashout-last-child-panel2, .you-lost-last-child-panel1, .you-lost-last-child-panel2, .place-bet-last-child, .you-won-last-child, .crashed-bet-last-child, .cancel-last-child-panel1, .cancel-last-child-panel2, .cancel-next-round-last-child-panel1, .cancel-next-round-last-child-panel2, .bets-closed-last-child{
-    min-width: 190px !important;
+     min-width: 180px !important;
      max-width: fit-content !important; 
   }
 
@@ -11079,6 +11086,9 @@ input.buyInInput::placeholder {
     min-width: 141px;
   }
 
+  .bet-left-wrapper {
+    min-width: 0 !important;
+  }
 
 }
 
@@ -12306,24 +12316,35 @@ input.buyInInput::placeholder {
     line-height: 1.2;
 }
 
-.you-won-toast .toast-close {
+.you-won-toast .toast-close-custom {
     position: absolute;
     right: 12px;
     top: 52%;
-    transform: translateY(-50%);
-    background: #ffffff;
+    transform: translateY(-59%);
+    background: transparent !important;
     border-radius: 50%;
-    width: 21px;
+    width: 22px;
     height: 21px;
     display: flex;
     align-items: center;
     justify-content: center;
-    opacity: 1;
-    color: white;
-    font-size: 11px;
+    opacity: 1 !important;
     padding: 0;
     margin: 0;
-    transition: background 0.2s;
+    border: none !important;
+    outline: none !important;
+    -webkit-appearance: none !important;
+    appearance: none !important;
+    transition: opacity 0.2s;
+    cursor: pointer;
+    z-index: 10001;
+    pointer-events: auto;
+}
+
+.you-won-toast .toast-close-custom img {
+    width: 12px;
+    height: 12px;
+    display: block;
 }
 
 /* .you-won-toast .toast-close:hover {
@@ -12469,6 +12490,9 @@ input.buyInInput::placeholder {
 @media (max-width: 500px) {
   .loading-exa-logo {
     min-width: 239px !important;
+  } 
+  .loading-exa-logo-container{
+    bottom: 9% !important;
   }
 }
 
@@ -12673,7 +12697,7 @@ div:where(.swal2-container) div:where(.swal2-popup) {
 /* Loading Start Button */
 .loading-start-button {
   position: absolute;
-  bottom: 15%;
+  bottom: 17%;
   left: 51%;
   transform: translateX(-50%);
   cursor: pointer;
@@ -12686,7 +12710,7 @@ div:where(.swal2-container) div:where(.swal2-popup) {
 
 .loading-start-button img {
   height: auto;
-  max-width: 251px;
+  max-width: 222px;
 }
 
 .loading-start-button:active {

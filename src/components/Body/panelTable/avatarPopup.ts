@@ -143,7 +143,7 @@ export class AvatarPopup {
   private template(): string {
     const grid = this.avatarIds.map((id) => `
       <button class="avatar-item" data-id="${id}" aria-label="Avatar ${id}">
-        <img src="./assets/icons/avatars/${id}.jpg" alt="Avatar ${id}" />
+        <img src="./assets/icons/avatars/${id}.webp" alt="Avatar ${id}" />
       </button>
     `).join("");
 

@@ -38,7 +38,7 @@ export class HamburgerMenu {
     }
     const n = Number(effectiveId);
     return Number.isInteger(n) && n >= 0 && n <= 10
-      ? `./assets/icons/avatars/${n}.jpg`
+      ? `./assets/icons/avatars/${n}.webp`
       : `./assets/icons/user-icon.svg`;
   }
 
@@ -282,7 +282,7 @@ export class HamburgerMenu {
           <div class="hamburger-menu-content">
             <div class="hamburger-user-header">
               <div class="hamburger-user-left">
-                <img class="hamburger-user-avatar" src="./assets/icons/avatars/0.jpg" alt="user-avatar" />
+                <img class="hamburger-user-avatar" src="./assets/icons/avatars/0.webp" alt="user-avatar" />
                 <div class="hamburger-user-info">
                   <div class="hamburger-user-name">${displayName}</div>
                 </div>
