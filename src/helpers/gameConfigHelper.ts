@@ -203,7 +203,7 @@ export function getGameConfig(gameId: string): GameConfig | null {
   if (dynamicLaunchUrl) {
       return {
         ...baseConfig,
-       // iframeUrl: String(dynamicLaunchUrl),
+       iframeUrl: String(dynamicLaunchUrl),
         iframeConfig: {
           ...baseConfig.iframeConfig,
           targetOrigin: dynamicLaunchUrl
