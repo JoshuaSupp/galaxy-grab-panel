@@ -12309,6 +12309,7 @@ input.buyInInput::placeholder {
     margin-bottom: 0px;
     text-transform: uppercase;
     font-weight: 600;
+    white-space: nowrap;
 }
 
 .toast-win-amount {
@@ -12524,6 +12525,7 @@ input.buyInInput::placeholder {
   text-align: center !important;
   line-height: 1.5 !important;
   margin-bottom: 0px !important;
+  white-space: nowrap;
 }
 
 .custom-error-button {
@@ -12561,11 +12563,15 @@ div:where(.swal2-container).swal2-backdrop-show, div:where(.swal2-container).swa
 }
 
 @media (max-width: 480px) {
-  .custom-error-popup {
+  /* .custom-error-popup {
     width: 90% !important;
     padding: 20px !important;
-    margin: auto !important;
-  }
+    overflow: auto;
+    max-width: 80% !important;
+    width: 100% !important;
+    left: 9% !important;
+    top: 18% !important;
+  } */
 
   .custom-insufficient-popup {
     width: 60% !important;
@@ -12578,7 +12584,7 @@ div:where(.swal2-container).swal2-backdrop-show, div:where(.swal2-container).swa
     white-space: nowrap;
   }
   
-  .swal2-container {
+  /* .swal2-container {
     padding: 0 !important;
     display: flex !important;
     position: fixed !important;
@@ -12587,7 +12593,7 @@ div:where(.swal2-container).swal2-backdrop-show, div:where(.swal2-container).swa
     -webkit-overflow-scrolling: touch !important;
     height: 200dvh !important;
     max-height: 100% !important;
-  }
+  } */
   
   .custom-error-title {
     font-size: 18px !important;
@@ -12679,8 +12685,8 @@ div:where(.swal2-container).swal2-backdrop-show, div:where(.swal2-container).swa
 
 .swal2-popup {
   background: linear-gradient(180deg, rgb(0 0 0 / 80%) 64.67%, rgb(47 44 44 / 87%) 100%) !important;
-  max-width: 408px !important;
-  width: 90% !important;
+  max-width: 408px ;
+  top: 50%;
 }
 
 div:where(.swal2-container) div:where(.swal2-popup) {

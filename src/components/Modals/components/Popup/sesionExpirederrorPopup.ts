@@ -34,6 +34,7 @@ export class ErrorPopup {
     } = options;
 
     Swal.fire({
+      position: 'top',
       title: title,
       html: message,
       confirmButtonText: `

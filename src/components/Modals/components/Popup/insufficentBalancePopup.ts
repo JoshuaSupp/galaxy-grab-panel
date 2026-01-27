@@ -31,6 +31,7 @@ export class InsufficientBalancePopup {
     } = options;
 
     Swal.fire({
+      position: 'top',
       title: title,
       html: `
         <div class="insufficient-icon-container">
