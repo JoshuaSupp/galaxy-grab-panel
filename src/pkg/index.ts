@@ -16,6 +16,7 @@ let updateDebounceTimer: NodeJS.Timeout | null = null;
 let cashoutText = "Cashout";
 export let statusColor: any = "0x1570EF";
 export let playerAvatar: string = "";
+let isServiceErrorShown = false;
 
 initializeTranslation();
 
@@ -181,19 +182,26 @@ export const PackageHandler = async () => {
 
   gameSDKV2.onServiceError().subscribe((error: any) => {
     //console.log("Service error1:", error);
+    isServiceErrorShown = true;
+    setTimeout(() => {
+      isServiceErrorShown = false;
+    }, 7000);
+
     if (error?.code == "INACTIVITY_TIMEOUT") {
       showNetworkLostToast(getTranslatedText("Disconnected due to inactivity"), 7000);
-    }
-    if (error?.message == "ANOTHER_ACTIVE_SESSION_FOUND") {
-      showNetworkLostToast(getTranslatedText("Another Active Session Found"), 7000);
-    }else {
+    } else if (error?.message == "ANOTHER_ACTIVE_SESSION_FOUND" || error?.code == "ANOTHER_ACTIVE_SESSION_FOUND") {
+      showAnotherActiveSessionPopup({});
+    } else {
       showServiceErrorToast(error, 7000);
     }
     sendServiceErrorToIframe(error);
   });
 
   gameSDKV2.onDisconnect().subscribe((error: any) => {
-     //console.log("Service error2:", error);
+    //console.log("Service error2:", error);
+    if (error.status == false && !isServiceErrorShown) {
+      showNetworkLostToast(getTranslatedText("Connection Error"), 7000);
+    }
     sendServiceErrorToIframe({
       ...error,
       type: 'DISCONNECT_ERROR',

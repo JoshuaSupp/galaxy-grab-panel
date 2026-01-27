@@ -170,6 +170,11 @@ export class ToastNotification {
         return;
       }
     }
+    
+    if (document.querySelector('.custom-insufficient-popup') && errorMessage === getTranslatedText('Connection Error! Please try again.')) {
+      return;
+    }
+
     const messageKey = errorMessage;
     const now = Date.now();
     const lastShown = this.recentMessages.get(messageKey);

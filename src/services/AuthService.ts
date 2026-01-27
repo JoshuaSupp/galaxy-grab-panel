@@ -46,7 +46,8 @@ export class AuthService {
     const isDevEnv = devHosts.some(devHost => hostname.includes(devHost));
     if (isDevEnv) {
       // return 'https://api-test.exagaming.com';
-      return 'https://api-test.exagaming.com'
+      return 'https://api-test.exagaming.com';
+      //return 'https://f0b84a03dc9b.ngrok-free.app';
     }
     if (currentUrl.includes('/prod/')) {
       return `https://api.${rootDomain}`;

@@ -369,8 +369,11 @@ export class Body {
       markerRef = { position: { x: 0, y: 0 } };
       const isMobile: boolean = window.matchMedia("(max-width: 600px)").matches;
       const bgcolor: string = "transparent";
-      parentRef.style.backgroundColor = bgcolor;
-      renderChart({ parentRef, canvasRef, markerRef, isMobile });
+      
+      if (parentRef && canvasRef) {
+        parentRef.style.backgroundColor = bgcolor;
+        renderChart({ parentRef, canvasRef, markerRef, isMobile });
+      }
     }, 1000);
   }
 

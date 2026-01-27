@@ -42,6 +42,7 @@ export class networkLostPopup {
       `,
       showCancelButton: false,
       showDenyButton: false,
+      showCloseButton: true,
       background: '#1A1A1C',
       color: '#fff',
       showClass: {
@@ -56,6 +57,7 @@ export class networkLostPopup {
         htmlContainer: 'custom-error-message',
         confirmButton: 'custom-error-button',
       },
+      heightAuto: false,
       buttonsStyling: false, // Important to use our own button styles
       didOpen: () => {
          // Add spin animation style for the icon
@@ -72,12 +74,15 @@ export class networkLostPopup {
     }).then((result) => {
       if (result.isConfirmed) {
         onReload();
+      } else if (result.dismiss === Swal.DismissReason.close) {
+        window.location.reload();
       }
     });
   }
 
   public hidePopup(): void {
     Swal.close();
+    window.location.reload();
   }
 }
 

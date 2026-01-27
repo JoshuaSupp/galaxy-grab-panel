@@ -49,6 +49,26 @@ export class AvatarPopup {
       this.enableDragScroll(bodyEl);
     }
 
+    const loader = wrapper.querySelector('.avatar-loader') as HTMLElement;
+    const gridEl = wrapper.querySelector('.avatar-grid') as HTMLElement;
+    const images = wrapper.querySelectorAll('.avatar-grid img');
+    
+    const imagePromises = Array.from(images).map(img => {
+      const image = img as HTMLImageElement;
+      if (image.complete) return Promise.resolve();
+      return new Promise(resolve => {
+        image.onload = resolve;
+        image.onerror = resolve;
+      });
+    });
+    
+    const minLoadTime = new Promise(resolve => setTimeout(resolve, 500));
+    
+    Promise.all([...imagePromises, minLoadTime]).then(() => {
+       if (loader) loader.style.display = 'none';
+       if (gridEl) gridEl.style.display = '';
+    });
+
     container.appendChild(wrapper);
     this.mounted = true;
   }
@@ -154,7 +174,10 @@ export class AvatarPopup {
             <span class="avatar-title">${getTranslatedText("Change Avatar")}</span>
           </div>
           <div class="avatar-popup-body">
-            <div class="avatar-grid">${grid}</div>
+            <div class="avatar-loader" style="display: flex; justify-content: center; align-items: center; height: 100%; min-height: 120px;">
+               <div class="avatar-spinner"></div>
+            </div>
+            <div class="avatar-grid" style="display: none;">${grid}</div>
           </div>
           <div class="avatar-popup-footer">
             <button class="avatar-close-btn">${getTranslatedText("Close")}</button>

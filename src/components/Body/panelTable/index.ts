@@ -426,7 +426,7 @@ export class PanelTable {
                     }
                     if (data.roundState == "1") {
                         //this.crashRate = data.crashRate;
-                        this.betData = [];
+                        this.betData = this.betData.filter(bet => bet.roundId == data.roundId);
                         if (this.currentTab === 'previous' || this.currentTab === 'all') {
                             this.refreshTable();
                         }

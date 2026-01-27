@@ -332,10 +332,11 @@ export function throttle(
 }
 
 export const playerBalance = (balance: number | string) => {
+  //console.log("[Helper] playerBalance", balance);
   const balanceDom = document.getElementById("playerBalanceSpan");
   const config = storeClass.getConfig();
 
-  if (balanceDom !== undefined) {
+  if (balanceDom) {
     balanceDom.innerText = `${balance}`;
   }
 };

@@ -377,8 +377,8 @@ export class Websocket {
     try {
       if (typeof (gameSDKV2 as any)?.disconnect === 'function') {
         (gameSDKV2 as any).disconnect();
-         showNetworkLostToast(reason, 7000);
       } 
+      showNetworkLostToast(reason, 7000);
     } catch (e) {
       //console.warn('[Websocket] SDK disconnect error:', e);
     } finally {

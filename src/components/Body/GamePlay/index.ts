@@ -185,6 +185,21 @@ export class GamePlayComponent {
       this.updatePanelsView();
       this.multiplierStrip.init();
 
+      document.addEventListener('betPanelButtonClick', (e: any) => {
+        const panelId = e.detail?.panelId;
+        const targetId = panelId == 1 ? 'bottom-bet-panel' : (panelId == 2 ? 'bottom-bet-panel2' : '');
+        
+        if (targetId) {
+          const container = document.getElementById(targetId);
+          if (container) {
+            container.style.transition = 'opacity 0.2s ease';
+            container.style.opacity = '0.9';
+            setTimeout(() => {
+              container.style.opacity = '1';
+            }, 200);
+          }
+        }
+      });
       // if (typeof gameSDKV2.onRoundProgress === "function") {
       //   gameSDKV2.onRoundProgress().subscribe((data: any) => {
       //     if (data && data.isCrash === true && data.currentMultiplier) {
