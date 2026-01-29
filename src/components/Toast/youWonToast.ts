@@ -55,5 +55,5 @@ export const showYouWonToast = (winAmount: number, currency: string, multiplier?
                 }
             });
         }
-    }, 0);
+    }, 100);
 }

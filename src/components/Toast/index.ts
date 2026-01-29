@@ -124,6 +124,7 @@ export class ToastNotification {
 
   public showServiceError(originalError?: string | any, duration?: number): void {
     //todo
+    //alert('Error message: '+JSON.stringify(originalError));
     console.log('originalError', originalError);
     let errorMessage = getTranslatedText('Connection Error! Please try again.');
     if (originalError && typeof originalError === 'object') {
@@ -151,6 +152,8 @@ export class ToastNotification {
         errorMessage = getTranslatedText('Bet failed!');
       } else if(originalError.message == "ANOTHER_ACTIVE_SESSION_FOUND"){
         //this.showReloadPopup(getTranslatedText('Session Expired!'), getTranslatedText('Your session has expired due to inactivity. Please reload the page to continue.'), getTranslatedText('Reload'));
+        return;
+      }  else if(originalError.code == "AUTO_BET_MAX_CONSECUTIVE_LOSSES_REACHED"){
         return;
       } 
       else if (originalError.code == "INTERNAL_SERVER_ERROR"){

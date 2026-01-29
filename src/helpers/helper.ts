@@ -467,9 +467,9 @@ export const placeBetByGameId = async (
       const autoCashoutData = getAutoCashoutData(transactionIndex);
       const isAutoCashout = autoCashoutData.isAutoCashout;
       const autoRate = autoCashoutData.autoRate;
-      // console.log(
-      //   `[Helper] Crash parameters: isAutoCashout=${isAutoCashout}, autoRate=${autoRate}, betIndex=${transactionIndex}`
-      // );
+      console.log(
+        `[Helper] Crash parameters: isAutoCashout=${isAutoCashout}, autoRate=${autoRate}, betIndex=${transactionIndex}`
+      );
       return gameSDKV2.placeBet({ 
         betAmount, 
         isAutoCashout, 
@@ -515,6 +515,7 @@ export const placeAutoBetByGameId = (
     console.error("[Helper] gameId not available or undefined");
     return Promise.reject(new Error("Game ID not available"));
   }
+  
   try {
     let gameSpecificPayload: any;
     if (gameId === "30") {
@@ -625,10 +626,11 @@ export const placeAutoBetByGameId = (
         onWinIncreaseBy: payload.onWinIncreaseBy,
         stopOnLoss: payload.stopOnLoss,
         stopOnWin: payload.stopOnWin,
-        autoRate: payload.autoRate ?? getCrashTargetMultiplier(payload.betIndex),
+        autoRate:  getCrashTargetMultiplier(payload.betIndex),
+        // autoRate: 0,
         betIndex: payload.betIndex,
       };
-      //console.log("[Helper] Crash auto-bet payload:", gameSpecificPayload);
+      //console.log("[Helper] Crash auto-bet payload:", gameSpecificPayload, payload);
     } 
     else if (gameId === "71") {
       //console.log("[Helper] Processing Roulette auto-bet");

@@ -46,27 +46,16 @@ export class AutoPlayButton2 {
 
   private updateToggleAvailability(): void {
     if (this.checkboxElement) {
-      this.checkboxElement.disabled = !this.isAutoCashoutEnabled;
+      this.checkboxElement.disabled = false;
       const labelElement = this.checkboxElement.closest('.auto-play-button-container')?.querySelector('.auto-play-toggle-label') as HTMLElement;
       if (labelElement) {
-        if (!this.isAutoCashoutEnabled) {
-          labelElement.textContent = getTranslatedText("Auto Play");
-        } else {
-          labelElement.textContent = this.isEnabled ? getTranslatedText("Stop Auto") : getTranslatedText("Auto Play");
-        }
+        labelElement.textContent = this.isEnabled ? getTranslatedText("Stop Auto") : getTranslatedText("Auto Play");
       }
-      if (!this.isAutoCashoutEnabled) {
-        const container = this.checkboxElement.closest('.auto-play-toggle') as HTMLElement;
-        if (container) {
-          container.style.opacity = "0.3";
-          container.style.pointerEvents = "none";
-        }
-      } else {
-        const container = this.checkboxElement.closest('.auto-play-toggle') as HTMLElement;
-        if (container) {
-          container.style.opacity = "";
-          container.style.pointerEvents = "";
-        }
+      
+      const container = this.checkboxElement.closest('.auto-play-toggle') as HTMLElement;
+      if (container) {
+        container.style.opacity = "";
+        container.style.pointerEvents = "";
       }
     }
   }
@@ -97,17 +86,13 @@ export class AutoPlayButton2 {
       
       const labelElement = this.checkboxElement.closest('.auto-play-button-container')?.querySelector('.auto-play-toggle-label') as HTMLElement;
       if (labelElement) {
-        if (!this.isAutoCashoutEnabled) {
-          labelElement.textContent = getTranslatedText("Auto Play");
-        } else {
-          labelElement.textContent = this.isEnabled ? getTranslatedText("Stop Auto") : getTranslatedText("Auto Play");
-        }
+        labelElement.textContent = this.isEnabled ? getTranslatedText("Stop Auto") : getTranslatedText("Auto Play");
       }
     }
   }
 
   private handleCheckboxChange = (): void => {
-    if (this.checkboxElement && this.isAutoCashoutEnabled) {
+    if (this.checkboxElement) {
       SoundService.getInstance().playTabSwitchSound();
       this.isEnabled = this.checkboxElement.checked;
       if (this.onStateChangeCallbackTwo) {
@@ -122,7 +107,7 @@ export class AutoPlayButton2 {
   };
 
   render(): string {
-    const labelText = !this.isAutoCashoutEnabled ? getTranslatedText("Auto Play") : (this.isEnabled ? getTranslatedText("Stop Auto") : getTranslatedText("Auto Play"));
+    const labelText = this.isEnabled ? getTranslatedText("Stop Auto") : getTranslatedText("Auto Play");
     return `
       <div class="auto-play-button-container auto-play-button-container-${this.betIndex}">
       <span class="auto-play-toggle-label">${labelText}</span>

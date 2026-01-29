@@ -338,6 +338,7 @@ html {
 }
 
 * {
+  touch-action: pan-x pan-y;
   padding: 0;
   margin: 0;
   box-sizing: border-box;
@@ -356,6 +357,7 @@ html {
 }
 
 body {
+  touch-action: pan-x pan-y;
   background-color: var(--color-0a0909);
   color: var(--color-white);
   line-height: 1.6;
@@ -537,15 +539,24 @@ body {
 /* Media screen max-width 1401px */
 
 @media (min-width: 481px) and (max-width: 1401px) {
-  #gamePlayIframeContainer, 
-  #gameplayIframeWrapper {
-    height: 244px !important; 
+  
+  /* Tablet Portrait: Vertical space is larger */
+  @media (orientation: portrait) {
+    #gamePlayIframeContainer, 
+    #gameplayIframeWrapper {
+      height: 500px !important; /* Taller for vertical screens */
+      /* min-height: 40vh;          */
+    }
   }
 
-  .bet-cashout-auto-wrapper {
-    margin-top: -35px !important;
+  /* Tablet Landscape: Horizontal space is larger */
+  @media (orientation: landscape) {
+    #gamePlayIframeContainer, 
+    #gameplayIframeWrapper {
+      /* height: 360px !important; */
+      height: 350px !important;
+    }
   }
-
 }
 
 @media (max-width: 1401px) {
@@ -558,7 +569,7 @@ body {
 
 /* end of 1401px max-width screen css  */
 
-@media (max-width: 1020px){
+@media (max-width: 1350px){
   .panel-wrapper{
     width: 100% !important;
   }
@@ -568,7 +579,7 @@ body {
 }
 
 /* Phone-only landscape layout: split viewport between gameplay and panel */
-@media only screen and (max-width: 1020px) and (orientation: landscape) {
+@media only screen and (max-width: 1350px) and (orientation: landscape) {
   .main {
     flex-direction: column-reverse !important;
     height: auto !important
@@ -580,7 +591,7 @@ body {
 
 /* media screen max-width 991px */
 
-@media (max-width: 991px) {
+@media (max-width: 1350px) {
   .table-headers,
   .table-row {
     padding: 12px 10px !important;
@@ -898,25 +909,8 @@ body {
 }
 
 /* iPhone-specific safe area handling for landscape mode */
-@supports (padding-left: env(safe-area-inset-left)) {
-  @media only screen and (max-width: 991px) and (orientation: landscape) and (hover: none) and (pointer: coarse) {
-    .main {
-      padding-left: env(safe-area-inset-left, 0px);
-    }
 
-    /* .top-container{
-      margin-left: env(safe-area-inset-left, --Neutral-1);
-      padding-right: env(safe-area-inset-right, 0px);
-      width: 100%;
-    } */
-
-    #gamePlayBodyMain{
-      overflow-x: hidden !important;
-    }
-  }
-}
-
-@media (min-width: 809px) and (max-width: 1020px) {
+@media (min-width: 809px) and (max-width: 1350px) {
   .bottom-bet-panel, .bottom-bet-panel2{
     min-height: 200px !important;
   }
@@ -3585,8 +3579,8 @@ input:-moz-autofill-preview {
   justify-content: center;
   align-items: center;
   align-self: stretch;
-  min-width: 220px; 
-  max-width: 220px; 
+  min-width: 200px; 
+  max-width: 200px; 
   border-radius: 12px;
   border: solid 1px #FEC84B;
   background-color: var(--color-ff692e);
@@ -6150,7 +6144,7 @@ thead tr th {
 
 
 
-@media (min-width: 1025px) and (max-width: 1535px) {
+/* @media (min-width: 1025px) and (max-width: 1535px) {
   .container {
     max-width: 1430px !important;
   }
@@ -6171,7 +6165,7 @@ thead tr th {
     max-width: 34vw !important;
   }
 
-}
+} */
 
 
 @media (min-width: 1400px) {
@@ -8328,10 +8322,6 @@ input.buyInInput::placeholder {
     margin-top:4px
   }
 
-  .bet-panels-container{
-    margin-top: 4px!important;
-    max-height: 500px !important;
-  }
 
 
   #gamePlayIframeContainer{
@@ -9975,7 +9965,7 @@ input.buyInInput::placeholder {
 .table-headers {
   display: flex;
   padding: 7px 18px;
-  gap: 30px;
+  gap: 10px;
 }
 
 .header-item {
@@ -10954,7 +10944,7 @@ input.buyInInput::placeholder {
 }
 
 /* BACK-TO-DESKTOP: reset heights when viewport is wide again */
-@media (min-width: 1021px) {
+@media (min-width: 1351px) {
   .main {
     flex-direction: row !important;
     height: 100% !important;
@@ -10989,43 +10979,6 @@ input.buyInInput::placeholder {
     min-height: 200px; 
   }
 
-} 
-
-/* Button sizes  */
-@media (min-width: 1101px) and (max-width: 1220px){
-  .bet-module-aviator #bet1-buttons-wrapper {
-      min-width: 200px !important;
-      max-width: fit-content !important;
-  }
-
-  .bet-module-aviator #bet2-buttons-wrapper{
-      min-width: 200px !important;
-      max-width: fit-content !important;
-  }
-
-  .place-bet-child, .cashout-last-child-panel1, .cashout-last-child-panel2, .you-lost-last-child-panel1, .you-lost-last-child-panel2, .place-bet-last-child, .you-won-last-child, .crashed-bet-last-child, .cancel-last-child-panel1, .cancel-last-child-panel2, .cancel-next-round-last-child-panel1, .cancel-next-round-last-child-panel2, .bets-closed-last-child{
-    min-width: 100px !important;
-    max-width: 180px !important;
-    max-width: fit-content;
-  }
-
-  .bet-selected-details{
-    min-width: 162px !important;
-    max-width: fit-content !important;
-  }
-
-  .bet-module-wrapper{
-    max-width: 410px !important;
-  }
-
-  .preset-amount-btn, .preset-amount-btn-2 {
-    width: 44px !important;
-  }
-
-  /* .preset-amount-btn, .preset-amount-btn-2 {
-    width: 37px !important;
-  } */
-
 }
 
 @media (min-width: 1021px) and (max-width: 1100px){
@@ -11039,24 +10992,24 @@ input.buyInInput::placeholder {
       /* max-width: fit-content !important; */
   }
 
-  .place-bet-child, .cashout-last-child-panel1, .cashout-last-child-panel2, .you-lost-last-child-panel1, .you-lost-last-child-panel2, .place-bet-last-child, .you-won-last-child, .crashed-bet-last-child, .cancel-last-child-panel1, .cancel-last-child-panel2, .cancel-next-round-last-child-panel1, .cancel-next-round-last-child-panel2, .bets-closed-last-child{
+  /* .place-bet-child, .cashout-last-child-panel1, .cashout-last-child-panel2, .you-lost-last-child-panel1, .you-lost-last-child-panel2, .place-bet-last-child, .you-won-last-child, .crashed-bet-last-child, .cancel-last-child-panel1, .cancel-last-child-panel2, .cancel-next-round-last-child-panel1, .cancel-next-round-last-child-panel2, .bets-closed-last-child{
     min-width: 100px !important;
     max-width: 180px !important;
     max-width: fit-content;
-  }
+  } */
 
-  .bet-selected-details{
+  /* .bet-selected-details{
     max-width: 174px !important;
     min-width: 168px !important;
-  }
+  } */
 
   .preset-amounts-horizontal {
     min-width: 141px;
   }
 
-   .preset-amount-btn, .preset-amount-btn-2 {
+   /* .preset-amount-btn, .preset-amount-btn-2 {
       max-width: 40px !important;
-  }
+  } */
 }
 
 @media (min-width: 809px) and (max-width: 925px){
@@ -12490,12 +12443,21 @@ input.buyInInput::placeholder {
   transform-origin: center bottom;
 }
 
+@media (max-width: 900px) {
+  .loading-exa-logo {
+    min-width: 250px !important;
+  } 
+  .loading-exa-logo-container{
+    bottom: 13% !important;
+  }
+}
+
 @media (max-width: 500px) {
   .loading-exa-logo {
     min-width: 239px !important;
   } 
   .loading-exa-logo-container{
-    bottom: 9% !important;
+    bottom: 11% !important;
   }
 }
 

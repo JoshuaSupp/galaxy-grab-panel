@@ -168,7 +168,7 @@ export class InputComponent2 {
       return;
     }
     const numericValue = parseFloat(inputAmount);
-    if (isNaN(numericValue) || numericValue < 0) {
+    if (isNaN(numericValue) || numericValue < 0.1) {
       return; 
     }
     this.betAmount = inputAmount;
