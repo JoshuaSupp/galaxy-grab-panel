@@ -34,6 +34,7 @@ export class ErrorPopup {
     } = options;
 
     Swal.fire({
+      position: 'top',
       title: title,
       html: message,
       confirmButtonText: `
@@ -56,6 +57,7 @@ export class ErrorPopup {
         htmlContainer: 'custom-error-message',
         confirmButton: 'custom-error-button',
       },
+      heightAuto: false,
       buttonsStyling: false, // Important to use our own button styles
       didOpen: () => {
          // Add spin animation style for the icon
@@ -72,12 +74,15 @@ export class ErrorPopup {
     }).then((result) => {
       if (result.isConfirmed) {
         onReload();
+      } else if (result.dismiss === Swal.DismissReason.close) {
+        window.location.reload();
       }
     });
   }
 
   public hidePopup(): void {
     Swal.close();
+    window.location.reload();
   }
 }
 

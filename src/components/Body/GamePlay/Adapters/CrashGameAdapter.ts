@@ -80,38 +80,38 @@ export class CrashGameAdapter {
       this.crashService = gameSDKV2;
       this.crashService.joinRoom();
 
-      window.addEventListener("message", (event: MessageEvent) => {
-        if (event.data && event.data.type === "GAME_CAN_START") {
-          this.gameCanStart = true;
-          if (this.pendingBalanceData) {
-            const balanceDataWithLang = {
-              ...this.pendingBalanceData,
-              lang: this.lang,
-            };
-            this.sendToIframe("PLAYER_BALANCE_UPDATED", balanceDataWithLang);
-            this.pendingBalanceData = null;
-          }
-        }
-      });
+      // window.addEventListener("message", (event: MessageEvent) => {
+      //   if (event.data && event.data.type === "GAME_CAN_START") {
+      //     this.gameCanStart = true;
+      //     if (this.pendingBalanceData) {
+      //       const balanceDataWithLang = {
+      //         ...this.pendingBalanceData,
+      //         lang: this.lang,
+      //       };
+      //       this.sendToIframe("PLAYER_BALANCE_UPDATED", balanceDataWithLang);
+      //       this.pendingBalanceData = null;
+      //     }
+      //   }
+      // });
 
-      storeClass.onPlayerBalanceChange((balance: any) => {
-        const config = storeClass.getConfig();
-        const player = storeClass.getPlayer();
-        const currencyCode = config?.currencyCode;
-        if (currencyCode && player.userId) {
-          const balanceData = {
-            balance: balance,
-            currencyCode: currencyCode,
-            lang: this.lang,
-          };
-          if (!this.gameCanStart) {
-            this.pendingBalanceData = balanceData;
-          } else {
-            this.sendToIframe("PLAYER_BALANCE_UPDATED", balanceData);
-          }
-          console.log("PLAYER_BALANCE_UPDATED", balanceData);
-        }
-      });
+      // storeClass.onPlayerBalanceChange((balance: any) => {
+      //   const config = storeClass.getConfig();
+      //   const player = storeClass.getPlayer();
+      //   const currencyCode = config?.currencyCode;
+      //   if (currencyCode && player.userId) {
+      //     const balanceData = {
+      //       balance: balance,
+      //       currencyCode: currencyCode,
+      //       lang: this.lang,
+      //     };
+      //     if (!this.gameCanStart) {
+      //       this.pendingBalanceData = balanceData;
+      //     } else {
+      //       this.sendToIframe("PLAYER_BALANCE_UPDATED", balanceData);
+      //     }
+      //     console.log("PLAYER_BALANCE_UPDATED", balanceData);
+      //   }
+      // });
 
       this.crashService.onCrashBetPlaced().subscribe((data: any) => {
         const enhancedData = {
@@ -155,10 +155,10 @@ export class CrashGameAdapter {
         this.sendToIframe("CRASH_AUTO_BET_RESULTS", data);
       });
 
-      this.crashService.onPlayerBalanceChanged().subscribe((data: any) => {
-        const dataWithLang = { ...data, lang: this.lang };
-        this.sendToIframe("PLAYER_BALANCE_UPDATED", dataWithLang);
-      });
+      // this.crashService.onPlayerBalanceChanged().subscribe((data: any) => {
+      //   const dataWithLang = { ...data, lang: this.lang };
+      //   this.sendToIframe("PLAYER_BALANCE_UPDATED", dataWithLang);
+      // });
 
       this.crashService.onAutoCashOutBet().subscribe((data: any) => {
         const messageData = {
@@ -246,13 +246,13 @@ export class CrashGameAdapter {
         const iframe = document.getElementById(
           "gameplayIframe"
         ) as HTMLIFrameElement;
-        if (iframe && iframe.contentWindow) {
-          this.simpleIframeService.sendToIframeService(iframe, {
-            type: "PLAYER_BALANCE_UPDATED",
-            data: balanceData,
-          });
-        }
-        console.log("PLAYER_BALANCE_UPDATED", balanceData);
+        // if (iframe && iframe.contentWindow) {
+        //   this.simpleIframeService.sendToIframeService(iframe, {
+        //     type: "PLAYER_BALANCE_UPDATED",
+        //     data: balanceData,
+        //   });
+        // }
+        // console.log("PLAYER_BALANCE_UPDATED", balanceData);
       }
       // Remove the else block that causes delayed duplicate sending
     } catch (error) {

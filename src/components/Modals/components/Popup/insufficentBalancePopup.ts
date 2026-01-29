@@ -31,6 +31,7 @@ export class InsufficientBalancePopup {
     } = options;
 
     Swal.fire({
+      position: 'top',
       title: title,
       html: `
         <div class="insufficient-icon-container">
@@ -62,23 +63,12 @@ export class InsufficientBalancePopup {
       heightAuto: false,
       buttonsStyling: false,
       didOpen: () => {
-        const scrollToTop = () => {
-          try {
-            window.scrollTo({ top: 0, behavior: 'auto' });
-            document.body.scrollTo({ top: 0, behavior: 'auto' });
-            document.documentElement.scrollTo({ top: 0, behavior: 'auto' });
-            document.querySelector('.main')?.scrollTo({ top: 0, behavior: 'auto' });
-            document.querySelector('.panel-wrapper-mobile')?.scrollTo({ top: 0, behavior: 'auto' });
-          } catch (e) {
-            window.scrollTo(0, 0);
-          }
-        };
-        scrollToTop();
-        setTimeout(scrollToTop, 50);
       }
     }).then((result) => {
       if (result.isConfirmed) {
         onAddMoney();
+      } else if (result.dismiss === Swal.DismissReason.close) {
+        window.location.reload();
       }
     });
   }

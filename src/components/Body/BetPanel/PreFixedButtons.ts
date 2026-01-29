@@ -1,7 +1,6 @@
 import { AmountPreset } from "../../../mocks/tradeblazer-sdk";
 import { storeClass } from "../../../classes/GamePlay";
 import { IBetStateStatus } from "../../../types";
-import { gameSDKV2 } from "../../../websocket";
 import {
   updateBetByValue,
   halfCurrentBet,
@@ -23,12 +22,16 @@ export class PreFixedButtons {
   
   constructor() {
     this.gameId = gameIdG;
-    gameSDKV2.onPresetChanges().subscribe((data: any) => {
-      //console.log("[PreFixedButtons] onPresetChanges received:", data);
-      if (data && data.presets && data.presets.length > 0) {
-        this.updatePresets(data.presets);
+    document.addEventListener("presetUpdate", (e: any) => {
+      const presets = e.detail.presets;
+      if (presets && presets.length > 0) {
+        this.updatePresets(presets);
       }
     });
+    const config = storeClass.getConfig();
+    if (config && config.availablePresets && config.availablePresets.length > 0) {
+      this.updatePresets(config.availablePresets);
+    }
 
     storeClass.onBetStatusChange((value) => {
       if (value.status) {

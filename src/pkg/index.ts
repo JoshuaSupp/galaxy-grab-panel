@@ -8,14 +8,18 @@ import {
 import { gameSDKV2, gameSDKOLD } from "../websocket";
 import { showNetworkLostToast, showServiceErrorToast } from '../components/Toast';
 import { gamePlayComponent } from "../components/Body";
+import { betButtonsInstance } from "../components/Body/BetPanel/BetButtons";
+import { betButtons2Instance } from "../components/Body/BetPanel/BetButtons2";
 import { showInsufficientBalancePopup } from "../components/Modals/components/Popup/insufficentBalancePopup";
 import { showAnotherActiveSessionPopup } from "../components/Modals/components/Popup/anotherActiveSessionfound";
+import { showAutoBetMaxConsecutiveLossesReachedPopup } from "../components/Modals/components/Popup/autoBetMaxPopup";
 import { getTranslatedText, initializeTranslation } from "../helpers/translationHelper";
 
 let updateDebounceTimer: NodeJS.Timeout | null = null;
 let cashoutText = "Cashout";
 export let statusColor: any = "0x1570EF";
 export let playerAvatar: string = "";
+let isServiceErrorShown = false;
 
 initializeTranslation();
 
@@ -181,19 +185,26 @@ export const PackageHandler = async () => {
 
   gameSDKV2.onServiceError().subscribe((error: any) => {
     //console.log("Service error1:", error);
+    isServiceErrorShown = true;
+    setTimeout(() => {
+      isServiceErrorShown = false;
+    }, 7000);
+
     if (error?.code == "INACTIVITY_TIMEOUT") {
       showNetworkLostToast(getTranslatedText("Disconnected due to inactivity"), 7000);
-    }
-    if (error?.message == "ANOTHER_ACTIVE_SESSION_FOUND") {
-      showNetworkLostToast(getTranslatedText("Another Active Session Found"), 7000);
-    }else {
+    } else if (error?.message == "ANOTHER_ACTIVE_SESSION_FOUND" || error?.code == "ANOTHER_ACTIVE_SESSION_FOUND") {
+      showAnotherActiveSessionPopup({});
+    } else {
       showServiceErrorToast(error, 7000);
     }
     sendServiceErrorToIframe(error);
   });
 
   gameSDKV2.onDisconnect().subscribe((error: any) => {
-     //console.log("Service error2:", error);
+    //console.log("Service error2:", error);
+    if (error.status == false && !isServiceErrorShown) {
+      showNetworkLostToast(getTranslatedText("Connection Error"), 7000);
+    }
     sendServiceErrorToIframe({
       ...error,
       type: 'DISCONNECT_ERROR',
@@ -219,7 +230,31 @@ const sendServiceErrorToIframe = (error: any): void => {
         code: error.code
       };
       (currentAdapter as any).sendToIframe('SERVICE_ERROR', errorData);
-      console.log('[PackageHandler] Service error sent to iframe:', errorData);
+      //console.log('[PackageHandler] Service error sent to iframe:', errorData);
+      if(errorData.code == "AUTO_BET_MAX_CONSECUTIVE_LOSSES_REACHED"){
+        showAutoBetMaxConsecutiveLossesReachedPopup({
+          onContinue: () => {
+             console.log("errorData1",betButtonsInstance)
+             console.log("errorData12",betButtons2Instance)
+             if(betButtonsInstance && betButtonsInstance.autobetStopped && Object.keys(betButtonsInstance.autobetStopped).length > 0){
+               const payload = betButtonsInstance.currentAutoBetPayload;
+               payload.betIndex = 1;
+               betButtonsInstance.placeAutoBet(payload)
+               betButtonsInstance.setStopAutoBetFlag(true);
+               betButtonsInstance.setAutoPlayButtonEnabled(true);
+               betButtonsInstance.setButtonStateToStopAutoBet();
+             }
+             if(betButtons2Instance && betButtons2Instance.autobetStopped2 && Object.keys(betButtons2Instance.autobetStopped2).length > 0){
+               const payload = betButtons2Instance.currentAutoBetPayload;
+               payload.betIndex = 2;
+               betButtons2Instance.placeAutoBet(payload)
+               betButtons2Instance.setStopAutoBetFlag2(true);
+               betButtons2Instance.setAutoPlayButtonEnabled(true);
+               betButtons2Instance.setButtonStateToStopAutoBet();
+             }
+          },
+        });
+      }
       if(errorData.code == "NOT_ENOUGH_BALANCE"){
         showInsufficientBalancePopup({
         });
