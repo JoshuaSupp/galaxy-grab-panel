@@ -141,6 +141,16 @@ export class BetButtons {
     }
   }
 
+  public toggleAutoPlayButtonInteractivity(interactive: boolean) {
+    if (this.autoPlayButton) {
+        if (interactive) {
+            this.autoPlayButton.enableButton();
+        } else {
+            this.autoPlayButton.disableButton();
+        }
+    }
+  }
+
   public setButtonStateToStopAutoBet() {
     this.updateButtonStateInStore("stop_auto_bet");
   }
@@ -445,6 +455,11 @@ export class BetButtons {
     };
 
     this.buttonState = state;
+    if (state === "cashout") {
+        this.toggleAutoPlayButtonInteractivity(false);
+    } else {
+        this.toggleAutoPlayButtonInteractivity(true);
+    }
     if (cashoutAmount !== undefined) this.cashoutAmount = cashoutAmount;
     if (multiplier !== undefined) this.currentMultiplier = multiplier;
 
