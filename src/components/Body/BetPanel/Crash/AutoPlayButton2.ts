@@ -102,7 +102,7 @@ export class AutoPlayButton2 {
       setTimeout(() => {
         this.updateButtonState();
         this.enableButton();
-      }, 2000);
+      }, 1500);
     }
   };
 
