@@ -11024,7 +11024,7 @@ input.buyInInput::placeholder {
   }
 
   .place-bet-child, .cashout-last-child-panel1, .cashout-last-child-panel2, .you-lost-last-child-panel1, .you-lost-last-child-panel2, .place-bet-last-child, .you-won-last-child, .crashed-bet-last-child, .cancel-last-child-panel1, .cancel-last-child-panel2, .cancel-next-round-last-child-panel1, .cancel-next-round-last-child-panel2, .bets-closed-last-child{
-     min-width: 180px !important;
+     min-width: 190px !important;
      max-width: fit-content !important; 
   }
 
