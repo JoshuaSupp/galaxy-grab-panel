@@ -97,7 +97,7 @@ export class BetPanel {
     this.autoCashoutBet1 = new AutoCashoutBet1();
     this.liveUpdateTableCrash = new LiveUpdateTableCrash();
     this.autoPlayButton = new AutoPlayButton();
-    this.buttons = new BetButtons(this.modeSelector, this.autoPlayButton);
+    this.buttons = new BetButtons(this.modeSelector, this.autoPlayButton, this.autoCashoutBet1);
 
     this.autoCashoutBet1.setOnStateChange((isEnabled) => {
       this.autoPlayButton.setAutoCashoutEnabled(isEnabled);

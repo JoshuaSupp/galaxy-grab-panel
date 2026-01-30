@@ -141,6 +141,16 @@ export class BetButtons {
     }
   }
 
+  public toggleAutoPlayButtonInteractivity(interactive: boolean) {
+    if (this.autoPlayButton) {
+        if (interactive) {
+            this.autoPlayButton.enableButton();
+        } else {
+            this.autoPlayButton.disableButton();
+        }
+    }
+  }
+
   public setButtonStateToStopAutoBet() {
     this.updateButtonStateInStore("stop_auto_bet");
   }
@@ -184,12 +194,16 @@ export class BetButtons {
     return this.betResults[betIndex] || null;
   }
 
+  public autoCashoutBet1: any = null;
+
   constructor(
     modeSelector?: ModeSelector | any,
-    autoPlayButton?: AutoPlayButton
+    autoPlayButton?: AutoPlayButton,
+    autoCashoutBet1?: any
   ) {
     betButtonsInstance = this;
     this.autoPlayButton = autoPlayButton;
+    this.autoCashoutBet1 = autoCashoutBet1;
     //this.modeSelector = modeSelector;
     // this.mode = 'classic';
 
@@ -253,7 +267,10 @@ export class BetButtons {
               this.cashoutResult = null;
               this.stopAutoBet();
               if (this.currentRoundState == 2 && this.crashbetplacedData) {
-                this.updateButtonStateInStore("cashout");
+                if (this.buttonState !== "stop_auto_bet") {
+                  const betAmount = this.crashbetplacedData.betAmount || 0;
+                  this.updateButtonStateInStore("cashout", betAmount);
+                }
               }
             }
           }
@@ -438,6 +455,11 @@ export class BetButtons {
     };
 
     this.buttonState = state;
+    if (state === "cashout") {
+        this.toggleAutoPlayButtonInteractivity(false);
+    } else {
+        this.toggleAutoPlayButtonInteractivity(true);
+    }
     if (cashoutAmount !== undefined) this.cashoutAmount = cashoutAmount;
     if (multiplier !== undefined) this.currentMultiplier = multiplier;
 
@@ -898,6 +920,10 @@ export class BetButtons {
         //console.log("activeflags",this.isAutoBetting , this.isAutoBettingActive, this.buttonState, roundData)
         //console.log("this.currentRoundState1",this.currentRoundState, this.buttonState, roundData, this.unfinishedBet)
         this.currentRoundState = roundData.roundState;
+        if (this.currentRoundState == 1) {
+            if (this.pendingBetPlacement) clearTimeout(this.pendingBetPlacement);
+            this.executePendingBet();
+        }
         this.currentRoundId = roundData.roundId;
         //console.log("this.currentRoundId",this.currentRoundId)
         if (this.unfinishedBet) {
@@ -1018,10 +1044,10 @@ export class BetButtons {
           this.buttonState == "cancel_bet" &&
           this.crashbetplacedData
         ) {
-          console.log("this.cashout1", this.crashbetplacedData, this.buttonState)
+          //console.log("this.cashout1", this.crashbetplacedData, this.buttonState)
+          this.updateButtonStateInStore("cashout");
           this.crashbetplacedData = {}
           this.pendingBetData = null
-          this.updateButtonStateInStore("cashout");
         } else if (
           this.currentRoundState == 0 &&
           this.buttonState != "cancel_bet" &&
@@ -1499,9 +1525,9 @@ export class BetButtons {
     // }
 
     if (this.currentRoundState == 1 && this.crashbetplacedData) {
-      this.pendingBetData = null;
       //console.log("cancel3", this.currentRoundState, this.buttonState, this.crashbetplacedData)
       this.updateButtonStateInStore("cancel_bet", 0);
+      this.pendingBetData = null;
     } else if (this.currentRoundState == 2 && this.crashbetplacedData) {
       this.updateButtonStateInStore(
         "cancel_next_round",
@@ -1834,6 +1860,12 @@ export class BetButtons {
     //   this.onAutoBetStateChangeCallback(true);
     // }
     this.hasAutoRate = true;
+    if (this.autoCashoutBet1) {
+      const autoCashoutData = this.autoCashoutBet1.getAutoCashoutData();
+      if (autoCashoutData.isAutoCashout) {
+        (basePayload as any)['autoRate'] = autoCashoutData.autoRate;
+      }
+    }
     this.currentAutoBetPayload = basePayload;
     this.placeAutoBet(basePayload);
     //this.updateAutoButtonDisplay();
@@ -2565,8 +2597,9 @@ export class BetButtons {
   }
 
   private handleDelayedPlaceBet() {
-    if (this.buttonState !== "place_bet_disabled") {
-      SoundService.getInstance().playBetSound();
+    if (this.buttonState !== "place_bet_disabled" && ((this.roundCountDown >= 2000 || this.roundCountDown == undefined )) || (this.currentRoundState == 2 && this.roundCountDown == 0)) {
+    //console.log("soundon", this.roundCountDown, this.currentRoundState);
+    SoundService.getInstance().playBetSound();
     }
     if (this.resetButtonTimeout) clearTimeout(this.resetButtonTimeout);
     if (this.pendingBetPlacement) {
@@ -2595,7 +2628,7 @@ export class BetButtons {
       this.updateButtonStateInStore("place_bet_disabled");
       setTimeout(() => {
         this.updateButtonStateInStore("cancel_bet", 0);
-      }, 600);
+      }, 200);
     } else if (this.currentRoundState == 2) {
       this.buttonState = "cancel_next_round";
       this.updateButtonStateInStore("cancel_next_round");
@@ -2603,7 +2636,7 @@ export class BetButtons {
     this.loading = true;
     this.pendingBetPlacement = setTimeout(() => {
         this.executePendingBet();
-    }, 600);
+    }, 300);
   }
 
   private executePendingBet() {
@@ -2646,7 +2679,7 @@ export class BetButtons {
               ) {
                 //console.log("HIT125");
                 this.updateButtonStateInStore("place_bet", 0, null, null);
-              } else if (this.currentRoundState == 2 && hasActiveBet) {
+              } else if (this.currentRoundState == 2) {
                 //console.log("HIT15");
                 this.updateButtonStateInStore(
                   "place_bet_next_round",

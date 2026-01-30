@@ -134,8 +134,12 @@ export class ToastNotification {
         errorMessage = getTranslatedText('Bet amount not in limit!');
       } else if (originalError.code == "PREVIOUS_BET_NOT_COMPLETED"){
         errorMessage = getTranslatedText('Previous bet not completed!');
+        return;
       } else if (originalError == "NO_PLACED_BET_FOUND"){
         errorMessage = getTranslatedText('No placed bet found!');
+        return;
+      } else if (originalError == "NO_RUNNING_ROUND_FOUND") {
+        return
       } else if (originalError.message === 'INVALID_GAME_ID') {
         errorMessage = getTranslatedText('Invalid bet! Game session expired. Please refresh and try again.');
       } else if (originalError.message === 'User already connected') {
@@ -146,8 +150,10 @@ export class ToastNotification {
           errorMessage = getTranslatedText('Bet failed!');
       } else if (originalError.message == "Crash cashout bet failed"){
           errorMessage = getTranslatedText('Cashout failed!');
+          return;
       } else if (originalError.message == "Crash cancel bet failed"){
           errorMessage = getTranslatedText('Bet cancel failed!');
+          return;
       } else if (originalError.code == "OPERATION_FAILED"){
         errorMessage = getTranslatedText('Bet failed!');
       } else if(originalError.message == "ANOTHER_ACTIVE_SESSION_FOUND"){

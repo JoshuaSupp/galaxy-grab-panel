@@ -168,9 +168,8 @@ export class PanelTable {
         const n = Number(s);
         if (Number.isInteger(n) && n >= 0 && n <= 10) {
             return `./assets/icons/avatars/${n}.webp`;
-        }else if( n == null || s == "") {
-            return `./assets/icons/avatars/0.webp`;
         }
+        return s || `./assets/icons/avatars/0.webp`;
     }
 
     private getTopAvatarsHtml(): string {
@@ -183,30 +182,32 @@ export class PanelTable {
                 ${avatars.map((a, idx) => {
                     const ml = idx === 0 ? 0 : -8;
                     //console.log("map", a);
-                    const src = this.getAvatarSrc(a);
-                    return `<img src="${src}" alt="top-user-avatar" style="width:30px;height:30px;border-radius:50%;border:2px solid #339a0bff;margin-left:${ml}px; flex-shrink:0;" />`;
+                    return `<img src="${a.src}" data-avatar-id="${a.id}" alt="top-user-avatar" style="width:30px;height:30px;border-radius:50%;border:2px solid #339a0bff;margin-left:${ml}px; flex-shrink:0;" />`;
                 }).join('')}
             </div>
         `;
     }
 
-    private computeTopThreeAvatars(): string[] {
+    private computeTopThreeAvatars(): { id: string; src: string }[] {
         const seen = new Set<string>();
-        const result: string[] = [];
+        const result: { id: string; src: string }[] = [];
         for (const bet of this.betData) {
             const key = bet.userCode || bet.player; 
             if (!key) continue;
             if (seen.has(key)) continue;
             seen.add(key);
             let avatar = bet.avatar;
-            if (this.isCurrentUserBet(bet)) {
-                const player = storeClass.getPlayer();
+            const player = storeClass.getPlayer();
+            const currentUserId = player?.playerId;
+            if (player && bet.userCode && currentUserId && String(bet.userCode) === String(currentUserId)) {
                 if (player && player.avatar) {
                     avatar = player.avatar;
                 }
             }
 
-            result.push(avatar ? String(avatar) : "0");
+            const id = avatar ? String(avatar) : "0";
+            const src = this.getAvatarSrc(id);
+            result.push({ id, src });
             if (result.length === 3) break;
         }
         return result;
@@ -574,7 +575,7 @@ export class PanelTable {
     // Render the Round Result card only when we have a crashRate
     private getRoundResultHtml(): string {
         const rateNum = Number(this.crashRate);
-        if (!Number.isFinite(rateNum) || rateNum <= 0) return "";
+        if (!Number.isFinite(rateNum) || rateNum < 0) return "";
         const displayRate = rateNum.toFixed(2);
         return `
             <div class="round-result-card"

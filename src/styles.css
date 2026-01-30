@@ -559,6 +559,31 @@ body {
   }
 }
 
+@media (min-width: 768px) and (max-width: 1020px){
+  @media (orientation: landscape) {
+    .loading-start-button img {
+      max-width: 110px !important;
+    }
+
+    .loading-start-button {
+      bottom: 26% !important;
+    }
+
+    .loading-logo {
+      max-width: 240px !important;
+    }
+    
+    .loading-logo-container {
+      bottom: calc(26% + 24px) !important;
+    }
+
+    .loading-progress-bar-container {
+      bottom: 26% !important;
+    }
+    
+  }
+}
+
 @media (max-width: 1401px) {
 
   .bet-module-3, .bet-module-4 {
@@ -3367,6 +3392,7 @@ input:-moz-autofill-preview {
 
 .bet-amountTwo{
   /* color: var(--color-white); */
+  color: var(--Teal-950, var(--light-Brown-14, var(--color-281e18)));
   text-align: center;
   font-family: Poppins;
   font-size: 24px;
@@ -11024,7 +11050,7 @@ input.buyInInput::placeholder {
   }
 
   .place-bet-child, .cashout-last-child-panel1, .cashout-last-child-panel2, .you-lost-last-child-panel1, .you-lost-last-child-panel2, .place-bet-last-child, .you-won-last-child, .crashed-bet-last-child, .cancel-last-child-panel1, .cancel-last-child-panel2, .cancel-next-round-last-child-panel1, .cancel-next-round-last-child-panel2, .bets-closed-last-child{
-     min-width: 180px !important;
+     min-width: 190px !important;
      max-width: fit-content !important; 
   }
 
