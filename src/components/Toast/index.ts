@@ -134,6 +134,7 @@ export class ToastNotification {
         errorMessage = getTranslatedText('Bet amount not in limit!');
       } else if (originalError.code == "PREVIOUS_BET_NOT_COMPLETED"){
         errorMessage = getTranslatedText('Previous bet not completed!');
+        return;
       } else if (originalError == "NO_PLACED_BET_FOUND"){
         errorMessage = getTranslatedText('No placed bet found!');
         return;
