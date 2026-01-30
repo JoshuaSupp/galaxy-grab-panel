@@ -3387,6 +3387,7 @@ input:-moz-autofill-preview {
 
 .bet-amountTwo{
   /* color: var(--color-white); */
+  color: var(--Teal-950, var(--light-Brown-14, var(--color-281e18)));
   text-align: center;
   font-family: Poppins;
   font-size: 24px;
