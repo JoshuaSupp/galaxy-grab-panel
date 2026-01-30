@@ -576,6 +576,11 @@ body {
     .loading-logo-container {
       bottom: calc(26% + 24px) !important;
     }
+
+    .loading-progress-bar-container {
+      bottom: 26% !important;
+    }
+    
   }
 }
 
