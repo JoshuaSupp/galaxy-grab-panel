@@ -911,6 +911,10 @@ export class BetButtons2 {
         //console.log("activeflags",this.isAutoBetting , this.isAutoBettingActive, this.buttonState, roundData)
         //console.log("this.currentRoundState1",this.currentRoundState, this.buttonState, roundData, this.unfinishedBet)
         this.currentRoundState = roundData.roundState;
+        if (this.currentRoundState == 1) {
+            if (this.pendingBetPlacement2) clearTimeout(this.pendingBetPlacement2);
+            this.executePendingBet();
+        }
         this.currentRoundId = roundData.roundId;
         //console.log("this.currentRoundId",this.currentRoundId)
         if (this.unfinishedBet) {
@@ -1021,9 +1025,9 @@ export class BetButtons2 {
           this.buttonState2 == "cancel_bet" &&
           this.crashbetplacedData2
         ) {
+          this.updateButtonStateInStore("cashout");
           this.crashbetplacedData2 = {}
           this.pendingBetData2 = null
-          this.updateButtonStateInStore("cashout");
         } else if (
           this.currentRoundState == 0 &&
           this.buttonState2 != "cancel_bet" &&
@@ -1508,8 +1512,8 @@ export class BetButtons2 {
     // }
 
     if (this.currentRoundState == 1 && this.crashbetplacedData2) {
-       this.pendingBetData2 = null;
       this.updateButtonStateInStore("cancel_bet", betResult.betAmount || 0);
+      this.pendingBetData2 = null;
     } else if (this.currentRoundState == 2 && this.crashbetplacedData2) {
       this.updateButtonStateInStore(
         "cancel_next_round",
@@ -2537,8 +2541,9 @@ export class BetButtons2 {
   }
 
   private handleDelayedPlaceBet() {
-    if (this.buttonState2 !== "place_bet_disabled") {
-      SoundService.getInstance().playBetSound();
+    if (this.buttonState2 !== "place_bet_disabled" && ((this.roundCountDown >= 2000 || this.roundCountDown == undefined )) || (this.currentRoundState == 2 && this.roundCountDown == 0)) {
+    //console.log("soundon", this.roundCountDown, this.currentRoundState);
+    SoundService.getInstance().playBetSound();
     }
     if (this.resetButtonTimeout) clearTimeout(this.resetButtonTimeout);
     if (this.pendingBetPlacement2) {
@@ -2565,7 +2570,7 @@ export class BetButtons2 {
       this.updateButtonStateInStore("place_bet_disabled");
       setTimeout(() => {
         this.updateButtonStateInStore("cancel_bet", 0);
-      }, 600);
+      }, 200);
     } else if (this.currentRoundState == 2) {
       this.buttonState2 = "cancel_next_round";
       this.updateButtonStateInStore("cancel_next_round", 0, null, null);
@@ -2573,14 +2578,14 @@ export class BetButtons2 {
     this.loading = true;
     this.pendingBetPlacement2 = setTimeout(() => {
         this.executePendingBet();
-    }, 600);
+    }, 300);
   }
 
   private executePendingBet() {
     if (!this.pendingBetData2) return;
 
     // Only place bet in roundState 1
-    if (this.currentRoundState == 2 || this.currentRoundState == 0) {
+     if (this.currentRoundState == 2 || this.currentRoundState == 0) {
       return;
     }
 
@@ -2611,8 +2616,7 @@ export class BetButtons2 {
               ) {
                 this.updateButtonStateInStore("place_bet", 0, null, null);
               } else if (
-                this.currentRoundState == 2 &&
-                this.cancelbetplacedData2
+                this.currentRoundState == 2
               ) {
                 this.updateButtonStateInStore(
                   "place_bet_next_round",

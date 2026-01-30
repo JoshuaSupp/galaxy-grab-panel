@@ -64,6 +64,7 @@ export class ProvablyFairPopup {
       <div
         id="provably-fair-backdrop"
         class="provably-fair-backdrop hide"
+        style="z-index: 99999;"
       >
         <div
           class="provably-fair-panel"

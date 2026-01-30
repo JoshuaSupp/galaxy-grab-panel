@@ -559,6 +559,26 @@ body {
   }
 }
 
+@media (min-width: 768px) and (max-width: 1020px){
+  @media (orientation: landscape) {
+    .loading-start-button img {
+      max-width: 110px !important;
+    }
+
+    .loading-start-button {
+      bottom: 26% !important;
+    }
+
+    .loading-logo {
+      max-width: 240px !important;
+    }
+    
+    .loading-logo-container {
+      bottom: calc(26% + 24px) !important;
+    }
+  }
+}
+
 @media (max-width: 1401px) {
 
   .bet-module-3, .bet-module-4 {
