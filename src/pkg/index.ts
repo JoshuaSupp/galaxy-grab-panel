@@ -238,6 +238,12 @@ const sendServiceErrorToIframe = (error: any): void => {
              console.log("errorData12",betButtons2Instance)
              if(betButtonsInstance && betButtonsInstance.autobetStopped && Object.keys(betButtonsInstance.autobetStopped).length > 0){
                const payload = betButtonsInstance.currentAutoBetPayload;
+               const autoCashout1Instance = (betButtonsInstance as any)['autoCashoutBet1']; 
+               if(autoCashout1Instance){
+                 if (payload && payload.autoRate) {
+                    autoCashout1Instance.setCashoutValue(payload.autoRate);
+                 }
+               }
                payload.betIndex = 1;
                betButtonsInstance.placeAutoBet(payload)
                betButtonsInstance.setStopAutoBetFlag(true);
@@ -246,6 +252,12 @@ const sendServiceErrorToIframe = (error: any): void => {
              }
              if(betButtons2Instance && betButtons2Instance.autobetStopped2 && Object.keys(betButtons2Instance.autobetStopped2).length > 0){
                const payload = betButtons2Instance.currentAutoBetPayload;
+               const autoCashout2Instance = (betButtons2Instance as any)['autoCashoutBet2']; 
+               if(autoCashout2Instance){
+                 if (payload && payload.autoRate) {
+                    autoCashout2Instance.setCashoutValue(payload.autoRate);
+                 }
+               }
                payload.betIndex = 2;
                betButtons2Instance.placeAutoBet(payload)
                betButtons2Instance.setStopAutoBetFlag2(true);

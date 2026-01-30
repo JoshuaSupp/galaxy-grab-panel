@@ -184,12 +184,16 @@ export class BetButtons {
     return this.betResults[betIndex] || null;
   }
 
+  public autoCashoutBet1: any = null;
+
   constructor(
     modeSelector?: ModeSelector | any,
-    autoPlayButton?: AutoPlayButton
+    autoPlayButton?: AutoPlayButton,
+    autoCashoutBet1?: any
   ) {
     betButtonsInstance = this;
     this.autoPlayButton = autoPlayButton;
+    this.autoCashoutBet1 = autoCashoutBet1;
     //this.modeSelector = modeSelector;
     // this.mode = 'classic';
 
@@ -253,7 +257,10 @@ export class BetButtons {
               this.cashoutResult = null;
               this.stopAutoBet();
               if (this.currentRoundState == 2 && this.crashbetplacedData) {
-                this.updateButtonStateInStore("cashout");
+                if (this.buttonState !== "stop_auto_bet") {
+                  const betAmount = this.crashbetplacedData.betAmount || 0;
+                  this.updateButtonStateInStore("cashout", betAmount);
+                }
               }
             }
           }
@@ -1834,6 +1841,12 @@ export class BetButtons {
     //   this.onAutoBetStateChangeCallback(true);
     // }
     this.hasAutoRate = true;
+    if (this.autoCashoutBet1) {
+      const autoCashoutData = this.autoCashoutBet1.getAutoCashoutData();
+      if (autoCashoutData.isAutoCashout) {
+        (basePayload as any)['autoRate'] = autoCashoutData.autoRate;
+      }
+    }
     this.currentAutoBetPayload = basePayload;
     this.placeAutoBet(basePayload);
     //this.updateAutoButtonDisplay();

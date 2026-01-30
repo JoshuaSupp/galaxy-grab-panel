@@ -186,12 +186,16 @@ export class BetButtons2 {
     }
   }
 
+  public autoCashoutBet2: any = null;
+
   constructor(
     modeSelector?: ModeSelector | any,
-    autoPlayButton2?: AutoPlayButton2
+    autoPlayButton2?: AutoPlayButton2,
+    autoCashoutBet2?: any
   ) {
     betButtons2Instance = this;
     this.autoPlayButton2 = autoPlayButton2;
+    this.autoCashoutBet2 = autoCashoutBet2;
     //this.modeSelector = modeSelector;
     // this.mode = 'classic';
 
@@ -250,7 +254,10 @@ export class BetButtons2 {
               this.isAutoBettingActive2 = false;
               this.stopAutoBet();
               if (this.currentRoundState == 2 && this.crashbetplacedData2) {
-                this.updateButtonStateInStore("cashout");
+                if (this.buttonState2 !== "stop_auto_bet") {
+                  const betAmount = this.crashbetplacedData2.betAmount || 0;
+                  this.updateButtonStateInStore("cashout", betAmount);
+                }
               }
             }
           }
@@ -1817,6 +1824,12 @@ export class BetButtons2 {
     //   this.onAutoBetStateChangeCallback(true);
     // }
     this.hasAutoRate = true;
+    if (this.autoCashoutBet2) {
+      const autoCashoutData = this.autoCashoutBet2.getAutoCashoutData();
+      if (autoCashoutData.isAutoCashout) {
+        (basePayload as any)['autoRate'] = autoCashoutData.autoRate;
+      }
+    }
     this.currentAutoBetPayload = basePayload;
     //console.log(`[BetButtons2] startAutoBet - about to call placeAutoBet with betIndex: ${this.betIndex}`);
     this.placeAutoBet(basePayload);

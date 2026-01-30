@@ -574,7 +574,7 @@ export class PanelTable {
     // Render the Round Result card only when we have a crashRate
     private getRoundResultHtml(): string {
         const rateNum = Number(this.crashRate);
-        if (!Number.isFinite(rateNum) || rateNum <= 0) return "";
+        if (!Number.isFinite(rateNum) || rateNum < 0) return "";
         const displayRate = rateNum.toFixed(2);
         return `
             <div class="round-result-card"
