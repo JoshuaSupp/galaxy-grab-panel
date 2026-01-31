@@ -51,23 +51,8 @@ export class AvatarPopup {
 
     const loader = wrapper.querySelector('.avatar-loader') as HTMLElement;
     const gridEl = wrapper.querySelector('.avatar-grid') as HTMLElement;
-    const images = wrapper.querySelectorAll('.avatar-grid img');
-    
-    const imagePromises = Array.from(images).map(img => {
-      const image = img as HTMLImageElement;
-      if (image.complete) return Promise.resolve();
-      return new Promise(resolve => {
-        image.onload = resolve;
-        image.onerror = resolve;
-      });
-    });
-    
-    const minLoadTime = new Promise(resolve => setTimeout(resolve, 500));
-    
-    Promise.all([...imagePromises, minLoadTime]).then(() => {
-       if (loader) loader.style.display = 'none';
-       if (gridEl) gridEl.style.display = '';
-    });
+    if (loader) loader.style.display = 'flex';
+    if (gridEl) gridEl.style.display = 'none';
 
     container.appendChild(wrapper);
     this.mounted = true;
@@ -133,13 +118,41 @@ export class AvatarPopup {
 
   show() {
     if (!this.mounted) this.mount();
+    const loader = this.backdropEl?.querySelector('.avatar-loader') as HTMLElement;
+    const gridEl = this.backdropEl?.querySelector('.avatar-grid') as HTMLElement;
+    if (loader) loader.style.display = 'flex';
+    if (gridEl) gridEl.style.display = 'none';
+
     this.lockBackground();
-    this.backdropEl?.offsetHeight;
+    this.backdropEl?.offsetHeight; 
     this.backdropEl?.classList.remove("avatar-popup-hidden");
     const bodyEl = this.backdropEl?.querySelector(".avatar-popup-body");
     if (bodyEl) {
       bodyEl.scrollTop = 0;
     }
+    this.preloadImages().then(() => {
+        if (loader) loader.style.display = 'none';
+        if (gridEl) gridEl.style.display = '';
+    });
+  }
+
+  private async preloadImages(): Promise<void> {
+      await new Promise(resolve => requestAnimationFrame(() => setTimeout(resolve, 10)));
+      const images = this.backdropEl?.querySelectorAll('.avatar-grid img');
+      if (!images || images.length === 0) return;
+      const imagePromises = Array.from(images).map(img => {
+        const image = img as HTMLImageElement;
+        if (image.dataset.src && !image.getAttribute('src')) {
+            image.src = image.dataset.src;
+        }
+        if (image.complete) return Promise.resolve();
+        return new Promise(resolve => {
+          image.onload = resolve;
+          image.onerror = resolve;
+        });
+      });
+      const minLoadTime = new Promise(resolve => setTimeout(resolve, 10));
+      await Promise.all([...imagePromises, minLoadTime]);
   }
 
   hide() {
@@ -163,7 +176,7 @@ export class AvatarPopup {
   private template(): string {
     const grid = this.avatarIds.map((id) => `
       <button class="avatar-item" data-id="${id}" aria-label="Avatar ${id}">
-        <img src="./assets/icons/avatars/${id}.webp" alt="Avatar ${id}" />
+        <img data-src="./assets/icons/avatars/${id}.webp" alt="Avatar ${id}" />
       </button>
     `).join("");
 
@@ -174,8 +187,10 @@ export class AvatarPopup {
             <span class="avatar-title">${getTranslatedText("Change Avatar")}</span>
           </div>
           <div class="avatar-popup-body">
-            <div class="avatar-loader" style="display: flex; justify-content: center; align-items: center; height: 100%; min-height: 120px;">
-               <div class="avatar-spinner"></div>
+            <div class="avatar-loader" style="display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100%; min-height: 120px;">
+               <div class="avatar-loading-text" style="margin-top: 12px; color: #fff; font-size: 14px;">
+                 ${getTranslatedText("Loading avatars...")}<span class="loading-dots"></span>
+               </div>
             </div>
             <div class="avatar-grid" style="display: none;">${grid}</div>
           </div>

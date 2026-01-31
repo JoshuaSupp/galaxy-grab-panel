@@ -9,6 +9,7 @@ export class AutoPlayButton2 {
     | ((isEnabled: boolean, betIndex: number) => void)
     | null = null;
   private isAutoCashoutEnabled: boolean = false;
+  private timeoutId: any = null;
 
   constructor(betIndex: number = 2) {
     this.isEnabled = false;
@@ -99,9 +100,14 @@ export class AutoPlayButton2 {
         this.onStateChangeCallbackTwo(this.isEnabled, this.betIndex);
       }
       this.disableButton();
-      setTimeout(() => {
+      if (this.timeoutId) {
+        clearTimeout(this.timeoutId);
+        this.timeoutId = null;
+      }
+      this.timeoutId = setTimeout(() => {
         this.updateButtonState();
         this.enableButton();
+        this.timeoutId = null;
       }, 1500);
     }
   };
