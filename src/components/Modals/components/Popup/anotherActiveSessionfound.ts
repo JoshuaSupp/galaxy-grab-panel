@@ -28,7 +28,7 @@ export class AnotherActiveSessionFoundPopup {
 
   public showReloadPopup(options: ErrorPopupOptions = {}): void {
     const {
-      title = getTranslatedText('Error'),
+      title = getTranslatedText('ERROR'),
       message = getTranslatedText('Another active session found'),
       buttonText = getTranslatedText('Reload'),
       onReload = () => window.location.reload(),

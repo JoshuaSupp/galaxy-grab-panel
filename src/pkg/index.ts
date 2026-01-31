@@ -234,8 +234,8 @@ const sendServiceErrorToIframe = (error: any): void => {
       if(errorData.code == "AUTO_BET_MAX_CONSECUTIVE_LOSSES_REACHED"){
         showAutoBetMaxConsecutiveLossesReachedPopup({
           onContinue: () => {
-             console.log("errorData1",betButtonsInstance)
-             console.log("errorData12",betButtons2Instance)
+             //console.log("errorData1",betButtonsInstance)
+             //console.log("errorData12",betButtons2Instance)
              if(betButtonsInstance && betButtonsInstance.autobetStopped && Object.keys(betButtonsInstance.autobetStopped).length > 0){
                const payload = betButtonsInstance.currentAutoBetPayload;
                const autoCashout1Instance = (betButtonsInstance as any)['autoCashoutBet1']; 

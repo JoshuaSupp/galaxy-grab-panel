@@ -154,16 +154,22 @@ export class ToastNotification {
       } else if (originalError.message == "Crash cancel bet failed"){
           errorMessage = getTranslatedText('Bet cancel failed!');
           return;
-      } else if (originalError.code == "OPERATION_FAILED"){
+      } else if (originalError.code == "OPERATOR_TOKEN_INVALID"){
+        this.showReloadPopup(getTranslatedText('Session Expired!'), getTranslatedText('Your session has expired due to inactivity. Please reload the page to continue.'), getTranslatedText('Reload'));
+        return
+      }
+       else if (originalError.code == "OPERATION_FAILED"){
         errorMessage = getTranslatedText('Bet failed!');
       } else if(originalError.message == "ANOTHER_ACTIVE_SESSION_FOUND"){
         //this.showReloadPopup(getTranslatedText('Session Expired!'), getTranslatedText('Your session has expired due to inactivity. Please reload the page to continue.'), getTranslatedText('Reload'));
         return;
       }  else if(originalError.code == "AUTO_BET_MAX_CONSECUTIVE_LOSSES_REACHED"){
         return;
+      } else if(originalError.code == "AUTO_BET_ALREADY_IN_PROGRESS"){
+        return;
       } 
       else if (originalError.code == "INTERNAL_SERVER_ERROR"){
-        errorMessage = getTranslatedText('Server Error! Please try again.');
+        errorMessage = getTranslatedText('Stage Timeout! Please try again.');
       } else if (originalError.message) {
         errorMessage = originalError.message;
       } else if (originalError.status == false ){

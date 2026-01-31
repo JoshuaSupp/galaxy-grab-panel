@@ -263,7 +263,7 @@ export class BetButtons2 {
               this.isAutoBetting2 = false;
               this.isAutoBettingActive2 = false;
               this.stopAutoBet();
-              if (this.currentRoundState == 2 && this.crashbetplacedData2) {
+              if (this.currentRoundState == 2 && this.crashbetplacedData2 && this.crashbetplacedData2.betId) {
                 if (this.buttonState2 !== "stop_auto_bet") {
                   const betAmount = this.crashbetplacedData2.betAmount || 0;
                   this.updateButtonStateInStore("cashout", betAmount);
@@ -681,11 +681,11 @@ export class BetButtons2 {
           data <= 2000 &&
           this.buttonState2 !== "cancel_bet" &&
           this.buttonState2 !== "cancel_next_round" &&
-          this.currentRoundState == 1 && 
+          (this.currentRoundState == 1 || this.currentRoundState == 2) && 
           this.buttonState2 != "stop_auto_bet"
         ) {
           this.updateButtonStateInStore("place_bet_disabled");
-        } else if (this.buttonState2 == "place_bet_disabled") {
+        } else if (this.buttonState2 == "place_bet_disabled" || this.buttonState2 == "cashout") {
           if (this.currentRoundState == 1 || this.currentRoundState == 0) {
             this.updateButtonStateInStore("place_bet");
           } else if (this.currentRoundState == 2) {
@@ -704,6 +704,7 @@ export class BetButtons2 {
           //console.log("manualCashout",manualCashout)
         }
         if (data.betIndex == 2) {
+          this.crashbetplacedData2 = null;
           if (data.result == "won" && data.winningAmount) {
             const winningAmount = parseFloat(data.winningAmount.toFixed(2));
             //console.log("crashCashoutWinAmount1", this.crashCashoutWinAmount);
@@ -1047,7 +1048,7 @@ export class BetButtons2 {
           this.currentRoundState == 0 &&
           this.buttonState2 != "cancel_bet" &&
           this.buttonState2 != "cancel_next_round" &&
-          this.buttonState2 != "stop_auto_bet"
+          this.buttonState2 != "stop_auto_bet" && this.buttonState2 == "cashout"
         ) {
           this.updateButtonStateInStore("place_bet_disabled");
         }

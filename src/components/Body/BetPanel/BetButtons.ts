@@ -266,7 +266,7 @@ export class BetButtons {
               this.isAutoBettingActive = false;
               this.cashoutResult = null;
               this.stopAutoBet();
-              if (this.currentRoundState == 2 && this.crashbetplacedData) {
+              if (this.currentRoundState == 2 && this.crashbetplacedData && this.crashbetplacedData.betId) {
                 if (this.buttonState !== "stop_auto_bet") {
                   const betAmount = this.crashbetplacedData.betAmount || 0;
                   this.updateButtonStateInStore("cashout", betAmount);
@@ -674,11 +674,12 @@ export class BetButtons {
           data <= 2000 &&
           this.buttonState !== "cancel_bet" &&
           this.buttonState !== "cancel_next_round" &&
-          this.currentRoundState == 1 && 
+          (this.currentRoundState == 1 || this.currentRoundState == 2) && 
           this.buttonState != "stop_auto_bet"
         ) {
+          //console.log("this.placedbet1", this.currentRoundState, this.buttonState)
           this.updateButtonStateInStore("place_bet_disabled");
-        } else if (this.buttonState == "place_bet_disabled") {
+        } else if (this.buttonState == "place_bet_disabled" || this.buttonState == "cashout") {
           //console.log("exiting bets_closed");
           if (this.currentRoundState == 1 || this.currentRoundState == 0) {
             this.updateButtonStateInStore("place_bet");
@@ -1052,8 +1053,9 @@ export class BetButtons {
           this.currentRoundState == 0 &&
           this.buttonState != "cancel_bet" &&
           this.buttonState != "cancel_next_round" &&
-          this.buttonState != "stop_auto_bet"
+          this.buttonState != "stop_auto_bet" && this.buttonState == "cashout"
         ) {
+          //console.log("this.placedbet2", this.unfinishedBet, this.buttonState)
           this.updateButtonStateInStore("place_bet_disabled");
         }
       });
@@ -2490,6 +2492,7 @@ export class BetButtons {
           if (this.stopAutoBetFlag) {
             this.updateButtonStateInStore("stop_auto_bet");
           } else {
+            //console.log("this.placedbet3", this.unfinishedBet, this.buttonState)
             this.updateButtonStateInStore("place_bet_disabled");
           }
         } else if (this.currentRoundState == 2 && this.buttonState !== "place_bet_next_round" && this.buttonState !== "stop_auto_bet") {
