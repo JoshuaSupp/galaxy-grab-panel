@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkoriginals_panel=self.webpackChunkoriginals_panel||[]).push([[190],{655:e=>{var a=Object.defineProperty||!1;if(a)try{a({},"a",{value:1})}catch(e){a=!1}e.exports=a}}]);

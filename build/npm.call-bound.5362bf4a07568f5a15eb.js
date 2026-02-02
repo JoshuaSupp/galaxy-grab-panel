@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkoriginals_panel=self.webpackChunkoriginals_panel||[]).push([[875],{6556:(e,n,t)=>{var p=t(453),r=t(3126),o=r([p("%String.prototype.indexOf%")]);e.exports=function(e,n){var t=p(e,!!n);return"function"==typeof t&&o(e,".prototype.")>-1?r([t]):t}}}]);
